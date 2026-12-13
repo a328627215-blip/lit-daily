@@ -458,13 +458,16 @@ def main(argv=None) -> int:
                 patch_sub(sid, {"last_status": "无关键词，未发送"})
             continue
 
-        try:
-            api_key = decrypt_key(sub["llm_key_enc"])
-        except Exception as exc:  # noqa: BLE001
-            print(f"  解密失败：{exc}")
-            if not args.dry_run:
-                patch_sub(sid, {"last_status": "密钥无法解密，请在站点重新填写 API Key"})
-            continue
+        if args.mock_llm:
+            api_key = "mock-only"  # 只验证链路，不真调模型，也不要求能解密
+        else:
+            try:
+                api_key = decrypt_key(sub["llm_key_enc"])
+            except Exception as exc:  # noqa: BLE001
+                print(f"  解密失败：{exc}")
+                if not args.dry_run:
+                    patch_sub(sid, {"last_status": "密钥无法解密，请在站点重新填写 API Key"})
+                continue
 
         base_url = (sub.get("llm_base_url") or "https://api.deepseek.com/v1").strip()
         model = (sub.get("llm_model") or "deepseek-chat").strip()
