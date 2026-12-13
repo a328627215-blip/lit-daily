@@ -223,13 +223,34 @@ function formatTime(value) {
 
 // 站点开启了分享码门禁：静态资源（含 data.json）同样校验 sharecode。
 // 必须把当前页面的分享码透传给数据请求，否则 403。
+// 另外：当页面跑在托管域名时，数据文件实际由 GitHub Pages 每日更新，
+// 这里按 site-config 的 dataBaseByOrigin 把相对路径改成 Pages 的绝对地址。
+function dataBase() {
+  try {
+    const map = (siteConfig && siteConfig.dataBaseByOrigin) || {};
+    const base = map[location.origin];
+    return base ? String(base).replace(/\/+$/, "") : "";
+  } catch (error) {
+    return "";
+  }
+}
+
 function withShareCode(url) {
+  let out = url;
+  try {
+    const base = dataBase();
+    if (base && !/^(https?:|data:|blob:|\/)/i.test(out) && out.indexOf("vendor/") !== 0) {
+      out = base + "/" + out.replace(/^\.?\//, "");
+    }
+  } catch (error) {
+    // 忽略，走相对路径
+  }
   try {
     const code = new URLSearchParams(location.search).get("sharecode");
-    if (!code) return url;
-    return url + (url.indexOf("?") >= 0 ? "&" : "?") + "sharecode=" + encodeURIComponent(code);
+    if (!code) return out;
+    return out + (out.indexOf("?") >= 0 ? "&" : "?") + "sharecode=" + encodeURIComponent(code);
   } catch (error) {
-    return url;
+    return out;
   }
 }
 
@@ -697,6 +718,29 @@ async function loadSubscription() {
     state.subscription = null;
   }
   renderSubscription();
+}
+
+// 云端数据库按 Origin 白名单放行（只认托管域名）。页面如果跑在 GitHub Pages 这类
+// 静态镜像域名上，所有写入必然 Failed to fetch。与其让用户点一次报一次错，
+// 不如直接把订阅卡换成「去托管站填写」。
+function subscribeHostAllowed() {
+  const allowed = (siteConfig && siteConfig.subscribeOrigin) || "";
+  if (!allowed) return true;
+  return String(location.origin).replace(/\/+$/, "") === String(allowed).replace(/\/+$/, "");
+}
+
+function reflectSubscribeMode() {
+  const panel = document.getElementById("subscribe");
+  const notice = document.getElementById("subUnavailable");
+  if (!panel || !notice) return;
+  const off = !subscribeHostAllowed();
+  panel.classList.toggle("cloud-off", off);
+  notice.classList.toggle("hidden", !off);
+  if (off) {
+    const btn = document.getElementById("subUnavailableBtn");
+    const url = (siteConfig && siteConfig.subscribeUrl) || "";
+    if (btn && url) btn.href = url;
+  }
 }
 
 function renderSubscription() {
@@ -1748,6 +1792,7 @@ function bindEvents() {
 
 async function init() {
   bindEvents();
+  reflectSubscribeMode();
   setTimeout(() => {
     if (!state.ready) {
       setStatus("数据加载较慢，请稍候或点「立即刷新」", false);
