@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T11:28:19.424853+00:00",
+ "generated_at": "2026-12-13T11:41:59.887585+00:00",
  "total": 90,
  "enabled": 90,
  "journals": [
@@ -160,6 +160,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_09359648",
+   "issn": "0935-9648",
+   "title": "Advanced Materials",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 9,
+   "last_date": "2026-12-11",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_13595997",
    "issn": "1359-5997",
    "title": "Materials and Structures",
@@ -244,18 +256,6 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_09359648",
-   "issn": "0935-9648",
-   "title": "Advanced Materials",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 5,
-   "last_date": "2026-12-09",
-   "owner_profile": "p_system_builtin"
-  },
-  {
    "id": "j_21983844",
    "issn": "2198-3844",
    "title": "Advanced Science",
@@ -328,6 +328,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_20411723",
+   "issn": "2041-1723",
+   "title": "Nature Communications",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 4,
+   "last_date": "2026-12-11",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_01678442",
    "issn": "0167-8442",
    "title": "Theoretical and Applied Fracture Mechanics",
@@ -385,18 +397,6 @@
    "builtin": true,
    "articles": 3,
    "last_date": "2027-01-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_20411723",
-   "issn": "2041-1723",
-   "title": "Nature Communications",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 3,
-   "last_date": "2026-12-01",
    "owner_profile": "p_system_builtin"
   },
   {
