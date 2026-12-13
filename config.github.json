@@ -558,48 +558,54 @@
   ],
   "keyword_groups": [
     {
-      "label": "超材料",
+      "label": "超材料·点阵·多功能",
       "terms": [
         "metamaterial",
         "metastructure",
         "phononic",
         "band gap",
         "bandgap",
-        "elastic wave",
         "locally resonant",
+        "elastic wave",
         "auxetic",
-        "lattice metamaterial",
+        "lattice",
         "pentamode",
         "cloaking",
-        "negative Poisson"
+        "negative Poisson",
+        "multifunctional"
       ]
     },
     {
-      "label": "冲击断裂",
+      "label": "冲击·侵彻·吸能·应变率",
       "terms": [
-        "impact loading",
-        "impact resistance",
-        "low-velocity impact",
-        "high-velocity impact",
-        "impact damage",
+        "impact",
+        "penetration",
+        "perforation",
         "ballistic",
         "projectile",
-        "perforation",
-        "blast loading",
-        "blast resistance",
+        "blast",
         "shock wave",
         "shock compression",
         "spallation",
-        "high strain rate",
-        "dynamic fracture",
-        "fracture toughness",
-        "crack propagation",
+        "spalling",
+        "strain rate",
         "crashworthiness",
         "energy absorption"
       ]
     },
     {
-      "label": "混凝土",
+      "label": "断裂·损伤·本构",
+      "terms": [
+        "fracture",
+        "fracture toughness",
+        "crack propagation",
+        "damage",
+        "constitutive",
+        "fatigue"
+      ]
+    },
+    {
+      "label": "混凝土·水泥基",
       "terms": [
         "3D printed concrete",
         "3d-printed concrete",
