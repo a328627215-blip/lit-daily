@@ -245,12 +245,17 @@ function withShareCode(url) {
   } catch (error) {
     // 忽略，走相对路径
   }
+  return withShareCodeLocal(out);
+}
+
+// 只补分享码、不加数据根：用于数据源（GitHub Pages）不可达时回退本目录静态文件。
+function withShareCodeLocal(url) {
   try {
     const code = new URLSearchParams(location.search).get("sharecode");
-    if (!code) return out;
-    return out + (out.indexOf("?") >= 0 ? "&" : "?") + "sharecode=" + encodeURIComponent(code);
+    if (!code) return url;
+    return url + (url.indexOf("?") >= 0 ? "&" : "?") + "sharecode=" + encodeURIComponent(code);
   } catch (error) {
-    return out;
+    return url;
   }
 }
 
@@ -306,6 +311,18 @@ async function loadArticlesFromFile() {
   } catch (_) {
     // 回退到完整 data.json
   }
+  // 远端数据源（GitHub Pages）拉不到时，退回本目录随站点打包的静态文件（可能略旧）。
+  if (dataBase()) {
+    try {
+      const localIdx = await fetch(withShareCodeLocal("index.json?v=" + v), { cache: "no-store" });
+      if (localIdx.ok) {
+        const list = await localIdx.json();
+        if (Array.isArray(list) && list.length) return list;
+      }
+    } catch (_) {
+      // 继续往下
+    }
+  }
   try {
     const res = await fetch(withShareCode("data.json?v=" + v), { cache: "no-store" });
     if (res.ok) {
@@ -314,6 +331,17 @@ async function loadArticlesFromFile() {
     }
   } catch (_) {
     // 回退到内嵌 data.js
+  }
+  if (dataBase()) {
+    try {
+      const localData = await fetch(withShareCodeLocal("data.json?v=" + v), { cache: "no-store" });
+      if (localData.ok) {
+        const list = await localData.json();
+        if (Array.isArray(list) && list.length) return list;
+      }
+    } catch (_) {
+      // 继续往下
+    }
   }
   if (Array.isArray(window.__LIT_DATA__) && window.__LIT_DATA__.length) {
     return window.__LIT_DATA__;
