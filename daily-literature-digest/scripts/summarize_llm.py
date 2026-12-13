@@ -338,9 +338,18 @@ def main(argv: list[str] | None = None) -> int:
     payload = json.loads(data_path.read_text(encoding="utf-8"))
     run_day = str(payload.get("run_id") or date.today().isoformat())[:10]
 
+    # 注意：环境变量存在但为空串（CI 里 `${{ secrets.X }}` 未配置就是这种）时，
+    # os.environ.get 的默认值不会生效，必须再用 `or` 兜一层，否则会拼出
+    # 空 base_url，报 "unknown url type: '/chat/completions'"。
     api_key = os.environ.get("LLM_API_KEY", "").strip()
-    base_url = os.environ.get("LLM_BASE_URL", "https://api.deepseek.com/v1").strip()
-    model = os.environ.get("LLM_MODEL", "deepseek-chat").strip()
+    base_url = os.environ.get("LLM_BASE_URL", "").strip() or "https://api.deepseek.com/v1"
+    model = os.environ.get("LLM_MODEL", "").strip() or "deepseek-chat"
+
+    if not api_key and not args.mock:
+        raise SystemExit(
+            "未配置 LLM_API_KEY。云端请到仓库 Settings → Secrets and variables → Actions 添加；"
+            "本地请设置环境变量。只想验证流程可加 --mock。"
+        )
 
     zh_map = summarize_papers(
         payload.get("papers") or [],
