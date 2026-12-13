@@ -13,6 +13,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: shards
@@ -48,3 +50,32 @@ jobs:
             git commit -m "chore(shards): 刷新站外热词 $(date -u +'%Y-%m-%d')"
             git push
           fi
+
+  # 和日更同理：GITHUB_TOKEN 的提交不会触发 pages.yml，分片不改就永远发不出去。
+  deploy:
+    needs: shards
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 配置 Pages
+        uses: actions/configure-pages@v5
+
+      - name: 打包静态站点
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: literature-online
+
+      - name: 部署
+        id: deployment
+        uses: actions/deploy-pages@v4
