@@ -435,6 +435,28 @@ code { background: #f0f2f5; padding: 1px 5px; border-radius: 4px; font-size: 11p
 }
 .sub-form .field input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
 .sub-form .field input::placeholder { color: #b8bec9; }
+.sub-form .field.wide { min-width: 260px; flex: 1 1 260px; }
+.sub-form .field input[readonly] { background: #f7f8fa; color: var(--muted); }
+.sub-ai {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+}
+.sub-ai-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.sub-ai-head .hint { font-size: 10.5px; color: var(--muted); }
+.sub-key-state {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--amber);
+}
+.sub-key-state.on { color: var(--green); }
 .sub-form .switch-field {
   display: flex;
   align-items: center;
