@@ -13,3 +13,6 @@ config.local.json
 __pycache__/
 *.pyc
 .DS_Store
+
+# 回溯检索清单（本地查询产物，不进仓库）
+output/
