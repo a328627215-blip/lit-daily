@@ -1,0 +1,105 @@
+name: 订阅者关键词推送
+
+on:
+  schedule:
+    # UTC 00:45 = 北京时间 08:45，比主流程晚 15 分钟，错开 SMTP 与 Crossref
+    - cron: "45 0 * * *"
+    # 每 3 小时只补发确认信：新订阅不该等一整天才能确认
+    - cron: "15 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "只打印计划，不发信不写库"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
+      mock_llm:
+        description: "不调模型，用占位摘要验证链路"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
+      only:
+        description: "只处理某个订阅 id（留空=全部）"
+        required: false
+        default: ""
+      confirm_only:
+        description: "只发确认信（不推内容）"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: subscriber-mail
+  cancel-in-progress: false
+
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 依赖（cryptography 解订阅者 key）
+        run: pip install --quiet cryptography
+
+      - name: 按订阅者关键词推送
+        env:
+          # publishableKey 本来就是公开的（在网页源码里），不属于机密
+          WB_DB_ENDPOINT: "https://literature-online.app.workbuddy.host"
+          WB_DB_KEY: "wbpk_uKjisjeU1ccXmC5ZOw0TC4_CVNXYB6ezHDJ9jBJHDUQBcPU2LCUy44N"
+          # 确认/退订页面要写云库，只有托管域名能写（Pages 域名会被云端 403）
+          SITE_BASE: "https://literature-online.app.workbuddy.host"
+          SITE_SHARECODE: "VSY5O7I52R"
+          CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          # PDF 附件中转：本机预生成上传到私有仓库，这里按 DOI 取回附到邮件
+          ATTACH_REPO: "a328627215-blip/lit-daily-attachments"
+          ATTACH_TOKEN: ${{ secrets.ATTACH_TOKEN }}
+          SUBSCRIBER_KEY_PRIVATE: ${{ secrets.SUBSCRIBER_KEY_PRIVATE }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          SMTP_FROM_NAME: ${{ secrets.SMTP_FROM_NAME }}
+        run: |
+          EXTRA=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            EXTRA="$EXTRA --dry-run"
+          fi
+          if [ "${{ github.event.inputs.mock_llm }}" = "true" ]; then
+            EXTRA="$EXTRA --mock-llm"
+          fi
+          if [ "${{ github.event.schedule }}" = "15 */3 * * *" ]; then
+            EXTRA="$EXTRA --confirm-only"
+          fi
+          if [ "${{ github.event.inputs.confirm_only }}" = "true" ]; then
+            EXTRA="$EXTRA --confirm-only"
+          fi
+          if [ -n "${{ github.event.inputs.only }}" ]; then
+            EXTRA="$EXTRA --only ${{ github.event.inputs.only }}"
+          fi
+          python tools/subscriber_mail.py $EXTRA
+
+      - name: 提交去重台账
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A subscribers 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "台账无变化"
+          else
+            git commit -m "chore(subscribers): 更新推送台账 $(date -u +'%Y-%m-%d')"
+            git push
+          fi
