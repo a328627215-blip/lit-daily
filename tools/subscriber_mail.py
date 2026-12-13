@@ -1,0 +1,519 @@
+"""订阅者邮件推送：读云库订阅 → 按关键词抓 Crossref/OpenAlex → 用订阅者自己的
+AI 额度生成中文摘要 → SMTP 发送 → 写回状态与去重台账。
+
+设计要点（为什么这么做）：
+- 云库的 email_subscriptions / profile_keywords 对 publishableKey 开放读写，所以
+  GitHub Actions 不需要任何管理员凭据（也不需要 service role key）。
+- 订阅者的 LLM key 在浏览器里用 RSA-OAEP 公钥加密，库里只有密文；私钥只在
+  SUBSCRIBER_KEY_PRIVATE Secret 里，本脚本运行时才解密。库里被拖走也解不开。
+- 去重台账写在仓库的 subscribers/ledger/ 下（Actions 可提交），不依赖库里的写权限。
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import html
+import json
+import os
+import re
+import smtplib
+import ssl
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from email.header import Header
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from email.utils import formataddr, formatdate
+from pathlib import Path
+
+DB_ENDPOINT = os.environ.get("WB_DB_ENDPOINT", "https://literature-online.app.workbuddy.host").rstrip("/")
+DB_KEY = os.environ.get("WB_DB_KEY", "").strip()
+SITE_BASE = os.environ.get("SITE_BASE", "https://a328627215-blip.github.io/lit-daily").rstrip("/")
+CROSSREF_MAILTO = os.environ.get("CROSSREF_MAILTO", "").strip()
+PRIVATE_KEY_PEM = os.environ.get("SUBSCRIBER_KEY_PRIVATE", "").strip()
+SMTP_HOST = os.environ.get("SMTP_HOST", "").strip()
+SMTP_PORT = int(os.environ.get("SMTP_PORT", "465") or 465)
+SMTP_USER = os.environ.get("SMTP_USER", "").strip()
+SMTP_PASS = os.environ.get("SMTP_PASS", "").strip()
+SMTP_FROM_NAME = os.environ.get("SMTP_FROM_NAME", "").strip() or "文献在线 · 每日关键词"
+UA = f"lit-subscriber-mail/1.0 (mailto:{CROSSREF_MAILTO or 'noreply@example.com'})"
+
+LEDGER_DIR = Path("subscribers/ledger")
+LOOKBACK_DAYS = 3
+PER_KEYWORD = 20
+MAX_SUBS = 25
+
+# 中文关键词必须先映射成英文检索词，否则 Crossref/OpenAlex 会返回一堆风马牛不相及的结果
+# （实测「超高性能混凝土」直接进 Crossref 会捞到法学教学论文）。
+ZH_MAP = {
+    "断裂": ["fracture"], "断裂力学": ["fracture mechanics"],
+    "混凝土": ["concrete"], "超高韧性混凝土": ["UHPC", "ultra-high performance concrete"],
+    "超高性能混凝土": ["UHPC", "ultra-high performance concrete"],
+    "超材料": ["metamaterial", "metamaterials"], "冲击": ["impact", "impact loading"],
+    "侵彻": ["penetration"], "侵彻力学": ["penetration mechanics"],
+    "损伤": ["damage"], "损伤演化": ["damage evolution"],
+    "纤维": ["fiber"], "纤维增强": ["fiber reinforced"],
+    "吸能": ["energy absorption"], "缓冲": ["cushion", "energy dissipation"],
+    "有限元": ["finite element"], "数值模拟": ["numerical simulation"],
+    "机器学习": ["machine learning"], "深度学习": ["deep learning"],
+    "神经网络": ["neural network"], "地聚物": ["geopolymer"],
+    "钢筋": ["rebar", "reinforcement"], "粘结": ["bond"], "界面": ["interface"],
+    "动态": ["dynamic"], "爆炸": ["blast", "explosion"], "疲劳": ["fatigue"],
+    "蠕变": ["creep"], "断裂韧性": ["fracture toughness"], "复合材料": ["composite"],
+    "多孔材料": ["porous material"], "蜂窝": ["honeycomb"], "点阵": ["lattice"],
+    "增材制造": ["additive manufacturing"], "3D打印": ["3D printing"],
+    "盾构": ["shield tunnel"], "隧道": ["tunnel"], "抗震": ["seismic"],
+    "冲击波": ["shock wave"], "应变率": ["strain rate"], "本构": ["constitutive model"],
+}
+
+
+def expand_kw(keyword: str) -> list[str]:
+    kw = (keyword or "").strip()
+    if not kw:
+        return []
+    if re.search(r"[\u4e00-\u9fa5]", kw):
+        return list(ZH_MAP.get(kw, []))
+    return [kw]
+
+
+# ---------------------------------------------------------------- 云库 REST
+def db(path: str, method: str = "GET", body: dict | None = None):
+    url = f"{DB_ENDPOINT}/.cloud/database/rest/{path}"
+    headers = {"x-wb-webapp-access-key": DB_KEY, "User-Agent": UA}
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode()
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, method=method, headers=headers)
+    with urllib.request.urlopen(req, timeout=40) as res:
+        raw = res.read()
+    return json.loads(raw) if raw.strip() else None
+
+
+def patch_sub(sub_id: str, fields: dict) -> None:
+    body = dict(fields)
+    body.setdefault("updated_at", datetime.now(timezone.utc).isoformat())
+    try:
+        db(f"email_subscriptions?id=eq.{urllib.parse.quote(sub_id)}", "PATCH", body)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [warn] 写回 {sub_id} 失败：{exc}")
+
+
+# ---------------------------------------------------------------- 加解密
+def decrypt_key(b64_ct: str) -> str:
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import padding
+
+    priv = serialization.load_pem_private_key(PRIVATE_KEY_PEM.encode(), password=None)
+    ct = base64.b64decode(b64_ct)
+    return priv.decrypt(ct, padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None)).decode()
+
+
+# ---------------------------------------------------------------- 抓论文
+def _get_json(url: str, timeout: int = 30):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        return json.loads(res.read().decode("utf-8", "replace"))
+
+
+def _strip_tags(text: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text or "")).strip()
+
+
+def fetch_crossref(term: str, since: date) -> list[dict]:
+    params = {
+        "query.bibliographic": term,
+        "filter": f"from-index-date:{since.isoformat()}",
+        "rows": str(PER_KEYWORD),
+        "select": "DOI,title,container-title,published,issued,abstract,author,URL",
+        "sort": "indexed",
+        "order": "desc",
+    }
+    if CROSSREF_MAILTO:
+        params["mailto"] = CROSSREF_MAILTO
+    url = "https://api.crossref.org/works?" + urllib.parse.urlencode(params)
+    out = []
+    try:
+        for it in _get_json(url).get("message", {}).get("items", []):
+            doi = (it.get("DOI") or "").strip()
+            if not doi:
+                continue
+            parts = (it.get("published") or it.get("issued") or {}).get("date-parts") or [[]]
+            dp = parts[0] if parts else []
+            pub = date(int(dp[0]), int(dp[1]) if len(dp) > 1 else 1, int(dp[2]) if len(dp) > 2 else 1) if dp else None
+            authors = []
+            for a in it.get("author") or []:
+                name = " ".join(x for x in [a.get("given"), a.get("family")] if x).strip()
+                if name:
+                    authors.append(name)
+            out.append({
+                "doi": doi,
+                "title": _strip_tags((it.get("title") or [""])[0]),
+                "journal": (it.get("container-title") or [""])[0],
+                "date": pub.isoformat() if pub else "",
+                "abstract": _strip_tags(it.get("abstract") or ""),
+                "authors": authors[:8],
+                "url": it.get("URL") or f"https://doi.org/{doi}",
+                "source": "Crossref",
+                "term": term,
+            })
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [warn] Crossref「{term}」失败：{exc}")
+    return out
+
+
+def fetch_openalex(term: str, since: date) -> list[dict]:
+    params = {
+        "search": term,
+        "filter": f"from_publication_date:{since.isoformat()}",
+        "per-page": str(PER_KEYWORD),
+        "sort": "publication_date:desc",
+    }
+    if CROSSREF_MAILTO:
+        params["mailto"] = CROSSREF_MAILTO
+    url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
+    out = []
+    try:
+        for it in _get_json(url).get("results", []):
+            doi = (it.get("doi") or "").replace("https://doi.org/", "").strip()
+            if not doi:
+                continue
+            inv = it.get("abstract_inverted_index") or {}
+            words: list[tuple[int, str]] = []
+            for w, positions in inv.items():
+                for p in positions:
+                    words.append((p, w))
+            abstract = " ".join(w for _, w in sorted(words))
+            loc = it.get("primary_location") or {}
+            src = loc.get("source") or {}
+            out.append({
+                "doi": doi,
+                "title": _strip_tags(it.get("title") or ""),
+                "journal": src.get("display_name") or "",
+                "date": it.get("publication_date") or "",
+                "abstract": _strip_tags(abstract),
+                "authors": [a.get("author", {}).get("display_name", "") for a in (it.get("authorships") or [])][:8],
+                "url": f"https://doi.org/{doi}",
+                "source": "OpenAlex",
+                "term": term,
+            })
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [warn] OpenAlex「{term}」失败：{exc}")
+    return out
+
+
+def gather(keywords: list[str], since: date, seen_dois: set[str]) -> tuple[list[dict], list[str]]:
+    """按关键词抓取并做相关性过滤；返回 (论文, 无法检索的关键词)。"""
+    pool: dict[str, dict] = {}
+    skipped: list[str] = []
+    for kw in keywords[:6]:
+        terms = expand_kw(kw)
+        if not terms:
+            skipped.append(kw)
+            continue
+        for term in terms:
+            for item in fetch_crossref(term, since) + fetch_openalex(term, since):
+                key = item["doi"].lower()
+                if key in pool or key in seen_dois:
+                    continue
+                # 相关性闸门：检索词必须真的出现在标题或摘要里，否则不进邮件。
+                hay = (item["title"] + " " + item["abstract"]).lower()
+                if not any(t.lower() in hay for t in terms):
+                    continue
+                if not item["abstract"] and not item["title"]:
+                    continue
+                item["term"] = kw
+                pool[key] = item
+            time.sleep(0.4)
+    items = list(pool.values())
+    items.sort(key=lambda x: x.get("date") or "", reverse=True)
+    return items, skipped
+
+
+# ---------------------------------------------------------------- AI 摘要
+SUMMARY_PROMPT = (
+    "你是土木/材料/力学方向的科研助理。基于给出的论文标题和英文摘要，写中文解读。"
+    "只输出下面这样的纯文本，不要 markdown 标题、不要客套话：\n"
+    "摘要：<问题→方法→发现，发现里必须带原文的具体数值或量级；原文没有数值就写清结论>\n"
+    "创新点：<一句话>\n"
+    "边界：<一句有原文依据的限定；原文没讨论就写「论文未讨论外推条件」>\n"
+    "总长度不超过 240 字。摘要缺失时只写「摘要暂缺」四个字。"
+)
+
+
+def summarize(item: dict, api_key: str, base_url: str, model: str, mock: bool) -> str:
+    if mock:
+        return "摘要：这是 mock 环境的占位解读，用于验证链路。\n创新点：mock。\n边界：论文未讨论外推条件。"
+    if not item.get("abstract"):
+        return "摘要暂缺"
+    user = (
+        f"标题：{item['title']}\n期刊：{item['journal']}\n日期：{item['date']}\n"
+        f"英文摘要：{item['abstract'][:2600]}\n"
+    )
+    body = {
+        "model": model,
+        "messages": [{"role": "system", "content": SUMMARY_PROMPT}, {"role": "user", "content": user}],
+        "temperature": 0.3,
+        "max_tokens": 700,
+    }
+    req = urllib.request.Request(
+        base_url.rstrip("/") + "/chat/completions",
+        data=json.dumps(body).encode(),
+        method="POST",
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json", "User-Agent": UA},
+    )
+    with urllib.request.urlopen(req, timeout=90) as res:
+        payload = json.loads(res.read().decode("utf-8", "replace"))
+    return (payload.get("choices") or [{}])[0].get("message", {}).get("content", "").strip()
+
+
+# ---------------------------------------------------------------- 渲染
+def render_html(sub: dict, items: list[dict], summaries: list[str]) -> str:
+    rows = []
+    for i, (it, sm) in enumerate(zip(items, summaries), 1):
+        paras = "".join(
+            f'<p style="margin:0 0 6px;font-size:13px;line-height:1.75;color:#374151">{html.escape(line.strip())}</p>'
+            for line in sm.splitlines() if line.strip()
+        )
+        authors = ", ".join(it["authors"][:4]) + ("…" if len(it["authors"]) > 4 else "")
+        rows.append(
+            f'<table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:0 0 18px">'
+            f'<tr><td style="padding:0 0 6px">'
+            f'<div style="font-size:15px;font-weight:600;color:#111827;line-height:1.55">{i}. {html.escape(it["title"])}</div>'
+            f'<div style="font-size:11.5px;color:#6b7280;margin-top:4px">'
+            f'{html.escape(it["journal"])} ｜ {html.escape(it["date"]) or "日期未知"} ｜ '
+            f'<a href="{html.escape(it["url"])}" style="color:#2563eb;text-decoration:none">DOI {html.escape(it["doi"])}</a>'
+            f'{" ｜ " + html.escape(authors) if authors else ""}</div></td></tr>'
+            f'<tr><td style="padding:8px 10px;background:#f8fafc;border-left:3px solid #c7d2fe">{paras}</td></tr>'
+            f'</table>'
+        )
+    unsub = f"{SITE_BASE}/unsubscribe.html?id={urllib.parse.quote(sub['id'])}&t={urllib.parse.quote(sub.get('unsubscribe_token') or '')}"
+    return (
+        '<div style="margin:0;padding:18px 10px;background:#EEF1F5;'
+        'font-family:-apple-system,\'Segoe UI\',Roboto,\'PingFang SC\',\'Microsoft YaHei\',sans-serif">'
+        '<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse"><tr><td align="center">'
+        '<table cellpadding="0" cellspacing="0" width="680" style="width:100%;max-width:680px;border-collapse:collapse;'
+        'background:#fff;border:1px solid #E3E8EE">'
+        '<tr><td style="padding:26px 26px 8px">'
+        f'<div style="font-size:11.5px;color:#6b7280">关键词：{html.escape("、".join(sub["keywords"]))} · {date.today().isoformat()}</div>'
+        '<h2 style="margin:6px 0 4px;font-size:20px;color:#111827">今日命中 ' + str(len(items)) + ' 篇新论文</h2>'
+        '<div style="font-size:12px;color:#6b7280;margin-bottom:18px">'
+        '首作者单位、全文 PDF 请点 DOI 到出版页查看；本信由你自己的 AI 额度生成中文解读。</div>'
+        + "".join(rows) +
+        '<div style="margin-top:22px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:11.5px;color:#9ca3af">'
+        f'不想再收：<a href="{html.escape(unsub)}" style="color:#9ca3af">一键退订</a>'
+        f'　·　更多文献：<a href="{SITE_BASE}/" style="color:#9ca3af">文献在线</a></div>'
+        '</td></tr></table></td></tr></table></div>'
+    )
+
+
+def render_confirm(sub: dict) -> str:
+    link = f"{SITE_BASE}/confirm.html?id={urllib.parse.quote(sub['id'])}&t={urllib.parse.quote(sub.get('confirm_token') or '')}"
+    return (
+        '<div style="font-family:-apple-system,\'Segoe UI\',\'PingFang SC\',sans-serif;'
+        'max-width:560px;margin:0 auto;padding:24px 20px;color:#1f2937">'
+        '<h2 style="margin:0 0 12px;font-size:19px">确认你的邮件订阅</h2>'
+        f'<p style="font-size:14px;line-height:1.8;color:#374151">有人用这个邮箱订阅了「文献在线」的关键词推送。'
+        '如果这是你本人操作，点下面的按钮确认；不是的话直接忽略这封邮件，我们不会向你发送任何内容。</p>'
+        f'<p style="margin:22px 0"><a href="{html.escape(link)}" '
+        'style="display:inline-block;padding:11px 22px;background:#2f6fed;color:#fff;text-decoration:none;'
+        'border-radius:8px;font-size:14px">确认订阅</a></p>'
+        f'<p style="font-size:12px;color:#9ca3af">链接打不开就把这个地址粘到浏览器：<br>{html.escape(link)}</p>'
+        '</div>'
+    )
+
+
+# ---------------------------------------------------------------- SMTP
+def send_mail(to: str, subject: str, html_body: str) -> None:
+    msg = MIMEMultipart("alternative")
+    msg["From"] = formataddr((str(Header(SMTP_FROM_NAME, "utf-8")), SMTP_USER))
+    msg["To"] = to
+    msg["Subject"] = Header(subject, "utf-8")
+    msg["Date"] = formatdate(localtime=True)
+    msg.attach(MIMEText(html_body, "html", "utf-8"))
+    ctx = ssl.create_default_context()
+    if SMTP_PORT == 465:
+        with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, context=ctx, timeout=180) as server:
+            server.login(SMTP_USER, SMTP_PASS)
+            server.sendmail(SMTP_USER, [to], msg.as_string())
+    else:
+        with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=180) as server:
+            server.ehlo()
+            server.starttls(context=ctx)
+            server.ehlo()
+            server.login(SMTP_USER, SMTP_PASS)
+            server.sendmail(SMTP_USER, [to], msg.as_string())
+
+
+# ---------------------------------------------------------------- 台账
+def ledger_path(sub_id: str) -> Path:
+    return LEDGER_DIR / (hashlib.sha1(sub_id.encode()).hexdigest()[:12] + ".json")
+
+
+def load_ledger(sub_id: str) -> set[str]:
+    p = ledger_path(sub_id)
+    if not p.exists():
+        return set()
+    try:
+        return {str(x).lower() for x in json.loads(p.read_text(encoding="utf-8")).get("dois", [])}
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def save_ledger(sub_id: str, dois: set[str]) -> None:
+    LEDGER_DIR.mkdir(parents=True, exist_ok=True)
+    keep = sorted(dois)[-400:]
+    ledger_path(sub_id).write_text(
+        json.dumps({"dois": keep, "updated": datetime.now(timezone.utc).isoformat()}, ensure_ascii=False, indent=1),
+        encoding="utf-8",
+    )
+
+
+# ---------------------------------------------------------------- 主流程
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="按订阅者关键词推送论文（云库 + 订阅者自带 AI 额度）")
+    ap.add_argument("--dry-run", action="store_true", help="不发信、不写库，只打印计划")
+    ap.add_argument("--mock-llm", action="store_true", help="不调模型，用占位摘要验证链路")
+    ap.add_argument("--only", default="", help="只处理指定订阅 id")
+    ap.add_argument("--max-subs", type=int, default=MAX_SUBS)
+    args = ap.parse_args(argv)
+
+    if not DB_KEY:
+        print("缺少 WB_DB_KEY（站点 publishableKey）")
+        return 2
+    if not args.dry_run and not (SMTP_HOST and SMTP_USER and SMTP_PASS):
+        print("缺少 SMTP_HOST/SMTP_USER/SMTP_PASS")
+        return 2
+    if not args.mock_llm and not PRIVATE_KEY_PEM:
+        print("缺少 SUBSCRIBER_KEY_PRIVATE，无法解密订阅者 key")
+        return 2
+
+    subs = db("email_subscriptions?select=*&enabled=eq.true&order=created_at.asc") or []
+    if args.only:
+        subs = [s for s in subs if s["id"] == args.only]
+    print(f"启用中的订阅：{len(subs)} 条")
+    if not subs:
+        return 0
+    if len(subs) > args.max_subs:
+        print(f"超过单轮上限 {args.max_subs}，本轮只处理前 {args.max_subs} 条")
+        subs = subs[: args.max_subs]
+
+    kw_rows = db("profile_keywords?select=profile_key,keyword") or []
+    kw_map: dict[str, list[str]] = {}
+    for row in kw_rows:
+        k = (row.get("keyword") or "").strip()
+        if k:
+            kw_map.setdefault(row["profile_key"], []).append(k)
+
+    today = date.today()
+    since = today - timedelta(days=LOOKBACK_DAYS)
+    sent_total = 0
+
+    for sub in subs:
+        sid = sub["id"]
+        email = sub.get("email") or ""
+        kws = list(dict.fromkeys(kw_map.get(sid, [])))[:12]
+        print(f"\n--- {email} ({sid}) 关键词 {len(kws)} 个")
+
+        if not sub.get("unsubscribe_token"):
+            token = base64.urlsafe_b64encode(os.urandom(12)).decode().rstrip("=")
+            sub["unsubscribe_token"] = token
+            if not args.dry_run:
+                patch_sub(sid, {"unsubscribe_token": token})
+
+        if not sub.get("confirmed"):
+            if sub.get("confirm_sent_at"):
+                print("  待确认（确认信已发过），本轮跳过")
+                continue
+            token = sub.get("confirm_token") or base64.urlsafe_b64encode(os.urandom(12)).decode().rstrip("=")
+            sub["confirm_token"] = token
+            if args.dry_run:
+                print(f"  [dry] 会发确认信到 {email}")
+            else:
+                send_mail(email, "确认订阅 · 文献在线关键词推送", render_confirm(sub))
+                patch_sub(sid, {"confirm_token": token, "confirm_sent_at": datetime.now(timezone.utc).isoformat(),
+                                "last_status": "待确认：确认信已发送"})
+                print("  已发确认信")
+            continue
+
+        if sub.get("frequency") == "weekly" and today.weekday() != 0:
+            print("  每周一推送，今天不是周一，跳过")
+            continue
+
+        if not sub.get("llm_key_enc"):
+            print("  未配置 AI 额度，跳过")
+            if not args.dry_run:
+                patch_sub(sid, {"last_status": "未配置 AI 额度，未发送"})
+            continue
+
+        if not kws:
+            print("  无关键词，跳过")
+            if not args.dry_run:
+                patch_sub(sid, {"last_status": "无关键词，未发送"})
+            continue
+
+        try:
+            api_key = decrypt_key(sub["llm_key_enc"])
+        except Exception as exc:  # noqa: BLE001
+            print(f"  解密失败：{exc}")
+            if not args.dry_run:
+                patch_sub(sid, {"last_status": "密钥无法解密，请在站点重新填写 API Key"})
+            continue
+
+        base_url = (sub.get("llm_base_url") or "https://api.deepseek.com/v1").strip()
+        model = (sub.get("llm_model") or "deepseek-chat").strip()
+        max_items = int(sub.get("max_items") or 8)
+
+        seen = load_ledger(sid)
+        items, skipped = gather(kws, since, seen)
+        print(f"  命中 {len(items)} 篇（已扣除台账 {len(seen)} 条）")
+        if skipped:
+            print(f"  无法检索的关键词（不在中英映射表里）：{', '.join(skipped)}")
+        if not items:
+            if not args.dry_run:
+                note = "今日无新论文" + (f"；跳过词典外关键词 {len(skipped)} 个" if skipped else "")
+                patch_sub(sid, {"last_status": note})
+            continue
+        items = items[:max_items]
+
+        summaries = []
+        for it in items:
+            try:
+                summaries.append(summarize(it, api_key, base_url, model, args.mock_llm))
+            except Exception as exc:  # noqa: BLE001
+                print(f"  [warn] AI 摘要失败（{it['doi']}）：{exc}")
+                summaries.append("摘要暂缺")
+
+        subject = f"关键词速递 · {today.isoformat()} · {len(items)} 篇"
+        if args.dry_run:
+            print(f"  [dry] 会发送 {len(items)} 篇到 {email}")
+            for it in items:
+                print("    ", it["doi"], it["title"][:60])
+            continue
+
+        try:
+            send_mail(email, subject, render_html(dict(sub, keywords=kws), items, summaries))
+        except Exception as exc:  # noqa: BLE001
+            print(f"  发送失败：{exc}")
+            patch_sub(sid, {"last_status": f"发送失败：{type(exc).__name__}"})
+            continue
+
+        seen.update(it["doi"].lower() for it in items)
+        save_ledger(sid, seen)
+        patch_sub(sid, {"last_sent_at": datetime.now(timezone.utc).isoformat(),
+                        "last_status": f"已发送 {len(items)} 条"})
+        sent_total += 1
+        print(f"  已发送 {len(items)} 条 → {email}")
+
+    print(f"\n本轮完成：{sent_total} 封")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
