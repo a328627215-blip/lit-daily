@@ -27,6 +27,7 @@ import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from email.header import Header
+from email.mime.application import MIMEApplication
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.utils import formataddr, formatdate
@@ -48,6 +49,18 @@ SMTP_PORT = int(os.environ.get("SMTP_PORT", "465") or 465)
 SMTP_USER = os.environ.get("SMTP_USER", "").strip()
 SMTP_PASS = os.environ.get("SMTP_PASS", "").strip()
 SMTP_FROM_NAME = os.environ.get("SMTP_FROM_NAME", "").strip() or "文献在线 · 每日关键词"
+# PDF 附件走私有仓库中转：本机预生成（Elsevier 只在住宅/机构网络放行全文），
+# 云端这里只按 DOI 取回附件挂到邮件上。没配 token 就静默跳过，不影响发信。
+ATTACH_REPO = os.environ.get("ATTACH_REPO", "a328627215-blip/lit-daily-attachments").strip()
+ATTACH_TOKEN = os.environ.get("ATTACH_TOKEN", "").strip()
+
+# 业务日期一律按北京时间算。Actions 跑在 UTC 00:45（北京 08:45），UTC 还是前一天，
+# 若用 date.today() 会让邮件日期、附件包名、回看窗口全部错一天。
+TZ_CN = timezone(timedelta(hours=8))
+
+
+def biz_today() -> date:
+    return datetime.now(TZ_CN).date()
 def site_url(path: str, **params) -> str:
     """拼托管站链接：带上分享码，再附业务参数。"""
     query = []
@@ -504,7 +517,9 @@ def summarize(item: dict, api_key: str, base_url: str, model: str, mock: bool) -
 
 
 # ---------------------------------------------------------------- 渲染
-def render_html(sub: dict, items: list[dict], summaries: list[str]) -> str:
+def render_html(sub: dict, items: list[dict], summaries: list[str],
+                attach_dois: set[str] | None = None) -> str:
+    attach_dois = attach_dois or set()
     rows = []
     for i, (it, sm) in enumerate(zip(items, summaries), 1):
         paras = "".join(
@@ -512,10 +527,13 @@ def render_html(sub: dict, items: list[dict], summaries: list[str]) -> str:
             for line in sm.splitlines() if line.strip()
         )
         authors = ", ".join(it["authors"][:4]) + ("…" if len(it["authors"]) > 4 else "")
+        badge = ('<span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;'
+                 'background:#dcfce7;color:#166534;font-size:10.5px">PDF 已附</span>'
+                 if it["doi"].lower() in attach_dois else "")
         rows.append(
             f'<table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:0 0 18px">'
             f'<tr><td style="padding:0 0 6px">'
-            f'<div style="font-size:15px;font-weight:600;color:#111827;line-height:1.55">{i}. {html.escape(it["title"])}</div>'
+            f'<div style="font-size:15px;font-weight:600;color:#111827;line-height:1.55">{i}. {html.escape(it["title"])}{badge}</div>'
             f'<div style="font-size:11.5px;color:#6b7280;margin-top:4px">'
             f'{html.escape(it["journal"])} ｜ {html.escape(it["date"]) or "日期未知"} ｜ '
             f'<a href="{html.escape(it["url"])}" style="color:#2563eb;text-decoration:none">DOI {html.escape(it["doi"])}</a>'
@@ -531,7 +549,7 @@ def render_html(sub: dict, items: list[dict], summaries: list[str]) -> str:
         '<table cellpadding="0" cellspacing="0" width="680" style="width:100%;max-width:680px;border-collapse:collapse;'
         'background:#fff;border:1px solid #E3E8EE">'
         '<tr><td style="padding:26px 26px 8px">'
-        f'<div style="font-size:11.5px;color:#6b7280">关键词：{html.escape("、".join(sub["keywords"]))} · {date.today().isoformat()}'
+        f'<div style="font-size:11.5px;color:#6b7280">关键词：{html.escape("、".join(sub["keywords"]))} · {biz_today().isoformat()}'
         + ('　·　检索范围：仅限我接入的期刊' if sub.get("restrict_journals") else '')
         + '</div>'
         '<h2 style="margin:6px 0 4px;font-size:20px;color:#111827">今日命中 ' + str(len(items)) + ' 篇新论文</h2>'
@@ -562,13 +580,25 @@ def render_confirm(sub: dict) -> str:
 
 
 # ---------------------------------------------------------------- SMTP
-def send_mail(to: str, subject: str, html_body: str) -> None:
-    msg = MIMEMultipart("alternative")
+def send_mail(to: str, subject: str, html_body: str,
+              attachments: list[tuple[str, bytes]] | None = None) -> None:
+    if attachments:
+        msg = MIMEMultipart("mixed")
+        alt = MIMEMultipart("alternative")
+        alt.attach(MIMEText(html_body, "html", "utf-8"))
+        msg.attach(alt)
+        for name, blob in attachments:
+            part = MIMEApplication(blob, _subtype="pdf")
+            part.add_header("Content-Disposition", "attachment",
+                            filename=("utf-8", "", name))
+            msg.attach(part)
+    else:
+        msg = MIMEMultipart("alternative")
+        msg.attach(MIMEText(html_body, "html", "utf-8"))
     msg["From"] = formataddr((str(Header(SMTP_FROM_NAME, "utf-8")), SMTP_USER))
     msg["To"] = to
     msg["Subject"] = Header(subject, "utf-8")
     msg["Date"] = formatdate(localtime=True)
-    msg.attach(MIMEText(html_body, "html", "utf-8"))
     ctx = ssl.create_default_context()
     if SMTP_PORT == 465:
         with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, context=ctx, timeout=180) as server:
@@ -581,6 +611,88 @@ def send_mail(to: str, subject: str, html_body: str) -> None:
             server.ehlo()
             server.login(SMTP_USER, SMTP_PASS)
             server.sendmail(SMTP_USER, [to], msg.as_string())
+
+
+# ---------------------------------------------------------------- PDF 附件（私有仓库中转）
+_ATTACH_CACHE: dict | None = None
+
+
+def _attach_index() -> dict[str, dict]:
+    """读今天的附件清单（私有仓库 release 里的 manifest.json）；读不到就是空。"""
+    global _ATTACH_CACHE
+    if _ATTACH_CACHE is not None:
+        return _ATTACH_CACHE
+    _ATTACH_CACHE = {}
+    if not (ATTACH_TOKEN and ATTACH_REPO):
+        return _ATTACH_CACHE
+    tag = biz_today().isoformat()
+    try:
+        url = f"https://api.github.com/repos/{ATTACH_REPO}/releases/tags/{tag}"
+        rel = _gh_json(url)
+        assets = {a["name"]: a for a in rel.get("assets") or []}
+        man = assets.get("manifest.json")
+        if not man:
+            return _ATTACH_CACHE
+        blob = _gh_download(man["url"])
+        data = json.loads(blob.decode() or "{}")
+        for doi, info in (data.get("items") or {}).items():
+            name = info.get("asset")
+            if name and name in assets:
+                _ATTACH_CACHE[doi.lower()] = {"asset": assets[name], "title": info.get("title") or ""}
+        print(f"  可用 PDF 附件 {len(_ATTACH_CACHE)} 篇")
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [warn] 读附件清单失败：{exc}")
+    return _ATTACH_CACHE
+
+
+def _gh_download(url: str) -> bytes:
+    req = urllib.request.Request(url, headers={
+        "Authorization": "Bearer " + ATTACH_TOKEN,
+        "Accept": "application/octet-stream",
+        "User-Agent": "lit-digest/1.0",
+    })
+    with urllib.request.urlopen(req, timeout=180) as r:
+        return r.read()
+
+
+def collect_attachments(items: list[dict], limit: int = 3,
+                        max_mb: float = 10.0) -> list[tuple[str, bytes]]:
+    """按邮件顺序挑前几篇有 PDF 的，控制在邮箱能收的体积内。"""
+    idx = _attach_index()
+    if not idx:
+        return []
+    out: list[tuple[str, bytes]] = []
+    total = 0.0
+    for i, it in enumerate(items, 1):
+        if len(out) >= limit:
+            break
+        hit = idx.get(it["doi"].lower())
+        if not hit:
+            continue
+        size_mb = (hit["asset"].get("size") or 0) / 1048576
+        if total + size_mb > max_mb:
+            continue
+        try:
+            blob = _gh_download(hit["asset"]["url"])
+        except Exception as exc:  # noqa: BLE001
+            print(f"  [warn] 附件下载失败 {it['doi']}：{exc}")
+            continue
+        if not blob.startswith(b"%PDF"):
+            continue
+        safe = re.sub(r"[^A-Za-z0-9.]+", "_", it["doi"]) + ".pdf"
+        out.append((f"{i:02d}_{safe}", blob))
+        total += size_mb
+    return out
+
+
+def _gh_json(url: str) -> dict:
+    req = urllib.request.Request(url, headers={
+        "Authorization": "Bearer " + ATTACH_TOKEN,
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "lit-digest/1.0",
+    })
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode())
 
 
 # ---------------------------------------------------------------- 台账
@@ -646,7 +758,7 @@ def main(argv=None) -> int:
         if k:
             kw_map.setdefault(row["profile_key"], []).append(k)
 
-    today = date.today()
+    today = biz_today()
     since = today - timedelta(days=LOOKBACK_DAYS)
     sent_total = 0
 
@@ -751,6 +863,15 @@ def main(argv=None) -> int:
                 summaries.append("摘要暂缺")
 
         subject = f"关键词速递 · {today.isoformat()} · {len(items)} 篇"
+        attachments: list[tuple[str, bytes]] = []
+        if not args.dry_run:
+            try:
+                attachments = collect_attachments(items, limit=3, max_mb=10.0)
+            except Exception as exc:  # noqa: BLE001
+                print(f"  [warn] 附件汇总失败：{exc}")
+            if attachments:
+                print(f"  附 PDF {len(attachments)} 个：" + ", ".join(n for n, _ in attachments))
+        attach_dois = {it["doi"].lower() for it in items[:3]} if attachments else set()
         if args.dry_run:
             print(f"  [dry] 会发送 {len(items)} 篇到 {email}")
             for it in items:
@@ -758,7 +879,9 @@ def main(argv=None) -> int:
             continue
 
         try:
-            send_mail(email, subject, render_html(dict(sub, keywords=kws), items, summaries))
+            send_mail(email, subject,
+                      render_html(dict(sub, keywords=kws), items, summaries, attach_dois),
+                      attachments)
         except Exception as exc:  # noqa: BLE001
             print(f"  发送失败：{exc}")
             patch_sub(sid, {"last_status": f"发送失败：{type(exc).__name__}"})
@@ -767,9 +890,9 @@ def main(argv=None) -> int:
         seen.update(it["doi"].lower() for it in items)
         save_ledger(sid, seen)
         patch_sub(sid, {"last_sent_at": datetime.now(timezone.utc).isoformat(),
-                        "last_status": f"已发送 {len(items)} 条"})
+                        "last_status": f"已发送 {len(items)} 条" + (f"，附 PDF {len(attachments)} 个" if attachments else "")})
         sent_total += 1
-        print(f"  已发送 {len(items)} 条 → {email}")
+        print(f"  已发送 {len(items)} 条 → {email}" + (f"（含 {len(attachments)} 个 PDF）" if attachments else ""))
 
     print(f"\n本轮完成：{sent_total} 封")
     return 0
