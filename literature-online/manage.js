@@ -1,0 +1,839 @@
+/* global WorkBuddyCloud */
+// 台账管理页：订阅 / 期刊库 / 数据源。
+// 三种数据各自的事实来源：
+//   · 订阅 → 云库 email_subscriptions + profile_keywords
+//   · 期刊 → 云库 custom_journals（开关的唯一真相），journals.json 只是只读快照
+//   · 数据源 → sources.json（由流水线按真实环境变量生成，不是写死的说明）
+
+const siteConfig = (typeof window !== "undefined" && window.SITE_CONFIG) || {};
+const cloudCfg = siteConfig.cloud || {};
+const cloud = (
+  cloudCfg.enabled &&
+  cloudCfg.endpoint &&
+  cloudCfg.publishableKey &&
+  typeof WorkBuddyCloud !== "undefined" &&
+  WorkBuddyCloud.createWorkBuddyCloud
+)
+  ? WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: cloudCfg.endpoint,
+      oauthRelayBaseUrl: cloudCfg.oauthRelayBaseUrl || "",
+      publishableKey: cloudCfg.publishableKey
+    })
+  : null;
+
+const CLOUD_TIMEOUT = 10000;
+const LLM_PRESETS = {
+  deepseek: { base: "https://api.deepseek.com/v1", model: "deepseek-chat" },
+  openai: { base: "https://api.openai.com/v1", model: "gpt-4o-mini" },
+  moonshot: { base: "https://api.moonshot.cn/v1", model: "moonshot-v1-8k" },
+  custom: { base: "", model: "" }
+};
+
+const state = {
+  profileKey: "",
+  canWrite: false,
+  tab: "subs",
+  subs: [],
+  kwRows: [],
+  journals: [],
+  sources: null,
+  busy: false
+};
+
+/* ------------------------------------------------------------ 基础工具 */
+function $(id) {
+  return document.getElementById(id);
+}
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, ch => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]
+  ));
+}
+
+function getProfileKey() {
+  let key = localStorage.getItem("literature_profile_key");
+  if (!key) {
+    const random = (crypto && crypto.randomUUID)
+      ? crypto.randomUUID().slice(0, 12)
+      : Math.random().toString(36).slice(2) + Date.now().toString(36).slice(-6);
+    key = "p_" + random;
+    localStorage.setItem("literature_profile_key", key);
+  }
+  return key;
+}
+
+function randomToken() {
+  if (crypto && crypto.getRandomValues) {
+    const buf = new Uint8Array(16);
+    crypto.getRandomValues(buf);
+    return Array.from(buf, b => b.toString(16).padStart(2, "0")).join("");
+  }
+  return Math.random().toString(36).slice(2) + Date.now().toString(36);
+}
+
+function validEmail(v) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v || "");
+}
+
+function fmtTime(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  const pad = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "/" + pad(d.getMonth() + 1) + "/" + pad(d.getDate()) +
+    " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+
+function showToast(message, isError) {
+  const el = $("toast");
+  el.textContent = message;
+  el.classList.remove("hidden");
+  el.classList.toggle("error", Boolean(isError));
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => el.classList.add("hidden"), isError ? 6000 : 3200);
+}
+
+function setStatus(message, isError) {
+  const bar = $("statusBar");
+  if (!message) {
+    bar.classList.add("hidden");
+    return;
+  }
+  bar.textContent = message;
+  bar.classList.remove("hidden");
+  bar.classList.toggle("error", Boolean(isError));
+}
+
+function withTimeout(promise, ms, label) {
+  let timer = null;
+  const guard = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error((label || "云端请求") + "超时")), ms);
+  });
+  return Promise.race([Promise.resolve(promise), guard]).finally(() => clearTimeout(timer));
+}
+
+async function unwrap(promiseLike) {
+  const res = await withTimeout(promiseLike, CLOUD_TIMEOUT, "云端查询");
+  if (res && res.error) throw new Error(res.error.message || "云端请求失败");
+  return res && res.data !== undefined ? res.data : res;
+}
+
+async function write(promiseLike) {
+  const res = await withTimeout(promiseLike, CLOUD_TIMEOUT, "云端写入");
+  if (res && res.error) throw new Error(res.error.message || "云端写入失败");
+  return res;
+}
+
+// 数据文件（journals.json / sources.json）优先从 Pages 取，托管站本地目录兜底
+function dataBase() {
+  try {
+    const map = siteConfig.dataBaseByOrigin || {};
+    return map[location.origin] || "";
+  } catch (_) {
+    return "";
+  }
+}
+
+function shareCode() {
+  try {
+    return new URLSearchParams(location.search).get("sharecode") || "";
+  } catch (_) {
+    return "";
+  }
+}
+
+async function fetchData(name) {
+  const base = dataBase();
+  const url = (base ? base + "/" : "") + name + "?v=" + Date.now();
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(name + " HTTP " + res.status);
+  return res.json();
+}
+
+/* ------------------------------------------------------------ 加密上传 API Key */
+async function encryptLlmKey(plain) {
+  const pub = (siteConfig.subscriber && siteConfig.subscriber.publicKey) || "";
+  if (!pub) throw new Error("站点未配置订阅公钥，无法保存 key");
+  if (!window.crypto || !crypto.subtle) throw new Error("当前浏览器不支持加密上传（需要 https）");
+  const der = Uint8Array.from(atob(pub), ch => ch.charCodeAt(0));
+  const key = await crypto.subtle.importKey("spki", der, { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]);
+  const ct = await crypto.subtle.encrypt({ name: "RSA-OAEP" }, key, new TextEncoder().encode(plain));
+  return btoa(String.fromCharCode.apply(null, new Uint8Array(ct)));
+}
+
+/* ------------------------------------------------------------ 加载 */
+async function loadAll() {
+  state.profileKey = getProfileKey();
+  if (!cloud) {
+    setStatus("云端未连接：这个页面只能显示，无法管理。请在托管站打开。", true);
+    return;
+  }
+  setStatus("正在读取云端数据…");
+  try {
+    const [subs, kwRows] = await Promise.all([
+      unwrap(cloud.database.from("email_subscriptions").select("*")),
+      unwrap(cloud.database.from("profile_keywords").select("id,profile_key,keyword"))
+    ]);
+    state.subs = (subs || []).filter(
+      s => s.id === state.profileKey || s.owner_profile === state.profileKey
+    );
+    state.kwRows = kwRows || [];
+  } catch (err) {
+    setStatus("云端读取失败：" + (err && err.message ? err.message : err), true);
+    return;
+  }
+
+  // 期刊：先拿云库（开关真相），再拿快照（离线/兜底 + 内置列表）
+  try {
+    const rows = await unwrap(cloud.database.from("custom_journals").select("*"));
+    state.journals = (rows || []).slice();
+  } catch (_) {
+    state.journals = [];
+  }
+  try {
+    const snap = await fetchData("journals.json");
+    const byId = new Map(state.journals.map(j => [j.id, j]));
+    (snap.journals || []).forEach(j => {
+      if (!byId.has(j.id)) state.journals.push(j);
+    });
+  } catch (_) {
+    // 快照拿不到时用云库结果，够用
+  }
+  if (!state.journals.length) {
+    setStatus("期刊清单为空：云库与 journals.json 都没读到，稍后重试。", true);
+  }
+
+  try {
+    state.sources = await fetchData("sources.json");
+  } catch (_) {
+    state.sources = null;
+  }
+
+  setStatus("");
+  $("cloudInfo").textContent = state.canWrite
+    ? "已连接云端 · 可编辑"
+    : "已连接云端 · 只读模式";
+  renderAll();
+}
+
+/* ------------------------------------------------------------ 我的订阅 */
+function keywordsOf(sid) {
+  return state.kwRows
+    .filter(r => r.profile_key === sid && (r.keyword || "").trim())
+    .map(r => ({ id: r.id, keyword: r.keyword }));
+}
+
+function primarySources() {
+  const main = state.subs.find(s => s.id === state.profileKey) || state.subs[0];
+  const list = main && Array.isArray(main.sources) ? main.sources : ["crossref", "openalex"];
+  return list.length ? list : ["crossref", "openalex"];
+}
+
+function renderSubs() {
+  const box = $("subList");
+  $("tabSubsCount").textContent = String(state.subs.length);
+  if (!state.subs.length) {
+    box.innerHTML = '<div class="empty-tip">还没有订阅。点下面「再订阅一个邮箱」开始。</div>';
+    return;
+  }
+  const src = primarySources();
+  box.innerHTML = state.subs.map(s => {
+    const kws = keywordsOf(s.id);
+    const chips = kws.length
+      ? kws.map(k => '<span class="kw-chip">' + esc(k.keyword) +
+          '<button type="button" class="kw-x" data-act="kw-del" data-sid="' + esc(s.id) +
+          '" data-kid="' + esc(k.id) + '" title="移除">×</button></span>').join("")
+      : '<span class="kw-empty">暂无关键词，收不到任何论文</span>';
+    const badges = [
+      s.confirmed ? '<span class="badge local">已确认</span>' : '<span class="badge C">待确认</span>',
+      s.enabled ? '<span class="badge A">启用中</span>' : '<span class="badge paywalled">已停用</span>',
+      s.llm_key_enc ? '<span class="badge B">已配 AI 额度</span>' : '<span class="badge C">缺 AI 额度</span>',
+      s.id === state.profileKey ? '<span class="badge evidence">主订阅</span>' : ""
+    ].join("");
+    const freq = s.frequency === "weekly" ? "weekly" : "daily";
+    return '' +
+      '<div class="sub-card" data-sid="' + esc(s.id) + '">' +
+        '<div class="sub-card-head">' +
+          '<div class="badges">' + badges + '</div>' +
+          '<div class="sub-card-title">' + esc(s.email || "（未填邮箱）") + '</div>' +
+          '<div class="sub-card-meta">' +
+            "上次发送：" + (s.last_sent_at ? fmtTime(s.last_sent_at) : "从未") +
+            (s.last_status ? " · " + esc(s.last_status) : "") +
+          '</div>' +
+        '</div>' +
+        '<div class="sub-card-grid">' +
+          '<label class="field wide"><span>收件邮箱</span>' +
+            '<input type="email" maxlength="120" data-field="email" value="' + esc(s.email || "") + '"></label>' +
+          '<label class="field"><span>频率</span><select class="select" data-field="frequency">' +
+            '<option value="daily"' + (freq === "daily" ? " selected" : "") + '>每天</option>' +
+            '<option value="weekly"' + (freq === "weekly" ? " selected" : "") + '>每周一</option></select></label>' +
+          '<label class="field"><span>每期条数</span><select class="select" data-field="max_items">' +
+            [5, 8, 12, 20].map(n => '<option value="' + n + '"' + ((s.max_items || 8) === n ? " selected" : "") + '>' + n + ' 条</option>').join("") +
+          '</select></label>' +
+          '<div class="field wide sub-kw"><span>关键词</span>' +
+            '<div class="kw-row">' + chips + '</div>' +
+            '<div class="kw-add">' +
+              '<input type="text" maxlength="40" placeholder="加一个关键词，如 超高温陶瓷" data-field="newkw">' +
+              '<button type="button" class="btn small" data-act="kw-add" data-sid="' + esc(s.id) + '">添加</button>' +
+            '</div>' +
+          '</div>' +
+          '<label class="field wide"><span>AI 额度（API Key 只存密文，永不回显）</span>' +
+            '<input type="password" maxlength="200" autocomplete="off" data-field="llmkey" ' +
+            'placeholder="' + (s.llm_key_enc ? "已保存，留空表示不修改" : "sk-…（不填则不会推送）") + '">' +
+            '<span class="kw-empty">服务商：' + esc(s.llm_base_url || "未设置") + ' · 模型 ' + esc(s.llm_model || "未设置") + '</span>' +
+          '</label>' +
+        '</div>' +
+        '<div class="sub-card-actions">' +
+          '<button type="button" class="btn primary small" data-act="save" data-sid="' + esc(s.id) + '">保存改动</button>' +
+          '<button type="button" class="btn small" data-act="toggle" data-sid="' + esc(s.id) + '">' +
+            (s.enabled ? "停用" : "启用") + '</button>' +
+          '<button type="button" class="btn small" data-act="resend" data-sid="' + esc(s.id) + '">重发确认信</button>' +
+          '<button type="button" class="btn small danger" data-act="del" data-sid="' + esc(s.id) + '">删除订阅</button>' +
+          '<span class="hint">检索源：' + esc(src.join(" + ")) + ' · 确认信由流水线每 3 小时补发一次</span>' +
+        '</div>' +
+      '</div>';
+  }).join("");
+}
+
+/* ------------------------------------------------------------ 期刊库 */
+function priorityBadge(p) {
+  const map = { P0: "A", P1: "B", P2: "C" };
+  return '<span class="badge ' + (map[p] || "C") + '">' + esc(p || "P2") + '</span>';
+}
+
+function renderJournals() {
+  const q = ($("jSearch").value || "").trim().toLowerCase();
+  const filter = $("jFilter").value;
+  const sort = $("jSort").value;
+
+  let list = state.journals.slice();
+  if (q) {
+    list = list.filter(j =>
+      (j.title || "").toLowerCase().includes(q) ||
+      (j.issn || "").toLowerCase().includes(q) ||
+      (j.publisher || "").toLowerCase().includes(q)
+    );
+  }
+  if (filter === "on") list = list.filter(j => j.enabled);
+  if (filter === "off") list = list.filter(j => !j.enabled);
+  if (filter === "custom") list = list.filter(j => !j.builtin);
+
+  if (sort === "title") list.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+  else if (sort === "recent") list.sort((a, b) => String(b.last_date || "").localeCompare(String(a.last_date || "")));
+  else list.sort((a, b) => (b.articles || 0) - (a.articles || 0));
+
+  const total = state.journals.length;
+  const on = state.journals.filter(j => j.enabled).length;
+  const custom = state.journals.filter(j => !j.builtin).length;
+  $("journalSummary").textContent = "共 " + total + " 本 · 启用 " + on + " · 停用 " + (total - on) + " · 你添加的 " + custom;
+  $("tabJournalsCount").textContent = String(total);
+
+  if (!list.length) {
+    $("journalList").innerHTML = '<div class="empty-tip">没有匹配的期刊。</div>';
+    return;
+  }
+  $("journalList").innerHTML = list.map(j => {
+    const acts = [
+      '<button type="button" class="btn small" data-act="j-toggle" data-jid="' + esc(j.id) + '">' +
+        (j.enabled ? "停用" : "启用") + '</button>',
+      j.builtin ? "" : '<button type="button" class="btn small danger" data-act="j-del" data-jid="' + esc(j.id) + '">删除</button>'
+    ].join("");
+    return '' +
+      '<div class="jrow' + (j.enabled ? "" : " off") + '">' +
+        '<div class="jrow-main">' +
+          '<div class="jrow-title">' + esc(j.title || j.issn) +
+            (j.builtin ? ' <span class="badge evidence">内置</span>' : ' <span class="badge ext">自加</span>') +
+            ' ' + priorityBadge(j.priority) +
+          '</div>' +
+          '<div class="jrow-meta">ISSN ' + esc(j.issn || "—") +
+            (j.publisher ? " · " + esc(j.publisher) : "") +
+            " · 已入库 " + (j.articles || 0) + " 篇" +
+            (j.last_date ? " · 最近 " + esc(String(j.last_date).slice(0, 10)) : "") +
+            (j.enabled ? "" : " · 已停用") +
+          '</div>' +
+        '</div>' +
+        '<div class="jrow-acts">' + acts + '</div>' +
+      '</div>';
+  }).join("");
+}
+
+/* ------------------------------------------------------------ 数据源 */
+const SOURCE_META = [
+  {
+    id: "crossref",
+    name: "Crossref",
+    role: "每日刊库抓取 · 关键词检索",
+    key: "crossref_mailto",
+    keyLabel: "邮箱（CROSSREF_MAILTO）",
+    note: "文献元数据的主力来源。ISSN 检索与关键词检索都走它，配了邮箱能拿到更宽松的限流。",
+    personal: true
+  },
+  {
+    id: "openalex",
+    name: "OpenAlex",
+    role: "关键词检索补充",
+    key: "openalex_key",
+    keyLabel: "API Key（可选）",
+    note: "覆盖更广，但匿名调用限流很严（常见 429），失败时由 Crossref 兜住。",
+    personal: true
+  },
+  {
+    id: "elsevier",
+    name: "Elsevier ScienceDirect",
+    role: "摘要补全（Elsevier 系刊）",
+    key: "elsevier_key",
+    keyLabel: "ELSEVIER_API_KEY",
+    note: "没配密钥时这些刊的摘要靠 Crossref 兜底，会出现「摘要暂缺」。密钥只能放在仓库 Secrets 里。",
+    personal: false
+  },
+  {
+    id: "unpaywall",
+    name: "Unpaywall",
+    role: "全文可获取状态判定",
+    key: "crossref_mailto",
+    keyLabel: "邮箱",
+    note: "决定文献卡上「可免费获取 / 需订阅」的徽章，以及统计里的「可获取全文」。",
+    personal: false
+  },
+  {
+    id: "arxiv",
+    name: "arXiv",
+    role: "预印本",
+    key: "include_arxiv",
+    keyLabel: "include_arxiv",
+    note: "当前抓取队列不含预印本；需要的话在仓库 config.github.json 里把 include_arxiv 设为 true。",
+    personal: false
+  }
+];
+
+function renderSources() {
+  const env = (state.sources && state.sources.env) || {};
+  const personal = primarySources();
+  $("tabSourcesCount").textContent = String(SOURCE_META.length);
+
+  const cards = SOURCE_META.map(s => {
+    let ok;
+    let stateText;
+    if (s.id === "arxiv") {
+      ok = Boolean(env.include_arxiv);
+      stateText = ok ? "已启用" : "已关闭";
+    } else if (s.key === "crossref_mailto") {
+      ok = true;
+      stateText = env.crossref_mailto ? "已接入 · 已配置" + s.keyLabel : "已接入 · " + s.keyLabel + " 未配置";
+    } else {
+      ok = Boolean(env[s.key]);
+      stateText = ok ? "已接入 · " + s.keyLabel + " 已配置" : "未接入 · 缺 " + s.keyLabel;
+    }
+    const toggle = s.personal
+      ? '<label class="switch-field"><input type="checkbox" data-act="src-toggle" data-src="' + s.id + '"' +
+        (personal.includes(s.id) ? " checked" : "") + '><span>用于我的订阅检索</span></label>'
+      : '<span class="hint">只读</span>';
+    return '' +
+      '<div class="src-card' + (ok ? "" : " off") + '">' +
+        '<div class="src-head"><strong>' + esc(s.name) + '</strong>' +
+          '<span class="badge ' + (ok ? "local" : "C") + '">' + (ok ? "可用" : "未启用") + '</span></div>' +
+        '<div class="src-role">' + esc(s.role) + '</div>' +
+        '<div class="src-state">' + esc(stateText) + '</div>' +
+        '<div class="src-note">' + esc(s.note) + '</div>' +
+        '<div class="src-foot">' + toggle + '</div>' +
+      '</div>';
+  }).join("");
+  $("sourceList").innerHTML = cards;
+  if (!state.sources) {
+    $("sourceList").insertAdjacentHTML("beforeend",
+      '<div class="empty-tip span-all">sources.json 没读到（流水线还没生成），状态显示为默认值。</div>');
+  }
+}
+
+/* ------------------------------------------------------------ 渲染与切换 */
+function renderAll() {
+  renderSubs();
+  renderJournals();
+  renderSources();
+  switchTab(state.tab);
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tab);
+  });
+  $("panelSubs").classList.toggle("hidden", tab !== "subs");
+  $("panelJournals").classList.toggle("hidden", tab !== "journals");
+  $("panelSources").classList.toggle("hidden", tab !== "sources");
+}
+
+/* ------------------------------------------------------------ 订阅写操作 */
+function findSub(sid) {
+  return state.subs.find(s => s.id === sid);
+}
+
+async function saveSub(sid) {
+  const card = document.querySelector('.sub-card[data-sid="' + sid + '"]');
+  const sub = findSub(sid);
+  if (!card || !sub) return;
+  const email = card.querySelector('[data-field="email"]').value.trim();
+  const frequency = card.querySelector('[data-field="frequency"]').value === "weekly" ? "weekly" : "daily";
+  const maxItems = Number(card.querySelector('[data-field="max_items"]').value) || 8;
+  const rawKey = (card.querySelector('[data-field="llmkey"]').value || "").trim();
+
+  if (!validEmail(email)) {
+    showToast("邮箱格式不对", true);
+    return;
+  }
+  const payload = {
+    email: email,
+    frequency: frequency,
+    max_items: maxItems,
+    owner_profile: sub.owner_profile || state.profileKey,
+    updated_at: new Date().toISOString()
+  };
+  if (email !== (sub.email || "")) {
+    // 换邮箱必须重新确认：否则任何人都能把别人的地址改成自己的
+    payload.confirmed = false;
+    payload.confirm_sent_at = null;
+    payload.confirm_token = randomToken();
+  }
+  try {
+    if (rawKey) {
+      if (rawKey.length < 12) throw new Error("API Key 看起来太短");
+      payload.llm_key_enc = await encryptLlmKey(rawKey);
+      payload.llm_key_updated_at = new Date().toISOString();
+      if (!sub.llm_base_url) payload.llm_base_url = LLM_PRESETS.deepseek.base;
+      if (!sub.llm_model) payload.llm_model = LLM_PRESETS.deepseek.model;
+    }
+    await write(cloud.database.from("email_subscriptions").update(payload).eq("id", sid));
+    showToast(payload.confirm_token ? "已保存，邮箱改了要重新确认，确认信稍后自动发" : "已保存");
+    await loadAll();
+  } catch (err) {
+    showToast("保存失败：" + (err && err.message ? err.message : err), true);
+  }
+}
+
+async function toggleSub(sid) {
+  const sub = findSub(sid);
+  if (!sub) return;
+  try {
+    await write(cloud.database.from("email_subscriptions")
+      .update({ enabled: !sub.enabled, updated_at: new Date().toISOString() }).eq("id", sid));
+    showToast(sub.enabled ? "已停用：不再推送内容（订阅还在）" : "已启用：下一个推送日生效");
+    await loadAll();
+  } catch (err) {
+    showToast("操作失败：" + (err && err.message ? err.message : err), true);
+  }
+}
+
+async function resendConfirm(sid) {
+  const sub = findSub(sid);
+  if (!sub) return;
+  try {
+    await write(cloud.database.from("email_subscriptions").update({
+      confirmed: false,
+      confirm_sent_at: null,
+      confirm_token: sub.confirm_token || randomToken(),
+      updated_at: new Date().toISOString()
+    }).eq("id", sid));
+    showToast("已标记为待确认，确认信会在下一次补发批次（最多 3 小时）发出", false);
+    await loadAll();
+  } catch (err) {
+    showToast("操作失败：" + (err && err.message ? err.message : err), true);
+  }
+}
+
+async function deleteSub(sid) {
+  const sub = findSub(sid);
+  if (!sub) return;
+  if (!window.confirm("删除订阅「" + (sub.email || sid) + "」？\n该邮箱将不再收到任何推送，关键词也会一起删掉。")) return;
+  try {
+    await write(cloud.database.from("email_subscriptions").delete().eq("id", sid));
+    const kws = keywordsOf(sid);
+    for (const k of kws) {
+      try {
+        await write(cloud.database.from("profile_keywords").delete().eq("id", k.id));
+      } catch (_) {
+        // 关键词删不掉不阻塞删订阅
+      }
+    }
+    showToast("订阅已删除");
+    await loadAll();
+  } catch (err) {
+    showToast("删除失败：" + (err && err.message ? err.message : err), true);
+  }
+}
+
+async function addKeyword(sid) {
+  const card = document.querySelector('.sub-card[data-sid="' + sid + '"]');
+  if (!card) return;
+  const input = card.querySelector('[data-field="newkw"]');
+  const kw = (input.value || "").trim();
+  if (!kw) return;
+  if (kw.length > 40) {
+    showToast("关键词最多 40 字", true);
+    return;
+  }
+  if (keywordsOf(sid).some(k => k.keyword === kw)) {
+    showToast("这个关键词已经有了", true);
+    return;
+  }
+  try {
+    await write(cloud.database.from("profile_keywords").insert({ profile_key: sid, keyword: kw }));
+    input.value = "";
+    await loadAll();
+    showToast("已添加关键词「" + kw + "」");
+  } catch (err) {
+    showToast("添加失败：" + (err && err.message ? err.message : err), true);
+  }
+}
+
+async function deleteKeyword(kid) {
+  try {
+    await write(cloud.database.from("profile_keywords").delete().eq("id", kid));
+    await loadAll();
+    showToast("关键词已移除");
+  } catch (err) {
+    showToast("移除失败：" + (err && err.message ? err.message : err), true);
+  }
+}
+
+async function addSub() {
+  const email = window.prompt("新订阅的收件邮箱（会先发一封确认信，点了才生效）：");
+  if (!email) return;
+  const trimmed = email.trim();
+  if (!validEmail(trimmed)) {
+    showToast("邮箱格式不对", true);
+    return;
+  }
+  const id = "p_" + ((crypto && crypto.randomUUID) ? crypto.randomUUID().slice(0, 12) : randomToken().slice(0, 12));
+  try {
+    await write(cloud.database.from("email_subscriptions").insert({
+      id: id,
+      email: trimmed,
+      frequency: "daily",
+      max_items: 8,
+      enabled: true,
+      confirmed: false,
+      confirm_token: randomToken(),
+      unsubscribe_token: randomToken(),
+      owner_profile: state.profileKey,
+      llm_base_url: LLM_PRESETS.deepseek.base,
+      llm_model: LLM_PRESETS.deepseek.model,
+      updated_at: new Date().toISOString()
+    }));
+    await loadAll();
+    showToast("已新建订阅；先加关键词、填 AI 额度，再等确认信", false);
+  } catch (err) {
+    showToast("新建失败：" + (err && err.message ? err.message : err), true);
+  }
+}
+
+/* ------------------------------------------------------------ 期刊写操作 */
+function issnCompact(v) {
+  return (v || "").toUpperCase().replace(/[^0-9X]/g, "");
+}
+
+async function lookupIssn(issn) {
+  const url = "https://api.crossref.org/journals/" + encodeURIComponent(issn);
+  const res = await fetch(url, { headers: { Accept: "application/json" } });
+  if (!res.ok) throw new Error("Crossref 没有这个 ISSN");
+  const data = await res.json();
+  const msg = (data && data.message) || {};
+  return { title: msg.title || "", publisher: msg.publisher || "" };
+}
+
+async function addJournal() {
+  const raw = ($("jIssn").value || "").trim();
+  const compact = issnCompact(raw);
+  const hint = $("jAddHint");
+  if (compact.length < 4) {
+    showToast("ISSN 至少 4 位数字", true);
+    return;
+  }
+  if (state.journals.some(j => issnCompact(j.issn) === compact)) {
+    showToast("这本刊已经在库里了", true);
+    return;
+  }
+  const priority = $("jPriority").value;
+  const dn = compact.length === 8
+    ? compact.slice(0, 4) + "-" + compact.slice(4)
+    : raw;
+  $("jAddBtn").disabled = true;
+  hint.textContent = "正在查 Crossref…";
+  let title = "";
+  let publisher = "";
+  try {
+    const found = await lookupIssn(dn);
+    title = found.title;
+    publisher = found.publisher;
+    hint.textContent = "查到：" + title;
+  } catch (err) {
+    hint.textContent = "Crossref 查不到，请手动填刊名";
+    title = window.prompt("Crossref 查不到这个 ISSN。请填写期刊英文全名：", "") || "";
+    if (!title.trim()) {
+      hint.textContent = "";
+      $("jAddBtn").disabled = false;
+      return;
+    }
+    title = title.trim();
+  }
+
+  const id = "j_" + compact;
+  try {
+    await write(cloud.database.from("custom_journals").insert({
+      id: id,
+      owner_profile: state.profileKey,
+      issn: dn,
+      title: title.slice(0, 160),
+      publisher: publisher ? publisher.slice(0, 120) : null,
+      priority: priority,
+      enabled: true,
+      builtin: false,
+      added_from: "manage.html"
+    }));
+    $("jIssn").value = "";
+    hint.textContent = "";
+    showToast("已添加「" + title + "」，明天 08:30 的抓取就会带上它", false);
+    await loadAll();
+  } catch (err) {
+    showToast("添加失败：" + (err && err.message ? err.message : err), true);
+  } finally {
+    $("jAddBtn").disabled = false;
+  }
+}
+
+async function toggleJournal(jid) {
+  const j = state.journals.find(x => x.id === jid);
+  if (!j) return;
+  try {
+    await write(cloud.database.from("custom_journals")
+      .update({ enabled: !j.enabled, updated_at: new Date().toISOString() }).eq("id", jid));
+    showToast(!j.enabled ? "已启用：" + j.title : "已停用：" + j.title);
+    await loadAll();
+  } catch (err) {
+    showToast("操作失败：" + (err && err.message ? err.message : err), true);
+  }
+}
+
+async function deleteJournal(jid) {
+  const j = state.journals.find(x => x.id === jid);
+  if (!j) return;
+  if (!window.confirm("从抓取队列里删除「" + j.title + "」？\n以后再想收这本刊，需要用 ISSN 重新添加。")) return;
+  try {
+    await write(cloud.database.from("custom_journals").delete().eq("id", jid));
+    showToast("已删除");
+    await loadAll();
+  } catch (err) {
+    showToast("删除失败：" + (err && err.message ? err.message : err), true);
+  }
+}
+
+/* ------------------------------------------------------------ 数据源写操作 */
+async function toggleSource(srcId, on) {
+  const next = new Set(primarySources());
+  if (on) next.add(srcId);
+  else next.delete(srcId);
+  const list = Array.from(next);
+  if (!list.length) {
+    showToast("至少要留一个检索源", true);
+    await loadAll();
+    return;
+  }
+  try {
+    for (const s of state.subs) {
+      await write(cloud.database.from("email_subscriptions")
+        .update({ sources: list }).eq("id", s.id));
+    }
+    showToast("已更新：你的订阅检索用 " + list.join(" + "));
+    await loadAll();
+  } catch (err) {
+    showToast("更新失败：" + (err && err.message ? err.message : err), true);
+  }
+}
+
+/* ------------------------------------------------------------ 事件 */
+function bindEvents() {
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  $("addSubBtn").addEventListener("click", addSub);
+
+  $("subList").addEventListener("click", ev => {
+    const btn = ev.target.closest("[data-act]");
+    if (!btn) return;
+    const act = btn.dataset.act;
+    if (act === "save") saveSub(btn.dataset.sid);
+    else if (act === "toggle") toggleSub(btn.dataset.sid);
+    else if (act === "resend") resendConfirm(btn.dataset.sid);
+    else if (act === "del") deleteSub(btn.dataset.sid);
+    else if (act === "kw-add") addKeyword(btn.dataset.sid);
+    else if (act === "kw-del") deleteKeyword(btn.dataset.kid);
+  });
+  $("subList").addEventListener("keydown", ev => {
+    if (ev.key !== "Enter") return;
+    const input = ev.target.closest('[data-field="newkw"]');
+    if (!input) return;
+    ev.preventDefault();
+    const sid = input.closest(".sub-card").dataset.sid;
+    addKeyword(sid);
+  });
+
+  $("jAddBtn").addEventListener("click", addJournal);
+  $("jIssn").addEventListener("keydown", ev => {
+    if (ev.key === "Enter") addJournal();
+  });
+  ["jSearch", "jFilter", "jSort"].forEach(id => {
+    $(id).addEventListener("input", renderJournals);
+    $(id).addEventListener("change", renderJournals);
+  });
+  $("journalList").addEventListener("click", ev => {
+    const btn = ev.target.closest("[data-act]");
+    if (!btn) return;
+    if (btn.dataset.act === "j-toggle") toggleJournal(btn.dataset.jid);
+    else if (btn.dataset.act === "j-del") deleteJournal(btn.dataset.jid);
+  });
+
+  $("sourceList").addEventListener("change", ev => {
+    const input = ev.target.closest('[data-act="src-toggle"]');
+    if (!input) return;
+    toggleSource(input.dataset.src, input.checked);
+  });
+}
+
+/* ------------------------------------------------------------ 启动 */
+async function init() {
+  state.profileKey = getProfileKey();
+  // 云端按 Origin 白名单放行，Pages 域名写不进库：只读模式 + 引导
+  const writableOrigin = siteConfig.subscribeOrigin || "";
+  state.canWrite = Boolean(cloud) && (!writableOrigin || location.origin === new URL(writableOrigin).origin);
+  if (!state.canWrite) {
+    $("roNotice").classList.remove("hidden");
+    $("cloudInfo").textContent = "只读模式（非托管域名）";
+  }
+  // 分享码透传：托管站整站有门禁，跳转链接都要带上
+  const code = shareCode();
+  if (code) {
+    $("backLink").href = "./?sharecode=" + encodeURIComponent(code) + "#subscribe";
+    $("roBtn").href = (siteConfig.subscribeOrigin || "") + "/manage.html?sharecode=" + encodeURIComponent(code);
+  } else {
+    $("roBtn").href = (siteConfig.subscribeOrigin || "") + "/manage.html";
+  }
+  bindEvents();
+  if (!state.canWrite) {
+    // 只读也要能看：照样拉数据，只是不写
+    await loadAll();
+    document.querySelectorAll(".sub-card-actions button, .jrow-acts button").forEach(b => {
+      if (b.dataset.act !== "resend") b.disabled = true;
+    });
+    $("addSubBtn").disabled = true;
+    $("jAddBtn").disabled = true;
+  } else {
+    await loadAll();
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
