@@ -99,6 +99,12 @@ jobs:
           if [ -f config.effective.json ]; then CFG=config.effective.json; fi
           python tools/journals_sync.py --config "$CFG" --site literature-online || echo "期刊统计刷新失败（不阻塞发布）"
 
+      - name: 更新云端同步状态（站点顶部「N 条 · 数据更新于」读它）
+        if: always()
+        run: |
+          python tools/sync_state.py --site literature-online \
+            --digest "digests/$(date -u +%Y.%m.%d).md" || echo "sync_state 更新失败（不阻塞发布）"
+
       - name: 上传 PDF / Markdown / Excel（留 90 天，不进 git）
         if: always()
         uses: actions/upload-artifact@v4
