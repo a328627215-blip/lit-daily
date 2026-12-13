@@ -16,5 +16,16 @@ window.SITE_CONFIG = {
   subscriber: {
     publicKey: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzxBHjXibj57c7p3Xvcc24Yig0Wtg/A7KPac9wBedQUxeoiGzWZ5iOD2X9wu9soQSad71INrnZWejJCxXw+S4AvqvTlRPHouDW179H/2nq1kBGiSCEHyxYfqn1Fs3vM1mZhr08sloxFwYkOICUtzWPGXYBGnq6pnngAaGuv08s1sVTA1PcLnXaYK6J8LXWqyB8APtQ7NiciWR6tU/aylxi+PJMy6k2Navg+Ek68glrqCoUhLHhR0ccde9TkZQs+ZXsGW5oebNRMxCluJyH2MnEmuwjTSXJhhvxpGsIQqMnTKs85CS82Kq4lXi3QzsPonvYr4IVNFv4y+y9bxvgGEelQIDAQAB"
   },
+  // 数据源跨域接管：站点页面跑在托管域名（云端只认这个 Origin），每天的 data.json /
+  // index.json / chunks / search 由 GitHub Actions 更新到 GitHub Pages，
+  // 这里让页面去 Pages 取数据（Pages 返回 Access-Control-Allow-Origin: *）。
+  // 键是「页面所在 Origin」，值是数据根地址；没有匹配项就用同目录静态文件。
+  dataBaseByOrigin: {
+    "https://literature-online.app.workbuddy.host": "https://a328627215-blip.github.io/lit-daily"
+  },
+  // 订阅写入的「合法来源」：云端数据库按 Origin 白名单放行，只有托管域名能写。
+  // 其它域名（如 GitHub Pages）上打开时，订阅卡改成引导去这里填写。
+  subscribeOrigin: "https://literature-online.app.workbuddy.host",
+  subscribeUrl: "https://literature-online.app.workbuddy.host/?sharecode=VSY5O7I52R#subscribe",
   pollIntervalMs: 15000
 };
