@@ -1,0 +1,15 @@
+# 归档产物不进 git（PDF 每天约 1MB，靠 Actions Artifacts 留 90 天）
+digests/data/
+digests/fulltext-inbox/
+digests/_hot_raw/
+digests/清单/
+digests/*.pdf
+digests/*.xlsx
+
+# 带密钥的本地配置永远别提交
+config.local.json
+.env
+
+__pycache__/
+*.pyc
+.DS_Store

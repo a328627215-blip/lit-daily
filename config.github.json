@@ -1,0 +1,624 @@
+{
+  "recipient_email": "",
+  "crossref_mailto": "",
+  "elsevier_api_key": "",
+  "language": "zh-CN",
+  "timezone": "Asia/Shanghai",
+  "schedule_time": "08:30",
+  "output_dir": "digests",
+  "include_arxiv": false,
+  "rows": 20,
+  "arxiv_rows": 25,
+  "max_papers": 60,
+  "lookback_days": 7,
+  "journal_mode": "only",
+  "journal_keep_all": false,
+  "journal_lookback_days": 7,
+  "journal_filters": [
+    {
+      "name": "Cement and Concrete Composites",
+      "issn": "0958-9465",
+      "priority": "P0",
+      "table_name": "Cement and Concrete Composites"
+    },
+    {
+      "name": "Cement and Concrete Research",
+      "issn": "0008-8846",
+      "priority": "P0",
+      "table_name": "Cement and Concrete Research"
+    },
+    {
+      "name": "Composite Structures",
+      "issn": "0263-8223",
+      "priority": "P0",
+      "table_name": "Composite Structures"
+    },
+    {
+      "name": "Computer Methods in Applied Mechanics and Engineering",
+      "issn": "0045-7825",
+      "priority": "P0",
+      "table_name": "Computer Methods in Applied Mechanics and Engineering (CMAME)"
+    },
+    {
+      "name": "Defence Technology",
+      "issn": "2214-9147",
+      "priority": "P0",
+      "table_name": "Defence Technology"
+    },
+    {
+      "name": "Engineering Fracture Mechanics",
+      "issn": "0013-7944",
+      "priority": "P0",
+      "table_name": "Engineering Fracture Mechanics"
+    },
+    {
+      "name": "Extreme Mechanics Letters",
+      "issn": "2352-4316",
+      "priority": "P0",
+      "table_name": "Extreme Mechanics Letters"
+    },
+    {
+      "name": "International Journal of Damage Mechanics",
+      "issn": "1056-7895",
+      "priority": "P0",
+      "table_name": "International Journal of Damage Mechanics"
+    },
+    {
+      "name": "International Journal of Impact Engineering",
+      "issn": "0734-743X",
+      "priority": "P0",
+      "table_name": "International Journal of Impact Engineering (IJIE)"
+    },
+    {
+      "name": "International Journal of Mechanical Sciences",
+      "issn": "0020-7403",
+      "priority": "P0",
+      "table_name": "International Journal of Mechanical Sciences"
+    },
+    {
+      "name": "International Journal of Plasticity",
+      "issn": "0749-6419",
+      "priority": "P0",
+      "table_name": "International Journal of Plasticity (IJP)"
+    },
+    {
+      "name": "International Journal of Protective Structures",
+      "issn": "2041-4196",
+      "priority": "P0",
+      "table_name": "International Journal of Protective Structures"
+    },
+    {
+      "name": "International Journal of Solids and Structures",
+      "issn": "0020-7683",
+      "priority": "P0",
+      "table_name": "International Journal of Solids and Structures (IJSS)"
+    },
+    {
+      "name": "Journal of the Mechanics and Physics of Solids",
+      "issn": "0022-5096",
+      "priority": "P0",
+      "table_name": "Journal of the Mechanics and Physics of Solids (JMPS)"
+    },
+    {
+      "name": "Thin-Walled Structures",
+      "issn": "0263-8231",
+      "priority": "P0",
+      "table_name": "Thin-Walled Structures"
+    },
+    {
+      "name": "Acta Materialia",
+      "issn": "1359-6454",
+      "priority": "P1",
+      "table_name": "Acta Materialia"
+    },
+    {
+      "name": "Additive Manufacturing",
+      "issn": "2214-8604",
+      "priority": "P1",
+      "table_name": "Additive Manufacturing"
+    },
+    {
+      "name": "Advanced Materials",
+      "issn": "0935-9648",
+      "priority": "P1",
+      "table_name": "Advanced Materials"
+    },
+    {
+      "name": "Composites Part A Applied Science and Manufacturing",
+      "issn": "1359-835X",
+      "priority": "P1",
+      "table_name": "Composites Part A: Applied Science and Manufacturing"
+    },
+    {
+      "name": "Composites Part B Engineering",
+      "issn": "1359-8368",
+      "priority": "P1",
+      "table_name": "Composites Part B: Engineering"
+    },
+    {
+      "name": "Composites Science and Technology",
+      "issn": "0266-3538",
+      "priority": "P1",
+      "table_name": "Composites Science and Technology"
+    },
+    {
+      "name": "Computational Mechanics",
+      "issn": "0178-7675",
+      "priority": "P1",
+      "table_name": "Computational Mechanics"
+    },
+    {
+      "name": "Construction and Building Materials",
+      "issn": "0950-0618",
+      "priority": "P1",
+      "table_name": "Construction and Building Materials"
+    },
+    {
+      "name": "Earthquake Engineering & Structural Dynamics",
+      "issn": "0098-8847",
+      "priority": "P1",
+      "table_name": "Earthquake Engineering & Structural Dynamics (EESD)"
+    },
+    {
+      "name": "Engineering Failure Analysis",
+      "issn": "1350-6307",
+      "priority": "P1",
+      "table_name": "Engineering Failure Analysis"
+    },
+    {
+      "name": "Engineering Structures",
+      "issn": "0141-0296",
+      "priority": "P1",
+      "table_name": "Engineering Structures"
+    },
+    {
+      "name": "Experimental Mechanics",
+      "issn": "0014-4851",
+      "priority": "P1",
+      "table_name": "Experimental Mechanics"
+    },
+    {
+      "name": "International Journal for Numerical Methods in Engineering",
+      "issn": "0029-5981",
+      "priority": "P1",
+      "table_name": "International Journal for Numerical Methods in Engineering (IJNME)"
+    },
+    {
+      "name": "International Journal of Crashworthiness",
+      "issn": "1358-8265",
+      "priority": "P1",
+      "table_name": "International Journal of Crashworthiness"
+    },
+    {
+      "name": "International Journal of Fracture",
+      "issn": "0376-9429",
+      "priority": "P1",
+      "table_name": "International Journal of Fracture"
+    },
+    {
+      "name": "Journal of Computational Physics",
+      "issn": "0021-9991",
+      "priority": "P1",
+      "table_name": "Journal of Computational Physics"
+    },
+    {
+      "name": "Journal of Constructional Steel Research",
+      "issn": "0143-974X",
+      "priority": "P1",
+      "table_name": "Journal of Constructional Steel Research"
+    },
+    {
+      "name": "Journal of Dynamic Behavior of Materials",
+      "issn": "2199-7446",
+      "priority": "P1",
+      "table_name": "Journal of Dynamic Behavior of Materials"
+    },
+    {
+      "name": "Journal of Sandwich Structures & Materials",
+      "issn": "1099-6362",
+      "priority": "P1",
+      "table_name": "Journal of Sandwich Structures & Materials"
+    },
+    {
+      "name": "Journal of the European Ceramic Society",
+      "issn": "0955-2219",
+      "priority": "P1",
+      "table_name": "Journal of the European Ceramic Society"
+    },
+    {
+      "name": "Materials & Design",
+      "issn": "0264-1275",
+      "priority": "P1",
+      "table_name": "Materials & Design"
+    },
+    {
+      "name": "Materials Science and Engineering A",
+      "issn": "0921-5093",
+      "priority": "P1",
+      "table_name": "Materials Science and Engineering: A"
+    },
+    {
+      "name": "Materials and Structures",
+      "issn": "1359-5997",
+      "priority": "P1",
+      "table_name": "Materials and Structures (RILEM)"
+    },
+    {
+      "name": "Mechanics of Materials",
+      "issn": "0167-6636",
+      "priority": "P1",
+      "table_name": "Mechanics of Materials"
+    },
+    {
+      "name": "Nature Communications",
+      "issn": "2041-1723",
+      "priority": "P1",
+      "table_name": "Nature Communications"
+    },
+    {
+      "name": "Nature Materials",
+      "issn": "1476-1122",
+      "priority": "P1",
+      "table_name": "Nature Materials"
+    },
+    {
+      "name": "Science Advances",
+      "issn": "2375-2548",
+      "priority": "P1",
+      "table_name": "Science Advances"
+    },
+    {
+      "name": "Shock Waves",
+      "issn": "0938-1287",
+      "priority": "P1",
+      "table_name": "Shock Waves"
+    },
+    {
+      "name": "Theoretical and Applied Fracture Mechanics",
+      "issn": "0167-8442",
+      "priority": "P1",
+      "table_name": "Theoretical and Applied Fracture Mechanics"
+    },
+    {
+      "name": "ACI Materials Journal",
+      "issn": "0889-325X",
+      "priority": "P2",
+      "table_name": "ACI Materials Journal"
+    },
+    {
+      "name": "ACI Structural Journal",
+      "issn": "0889-3241",
+      "priority": "P2",
+      "table_name": "ACI Structural Journal"
+    },
+    {
+      "name": "Acta Mechanica",
+      "issn": "0001-5970",
+      "priority": "P2",
+      "table_name": "Acta Mechanica"
+    },
+    {
+      "name": "Acta Mechanica Sinica",
+      "issn": "0567-7718",
+      "priority": "P2",
+      "table_name": "Acta Mechanica Sinica"
+    },
+    {
+      "name": "Acta Mechanica Solida Sinica",
+      "issn": "0894-9166",
+      "priority": "P2",
+      "table_name": "Acta Mechanica Solida Sinica"
+    },
+    {
+      "name": "Advanced Functional Materials",
+      "issn": "1616-301X",
+      "priority": "P2",
+      "table_name": "Advanced Functional Materials"
+    },
+    {
+      "name": "Advanced Science",
+      "issn": "2198-3844",
+      "priority": "P2",
+      "table_name": "Advanced Science"
+    },
+    {
+      "name": "Applied Mathematical Modelling",
+      "issn": "0307-904X",
+      "priority": "P2",
+      "table_name": "Applied Mathematical Modelling"
+    },
+    {
+      "name": "Computational Materials Science",
+      "issn": "0927-0256",
+      "priority": "P2",
+      "table_name": "Computational Materials Science"
+    },
+    {
+      "name": "Computational Particle Mechanics",
+      "issn": "2196-4378",
+      "priority": "P2",
+      "table_name": "Computational Particle Mechanics"
+    },
+    {
+      "name": "Computers & Structures",
+      "issn": "0045-7949",
+      "priority": "P2",
+      "table_name": "Computers & Structures"
+    },
+    {
+      "name": "European Journal of Mechanics - A/Solids",
+      "issn": "0997-7538",
+      "priority": "P2",
+      "table_name": "European Journal of Mechanics A/Solids"
+    },
+    {
+      "name": "Fatigue & Fracture of Engineering Materials & Structures",
+      "issn": "8756-758X",
+      "priority": "P2",
+      "table_name": "Fatigue & Fracture of Engineering Materials & Structures"
+    },
+    {
+      "name": "International Journal of Applied Ceramic Technology",
+      "issn": "1546-542X",
+      "priority": "P2",
+      "table_name": "International Journal of Applied Ceramic Technology"
+    },
+    {
+      "name": "International Journal of Concrete Structures and Materials",
+      "issn": "1976-0485",
+      "priority": "P2",
+      "table_name": "International Journal of Concrete Structures and Materials"
+    },
+    {
+      "name": "International Journal of Engineering Science",
+      "issn": "0020-7225",
+      "priority": "P2",
+      "table_name": "International Journal of Engineering Science"
+    },
+    {
+      "name": "International Journal of Rock Mechanics and Mining Sciences",
+      "issn": "1365-1609",
+      "priority": "P2",
+      "table_name": "International Journal of Rock Mechanics and Mining Sciences"
+    },
+    {
+      "name": "Journal of Advanced Concrete Technology",
+      "issn": "1346-8014",
+      "priority": "P2",
+      "table_name": "Journal of Advanced Concrete Technology"
+    },
+    {
+      "name": "Journal of Applied Mechanics",
+      "issn": "0021-8936",
+      "priority": "P2",
+      "table_name": "Journal of Applied Mechanics (ASME)"
+    },
+    {
+      "name": "Journal of Applied Physics",
+      "issn": "0021-8979",
+      "priority": "P2",
+      "table_name": "Journal of Applied Physics"
+    },
+    {
+      "name": "Journal of Engineering Mechanics",
+      "issn": "0733-9399",
+      "priority": "P2",
+      "table_name": "Journal of Engineering Mechanics (ASCE)"
+    },
+    {
+      "name": "Journal of Intelligent Material Systems and Structures",
+      "issn": "1045-389X",
+      "priority": "P2",
+      "table_name": "Journal of Intelligent Material Systems and Structures"
+    },
+    {
+      "name": "Journal of Rock Mechanics and Geotechnical Engineering",
+      "issn": "1674-7755",
+      "priority": "P2",
+      "table_name": "Journal of Rock Mechanics and Geotechnical Engineering"
+    },
+    {
+      "name": "Journal of Sound and Vibration",
+      "issn": "0022-460X",
+      "priority": "P2",
+      "table_name": "Journal of Sound and Vibration"
+    },
+    {
+      "name": "Journal of Structural Engineering",
+      "issn": "0733-9445",
+      "priority": "P2",
+      "table_name": "Journal of Structural Engineering (ASCE)"
+    },
+    {
+      "name": "Journal of the American Ceramic Society",
+      "issn": "0002-7820",
+      "priority": "P2",
+      "table_name": "Journal of the American Ceramic Society"
+    },
+    {
+      "name": "Magazine of Concrete Research",
+      "issn": "0024-9831",
+      "priority": "P2",
+      "table_name": "Magazine of Concrete Research"
+    },
+    {
+      "name": "Materials Today",
+      "issn": "1369-7021",
+      "priority": "P2",
+      "table_name": "Materials Today"
+    },
+    {
+      "name": "Matter and Radiation at Extremes",
+      "issn": "2468-2047",
+      "priority": "P2",
+      "table_name": "Matter and Radiation at Extremes"
+    },
+    {
+      "name": "Mechanical Systems and Signal Processing",
+      "issn": "0888-3270",
+      "priority": "P2",
+      "table_name": "Mechanical Systems and Signal Processing"
+    },
+    {
+      "name": "Mechanics of Advanced Materials and Structures",
+      "issn": "1537-6494",
+      "priority": "P2",
+      "table_name": "Mechanics of Advanced Materials and Structures"
+    },
+    {
+      "name": "Nano Energy",
+      "issn": "2211-2855",
+      "priority": "P2",
+      "table_name": "Nano Energy"
+    },
+    {
+      "name": "Nature Reviews Materials",
+      "issn": "2058-8437",
+      "priority": "P2",
+      "table_name": "Nature Reviews Materials"
+    },
+    {
+      "name": "Nuclear Engineering and Design",
+      "issn": "0029-5493",
+      "priority": "P2",
+      "table_name": "Nuclear Engineering and Design"
+    },
+    {
+      "name": "Physical Review Applied",
+      "issn": "2331-7019",
+      "priority": "P2",
+      "table_name": "Physical Review Applied"
+    },
+    {
+      "name": "Physical Review Letters",
+      "issn": "0031-9007",
+      "priority": "P2",
+      "table_name": "Physical Review Letters"
+    },
+    {
+      "name": "Propellants Explosives Pyrotechnics",
+      "issn": "0721-3115",
+      "priority": "P2",
+      "table_name": "Propellants, Explosives, Pyrotechnics"
+    },
+    {
+      "name": "Rock Mechanics and Rock Engineering",
+      "issn": "0723-2632",
+      "priority": "P2",
+      "table_name": "Rock Mechanics and Rock Engineering"
+    },
+    {
+      "name": "Scripta Materialia",
+      "issn": "1359-6462",
+      "priority": "P2",
+      "table_name": "Scripta Materialia"
+    },
+    {
+      "name": "Smart Materials and Structures",
+      "issn": "0964-1726",
+      "priority": "P2",
+      "table_name": "Smart Materials and Structures"
+    },
+    {
+      "name": "Soil Dynamics and Earthquake Engineering",
+      "issn": "0267-7261",
+      "priority": "P2",
+      "table_name": "Soil Dynamics and Earthquake Engineering"
+    },
+    {
+      "name": "Strain",
+      "issn": "0039-2103",
+      "priority": "P2",
+      "table_name": "Strain"
+    },
+    {
+      "name": "Structural Concrete",
+      "issn": "1464-4177",
+      "priority": "P2",
+      "table_name": "Structural Concrete"
+    },
+    {
+      "name": "Structures",
+      "issn": "2352-0124",
+      "priority": "P2",
+      "table_name": "Structures"
+    },
+    {
+      "name": "Virtual and Physical Prototyping",
+      "issn": "1745-2759",
+      "priority": "P2",
+      "table_name": "Virtual and Physical Prototyping"
+    },
+    {
+      "name": "Wave Motion",
+      "issn": "0165-2125",
+      "priority": "P2",
+      "table_name": "Wave Motion"
+    }
+  ],
+  "keyword_groups": [
+    {
+      "label": "超材料",
+      "terms": [
+        "metamaterial",
+        "metastructure",
+        "phononic",
+        "band gap",
+        "bandgap",
+        "elastic wave",
+        "locally resonant",
+        "auxetic",
+        "lattice metamaterial",
+        "pentamode",
+        "cloaking",
+        "negative Poisson"
+      ]
+    },
+    {
+      "label": "冲击断裂",
+      "terms": [
+        "impact loading",
+        "impact resistance",
+        "low-velocity impact",
+        "high-velocity impact",
+        "impact damage",
+        "ballistic",
+        "projectile",
+        "perforation",
+        "blast loading",
+        "blast resistance",
+        "shock wave",
+        "shock compression",
+        "spallation",
+        "high strain rate",
+        "dynamic fracture",
+        "fracture toughness",
+        "crack propagation",
+        "crashworthiness",
+        "energy absorption"
+      ]
+    },
+    {
+      "label": "混凝土",
+      "terms": [
+        "3D printed concrete",
+        "3d-printed concrete",
+        "3d printing concrete",
+        "printable concrete",
+        "UHPC",
+        "ultra-high performance concrete",
+        "engineered cementitious composite",
+        "concrete-filled steel tube",
+        "CFST"
+      ]
+    }
+  ],
+  "journal_stage_rules": {
+    "P0": "keep_all",
+    "P1": "keyword",
+    "P2": "title"
+  },
+  "journal_daily_limit": 60,
+  "journal_source": "crossref_created",
+  "openalex_api_key": ""
+}

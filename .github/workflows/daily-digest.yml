@@ -1,0 +1,98 @@
+name: 每日文献（云端抓取）
+
+on:
+  schedule:
+    # UTC 00:30 = 北京时间 08:30；GitHub 高峰期可能漂 5-15 分钟
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+    inputs:
+      include_seen:
+        description: "忽略历史去重（首次试跑勾 true）"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
+      no_email:
+        description: "只生成归档与 PDF，不发邮件"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 依赖（openpyxl + 中文字体，PDF 用系统 Chrome 渲染）
+        run: |
+          pip install --quiet openpyxl pypdf
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+
+      - name: 跑全流程（抓取 → 摘要 → PDF → 邮件 → 更新站点）
+        env:
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
+          ELSEVIER_API_KEY: ${{ secrets.ELSEVIER_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          SMTP_FROM_NAME: ${{ secrets.SMTP_FROM_NAME }}
+        run: |
+          EXTRA=""
+          [ "${{ github.event.inputs.include_seen }}" = "true" ] && EXTRA="$EXTRA --include-seen"
+          [ "${{ github.event.inputs.no_email }}" = "true" ] && EXTRA="$EXTRA --no-email"
+          python daily-literature-digest/scripts/run_daily.py \
+            --config config.github.json \
+            --output-dir digests \
+            --site literature-online/data.json \
+            --attach-xlsx \
+            --skip-empty-email \
+            $EXTRA
+
+      - name: 上传 PDF / Markdown / Excel（留 90 天，不进 git）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-${{ github.run_number }}
+          path: |
+            digests/*.pdf
+            digests/*.md
+            digests/清单/*.xlsx
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: 提交状态与站点数据
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add digests/state.json digests/*.md 2>/dev/null || true
+          git add literature-online/data.json literature-online/index.json \
+                  literature-online/data.js literature-online/chunks \
+                  literature-online/search literature-online/taxonomy.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "本次没有数据变化"
+          else
+            git commit -m "chore(digest): 云端更新 $(date -u +'%Y-%m-%d %H:%MZ')"
+            git push
+          fi

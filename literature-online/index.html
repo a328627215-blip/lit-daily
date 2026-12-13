@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文献在线 · 实时文献平台</title>
+  <link rel="stylesheet" href="styles.css?v=20261213e">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>文献在线</h1>
+        <p class="subtitle">文献库 · 智能推荐 · 离线可用</p>
+      </div>
+      <div class="topbar-actions">
+        <span id="syncInfo" class="sync-info">正在连接云端…</span>
+        <button id="refreshBtn" class="btn primary" type="button">立即刷新</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="statusBar" class="status-bar hidden"></div>
+
+    <section class="panel overview-panel">
+      <div class="overview-head">
+        <div id="stats" class="stats-inline"></div>
+        <span class="hint">图表随云端数据自动更新</span>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>A / B / C 分层</h3>
+          <div id="chartTier" class="chart-area"></div>
+        </div>
+        <div class="chart-card">
+          <h3>证据等级</h3>
+          <div id="chartEvidence" class="chart-area"></div>
+        </div>
+        <div class="chart-card">
+          <h3>期刊分布</h3>
+          <div id="chartJournal" class="chart-area"></div>
+        </div>
+        <div class="chart-card span-2">
+          <h3>近期入库趋势</h3>
+          <div id="chartTrend" class="chart-area"></div>
+        </div>
+        <div class="chart-card">
+          <h3>兴趣画像</h3>
+          <div id="chartAffinity" class="chart-area"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel recommend-panel">
+      <div class="section-head">
+        <h2>为你推荐</h2>
+        <span class="hint">关键词和“关注”标记共同决定推荐顺序</span>
+      </div>
+      <div class="keyword-box">
+        <label for="keywordInput">我的兴趣关键词</label>
+        <div class="keyword-entry">
+          <input id="keywordInput" type="text" maxlength="40" placeholder="输入关键词后回车，例如：纤维增强、UHPC、机器学习…">
+          <button id="addKeywordBtn" class="btn primary small" type="button">添加关键词</button>
+        </div>
+        <div id="keywordChips" class="keyword-chips"></div>
+        <div class="hint">关键词会提高相关文献的推荐度，常见中英文术语会自动对应（如“断裂”→ fracture / crack）；点击标签可直接筛选文献，最多 30 个。</div>
+      </div>
+      <div id="recommendations" class="recommend-list"></div>
+      <div class="profile-line">
+        <span>推荐档案：<code id="profileKey"></code></span>
+        <button id="resetProfileBtn" class="btn ghost small" type="button">重置推荐档案</button>
+      </div>
+    </section>
+
+    <section class="panel subscribe-panel">
+      <div class="section-head">
+        <h2>邮件订阅</h2>
+        <span class="hint">每天 08:30 把当天的关键词新论文发到邮箱</span>
+      </div>
+      <div class="sub-form">
+        <label class="field">
+          <span>收件邮箱</span>
+          <input id="subEmail" type="email" maxlength="120" placeholder="you@example.com" autocomplete="email">
+        </label>
+        <label class="field">
+          <span>频率</span>
+          <select id="subFreq" class="select">
+            <option value="daily">每天</option>
+            <option value="weekly">每周一</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>每期条数</span>
+          <select id="subMax" class="select">
+            <option value="5">5 条</option>
+            <option value="8" selected>8 条</option>
+            <option value="12">12 条</option>
+            <option value="20">20 条</option>
+          </select>
+        </label>
+        <label class="switch-field">
+          <input id="subEnabled" type="checkbox">
+          <span>启用</span>
+        </label>
+        <button id="subSaveBtn" class="btn primary small" type="button">保存订阅</button>
+        <button id="subCancelBtn" class="btn ghost small hidden" type="button">取消订阅</button>
+      </div>
+      <div id="subStatus" class="sub-status">尚未设置订阅</div>
+    </section>
+
+    <section class="panel list-panel">
+      <div class="section-head">
+        <h2>文献列表</h2>
+        <span id="listCount" class="hint"></span>
+      </div>
+      <div class="toolbar">
+        <input id="searchInput" class="search" type="search" placeholder="搜索标题、作者、单位、摘要、关键词、DOI…">
+        <select id="topicFilter" class="select">
+          <option value="">全部主题</option>
+        </select>
+        <select id="tierFilter" class="select">
+          <option value="">全部分层</option>
+          <option value="A">A 直接关联</option>
+          <option value="B">B 方法参考</option>
+          <option value="C">C 扩展待核</option>
+        </select>
+        <select id="evidenceFilter" class="select">
+          <option value="">全部证据</option>
+          <option value="原文核对">原文核对</option>
+          <option value="待原文核对">待原文核对</option>
+          <option value="摘要核对">摘要核对</option>
+          <option value="题名筛选">题名筛选</option>
+        </select>
+        <select id="accessFilter" class="select" title="按能否拿到全文筛选">
+          <option value="">全部获取状态</option>
+          <option value="local">本地已存</option>
+          <option value="free">可免费获取</option>
+          <option value="paywalled">需订阅</option>
+          <option value="unknown">未判定</option>
+        </select>
+        <select id="sortBy" class="select">
+          <option value="added">最新入库</option>
+          <option value="date">按出版日期</option>
+          <option value="relevance">按推荐度</option>
+          <option value="title">按题名</option>
+        </select>
+        <button id="exportBtn" class="btn small toolbar-btn" type="button" title="把当前筛选结果导出为 CSV（Excel 可直接打开）">导出 CSV</button>
+        <button id="exportRisBtn" class="btn small toolbar-btn" type="button" title="把当前筛选结果导出为 RIS（可直接导入 Zotero / EndNote）">导出 RIS</button>
+      </div>
+      <div id="externalPanel" class="external-panel hidden"></div>
+      <div id="articles" class="article-list"></div>
+      <div id="pager" class="pager" hidden></div>
+    </section>
+  </main>
+
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-backdrop" data-action="close-detail"></div>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div class="modal-heading">
+          <div class="badges" id="detailBadges"></div>
+          <h2 id="detailTitle"></h2>
+          <div class="meta" id="detailMeta"></div>
+        </div>
+        <button class="icon-btn" type="button" data-action="close-detail" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-actions" id="detailActions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="site-config.js?v=20261213d"></script>
+  <script src="taxonomy.js?v=20261213d"></script>
+  <!-- data.js（约 2.1MB 内嵌全量数据）只在 file:// 双击打开时由 app.js 动态加载，
+       HTTP 部署下改读 index.json + chunks/，避免首屏多拉一份全量数据。 -->
+  <script src="vendor/workbuddy-cloud-sdk.js"></script>
+  <script src="app.js?v=20261213e"></script>
+</body>
+</html>
