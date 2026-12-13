@@ -165,31 +165,34 @@ async function encryptLlmKey(plain) {
 /* ------------------------------------------------------------ 加载 */
 async function loadAll() {
   state.profileKey = getProfileKey();
-  if (!cloud) {
-    setStatus("云端未连接：这个页面只能显示，无法管理。请在托管站打开。", true);
-    return;
-  }
-  setStatus("正在读取云端数据…");
-  try {
-    const [subs, kwRows] = await Promise.all([
-      unwrap(cloud.database.from("email_subscriptions").select("*")),
-      unwrap(cloud.database.from("profile_keywords").select("id,profile_key,keyword"))
-    ]);
-    state.subs = (subs || []).filter(
-      s => s.id === state.profileKey || s.owner_profile === state.profileKey
-    );
-    state.kwRows = kwRows || [];
-  } catch (err) {
-    setStatus("云端读取失败：" + (err && err.message ? err.message : err), true);
-    return;
-  }
+  state.subs = [];
+  state.kwRows = [];
+  state.journals = [];
 
-  // 期刊：先拿云库（开关真相），再拿快照（离线/兜底 + 内置列表）
-  try {
-    const rows = await unwrap(cloud.database.from("custom_journals").select("*"));
-    state.journals = (rows || []).slice();
-  } catch (_) {
-    state.journals = [];
+  // 只读模式（Pages 镜像 / file://）下不去碰云库：带 Origin 的请求会被 403，
+  // 白白刷一堆失败，还不如直接读同源快照，把能看的内容先显示出来。
+  if (state.canWrite && cloud) {
+    setStatus("正在读取云端数据…");
+    try {
+      const [subs, kwRows] = await Promise.all([
+        unwrap(cloud.database.from("email_subscriptions").select("*")),
+        unwrap(cloud.database.from("profile_keywords").select("id,profile_key,keyword"))
+      ]);
+      state.subs = (subs || []).filter(
+        s => s.id === state.profileKey || s.owner_profile === state.profileKey
+      );
+      state.kwRows = kwRows || [];
+    } catch (err) {
+      setStatus("云端读取失败：" + (err && err.message ? err.message : err), true);
+    }
+
+    // 期刊：先拿云库（开关真相），快照只用来补内置列表
+    try {
+      const rows = await unwrap(cloud.database.from("custom_journals").select("*"));
+      state.journals = (rows || []).slice();
+    } catch (_) {
+      state.journals = [];
+    }
   }
   try {
     const snap = await fetchData("journals.json");
@@ -232,9 +235,12 @@ function primarySources() {
 
 function renderSubs() {
   const box = $("subList");
+  const dis = state.canWrite ? "" : " disabled";
   $("tabSubsCount").textContent = String(state.subs.length);
   if (!state.subs.length) {
-    box.innerHTML = '<div class="empty-tip">还没有订阅。点下面「再订阅一个邮箱」开始。</div>';
+    box.innerHTML = '<div class="empty-tip">' + (state.canWrite
+      ? '还没有订阅。点下面「再订阅一个邮箱」开始。'
+      : '只读模式下不显示订阅明细；到托管站才能查看和管理。') + '</div>';
     return;
   }
   const src = primarySources();
@@ -285,11 +291,11 @@ function renderSubs() {
           '</label>' +
         '</div>' +
         '<div class="sub-card-actions">' +
-          '<button type="button" class="btn primary small" data-act="save" data-sid="' + esc(s.id) + '">保存改动</button>' +
-          '<button type="button" class="btn small" data-act="toggle" data-sid="' + esc(s.id) + '">' +
+          '<button type="button" class="btn primary small" data-act="save" data-sid="' + esc(s.id) + '"' + dis + '>保存改动</button>' +
+          '<button type="button" class="btn small" data-act="toggle" data-sid="' + esc(s.id) + '"' + dis + '>' +
             (s.enabled ? "停用" : "启用") + '</button>' +
-          '<button type="button" class="btn small" data-act="resend" data-sid="' + esc(s.id) + '">重发确认信</button>' +
-          '<button type="button" class="btn small danger" data-act="del" data-sid="' + esc(s.id) + '">删除订阅</button>' +
+          '<button type="button" class="btn small" data-act="resend" data-sid="' + esc(s.id) + '"' + dis + '>重发确认信</button>' +
+          '<button type="button" class="btn small danger" data-act="del" data-sid="' + esc(s.id) + '"' + dis + '>删除订阅</button>' +
           '<span class="hint">检索源：' + esc(src.join(" + ")) + ' · 确认信由流水线每 3 小时补发一次</span>' +
         '</div>' +
       '</div>';
@@ -333,11 +339,12 @@ function renderJournals() {
     $("journalList").innerHTML = '<div class="empty-tip">没有匹配的期刊。</div>';
     return;
   }
+  const dis = state.canWrite ? "" : " disabled";
   $("journalList").innerHTML = list.map(j => {
     const acts = [
-      '<button type="button" class="btn small" data-act="j-toggle" data-jid="' + esc(j.id) + '">' +
+      '<button type="button" class="btn small" data-act="j-toggle" data-jid="' + esc(j.id) + '"' + dis + '>' +
         (j.enabled ? "停用" : "启用") + '</button>',
-      j.builtin ? "" : '<button type="button" class="btn small danger" data-act="j-del" data-jid="' + esc(j.id) + '">删除</button>'
+      j.builtin ? "" : '<button type="button" class="btn small danger" data-act="j-del" data-jid="' + esc(j.id) + '"' + dis + '>删除</button>'
     ].join("");
     return '' +
       '<div class="jrow' + (j.enabled ? "" : " off") + '">' +
@@ -427,7 +434,8 @@ function renderSources() {
     }
     const toggle = s.personal
       ? '<label class="switch-field"><input type="checkbox" data-act="src-toggle" data-src="' + s.id + '"' +
-        (personal.includes(s.id) ? " checked" : "") + '><span>用于我的订阅检索</span></label>'
+        (personal.includes(s.id) ? " checked" : "") + (state.canWrite ? "" : " disabled") +
+        '><span>用于我的订阅检索</span></label>'
       : '<span class="hint">只读</span>';
     return '' +
       '<div class="src-card' + (ok ? "" : " off") + '">' +
@@ -820,16 +828,10 @@ async function init() {
   }
   bindEvents();
   if (!state.canWrite) {
-    // 只读也要能看：照样拉数据，只是不写
-    await loadAll();
-    document.querySelectorAll(".sub-card-actions button, .jrow-acts button").forEach(b => {
-      if (b.dataset.act !== "resend") b.disabled = true;
-    });
     $("addSubBtn").disabled = true;
     $("jAddBtn").disabled = true;
-  } else {
-    await loadAll();
   }
+  await loadAll();
 }
 
 if (document.readyState === "loading") {
