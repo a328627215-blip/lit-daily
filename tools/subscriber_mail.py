@@ -150,6 +150,33 @@ def expand_kw(keyword: str, translate=None) -> list[str]:
     return []
 
 
+# 关键词 AND：用户用「+」把几个概念串起来，要求标题/摘要里**同时**出现，
+# 例如 machine learning + fracture、机器学习 + 断裂。只认 + 与「且」，
+# 不切英文的 and（否则 "damage and fracture" 这类固定搭配会被拆坏）。
+AND_SPLIT = re.compile(r"\s*[+＋]\s*|\s+且\s+")
+AND_ROWS = 100         # AND 关键词每个概念多取一些，否则交集太小（Crossref 单页上限 1000）
+AND_TERMS_PER_PART = 2  # 每个概念最多用几个同义检索词去取候选
+
+
+def split_and(keyword: str) -> list[str]:
+    return [p.strip() for p in AND_SPLIT.split(keyword or "") if p and p.strip()]
+
+
+def term_groups(keyword: str, translate=None) -> list[list[str]] | None:
+    """把一个关键词拆成「概念组」：单概念返回 [[同义词...]]，AND 返回 [[...],[...]]。
+
+    任一概念翻不出英文就返回 None（该关键词无法检索，由调用方记入 skipped）。
+    """
+    parts = split_and(keyword)
+    groups = []
+    for part in parts:
+        terms = expand_kw(part, translate)
+        if not terms:
+            return None
+        groups.append(terms)
+    return groups or None
+
+
 # ---------------------------------------------------------------- 云库 REST
 def db(path: str, method: str = "GET", body: dict | None = None):
     url = f"{DB_ENDPOINT}/.cloud/database/rest/{path}"
@@ -257,7 +284,8 @@ def enabled_issns() -> list[str]:
     return list(dict.fromkeys(normalize_issn(x) for x in out if normalize_issn(x)))
 
 
-def fetch_crossref(term: str, since: date, issns: list[str] | None = None) -> list[dict]:
+def fetch_crossref(term: str, since: date, issns: list[str] | None = None,
+                   rows: int = PER_KEYWORD) -> list[dict]:
     """issns 非空 = 只在这些刊里搜（订阅勾了「限定期刊」）。"""
     base_filter = (
         # from-created-date = DOI 记录首次入库时间；原来的 from-index-date 是"最近被重新索引"，
@@ -271,7 +299,7 @@ def fetch_crossref(term: str, since: date, issns: list[str] | None = None) -> li
         params = {
             "query.bibliographic": term,
             "filter": base_filter + "".join(f",issn:{i}" for i in chunk),
-            "rows": str(PER_KEYWORD),
+            "rows": str(rows),
             "select": "DOI,title,container-title,ISSN,published,issued,abstract,author,URL,type",
             "sort": "score",
             "order": "desc",
@@ -313,7 +341,8 @@ def fetch_crossref(term: str, since: date, issns: list[str] | None = None) -> li
     return out
 
 
-def fetch_openalex(term: str, since: date, issns: list[str] | None = None) -> list[dict]:
+def fetch_openalex(term: str, since: date, issns: list[str] | None = None,
+                   rows: int = PER_KEYWORD) -> list[dict]:
     base_filter = (
         f"from_publication_date:{since.isoformat()},type:article,"
         "primary_location.source.type:journal"
@@ -327,7 +356,7 @@ def fetch_openalex(term: str, since: date, issns: list[str] | None = None) -> li
             "filter": base_filter + (
                 ",primary_location.source.issn:" + "|".join(chunk) if chunk else ""
             ),
-            "per-page": str(PER_KEYWORD),
+            "per-page": str(rows),
             "sort": "relevance_score:desc",
         }
         if CROSSREF_MAILTO:
@@ -382,34 +411,56 @@ def gather(keywords: list[str], since: date, seen_dois: set[str],
     allow = set(issns or [])
     pool: dict[str, dict] = {}
     skipped: list[str] = []
+
+    def accept(item: dict, groups: list[list[str]], kw: str) -> bool:
+        """进池前的三道闸门：DOI 去重/黑名单、ISSN 白名单、标题摘要必须命中。"""
+        key = item["doi"].lower()
+        if is_blocked_doi(key) or key in pool or key in seen_dois:
+            return False
+        if allow and not (allow & set(item.get("issns") or [])):
+            return False
+        if not item["abstract"] and not item["title"]:
+            return False
+        hay = (item["title"] + " " + item["abstract"]).lower()
+        # 每个概念组都必须在标题或摘要里出现（单概念就是一组，等价于原来的 OR）
+        if not all(any(t.lower() in hay for t in g) for g in groups):
+            return False
+        item["term"] = kw
+        pool[key] = item
+        return True
+
     for kw in keywords[:6]:
-        terms = expand_kw(kw, translate)
-        if not terms:
+        groups = term_groups(kw, translate)
+        if not groups:
             skipped.append(kw)
             continue
-        for term in terms:
-            batch = []
-            if "crossref" in use:
-                batch += fetch_crossref(term, since, issns)
-            if "openalex" in use:
-                batch += fetch_openalex(term, since, issns)
-            for item in batch:
-                key = item["doi"].lower()
-                if is_blocked_doi(key):
-                    continue
-                if key in pool or key in seen_dois:
-                    continue
-                if allow and not (allow & set(item.get("issns") or [])):
-                    continue
-                # 相关性闸门：检索词必须真的出现在标题或摘要里，否则不进邮件。
-                hay = (item["title"] + " " + item["abstract"]).lower()
-                if not any(t.lower() in hay for t in terms):
-                    continue
-                if not item["abstract"] and not item["title"]:
-                    continue
-                item["term"] = kw
-                pool[key] = item
-            time.sleep(0.4)
+        if len(groups) == 1:
+            # 单概念：每个同义词各查一次，命中任意一个即可
+            for term in groups[0]:
+                batch = []
+                if "crossref" in use:
+                    batch += fetch_crossref(term, since, issns)
+                if "openalex" in use:
+                    batch += fetch_openalex(term, since, issns)
+                for item in batch:
+                    accept(item, groups, kw)
+                time.sleep(0.4)
+        else:
+            # AND：先用「人工智能 + 断裂」其中一半去捞候选（多取一些），
+            # 再在 accept 里要求全部概念都出现在同一条标题/摘要里。
+            cand: dict[str, dict] = {}
+            for g in groups:
+                for term in g[:AND_TERMS_PER_PART]:
+                    batch = []
+                    if "crossref" in use:
+                        batch += fetch_crossref(term, since, issns, rows=AND_ROWS)
+                    if "openalex" in use:
+                        batch += fetch_openalex(term, since, issns, rows=AND_ROWS)
+                    for item in batch:
+                        cand.setdefault(item["doi"].lower(), item)
+                    time.sleep(0.4)
+            hit = sum(1 for item in cand.values() if accept(item, groups, kw))
+            print(f"  「{kw}」AND 检索：{len(cand)} 篇候选，{hit} 篇同时命中所有概念")
     items = list(pool.values())
     items.sort(key=lambda x: x.get("date") or "", reverse=True)
     return items, skipped
