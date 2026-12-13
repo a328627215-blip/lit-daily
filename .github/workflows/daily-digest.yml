@@ -60,8 +60,12 @@ jobs:
           SMTP_FROM_NAME: ${{ secrets.SMTP_FROM_NAME }}
         run: |
           EXTRA=""
-          [ "${{ github.event.inputs.include_seen }}" = "true" ] && EXTRA="$EXTRA --include-seen"
-          [ "${{ github.event.inputs.no_email }}" = "true" ] && EXTRA="$EXTRA --no-email"
+          if [ "${{ github.event.inputs.include_seen }}" = "true" ]; then
+            EXTRA="$EXTRA --include-seen"
+          fi
+          if [ "${{ github.event.inputs.no_email }}" = "true" ]; then
+            EXTRA="$EXTRA --no-email"
+          fi
           python daily-literature-digest/scripts/run_daily.py \
             --config config.github.json \
             --output-dir digests \
