@@ -194,7 +194,9 @@ JOURNAL_DAILY_LIMIT = 0
 # 发现新 DOI 的数据源：openalex = 按 ISSN + 出版日期；crossref_created = 按 ISSN + DOI 注册日期。
 # 后者不受「期号日期在未来」影响，也绕开 OpenAlex 免费池的每日预算限制。
 JOURNAL_SOURCE = "openalex"
-OPENALEX_API_KEY = ""
+# 配置里的 openalex_api_key 优先；没填时读环境变量（CI 从 Secret 注入）。
+# 不读环境变量的话，Secret 配了也白配：2026 年起 OpenAlex 匿名调用几乎一律 429。
+OPENALEX_API_KEY = os.environ.get("OPENALEX_API_KEY", "").strip()
 OPENALEX_PAGE_SIZE = 100
 OPENALEX_MAX_PAGES = 12
 # DOI 前缀 → 出版社键，用于挑选 PDF 端点模板与展示名。
