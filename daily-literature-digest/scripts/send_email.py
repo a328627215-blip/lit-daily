@@ -70,7 +70,7 @@ def send_smtp(
     port: int,
     user: str,
     password: str,
-    timeout: int = 30,
+    timeout: int = 180,  # 2-3MB 附件（PDF+XLSX）走 QQ SMTP 30 秒常常发不完，DATA 阶段会 write timeout
 ) -> None:
     ctx = ssl.create_default_context()
     if port == 465:
