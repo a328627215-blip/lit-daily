@@ -34,7 +34,10 @@ from pathlib import Path
 
 DB_ENDPOINT = os.environ.get("WB_DB_ENDPOINT", "https://literature-online.app.workbuddy.host").rstrip("/")
 DB_KEY = os.environ.get("WB_DB_KEY", "").strip()
-SITE_BASE = os.environ.get("SITE_BASE", "https://a328627215-blip.github.io/lit-daily").rstrip("/")
+# 确认/退订页面必须放在托管域名上：这两个页面要写云库，而云端按 Origin 白名单放行，
+# GitHub Pages 域名一律 403。托管站有分享码门禁，所以链接里要带上 sharecode。
+SITE_BASE = os.environ.get("SITE_BASE", "https://literature-online.app.workbuddy.host").rstrip("/")
+SITE_SHARECODE = os.environ.get("SITE_SHARECODE", "VSY5O7I52R").strip()
 CROSSREF_MAILTO = os.environ.get("CROSSREF_MAILTO", "").strip()
 PRIVATE_KEY_PEM = os.environ.get("SUBSCRIBER_KEY_PRIVATE", "").strip()
 SMTP_HOST = os.environ.get("SMTP_HOST", "").strip()
@@ -42,6 +45,15 @@ SMTP_PORT = int(os.environ.get("SMTP_PORT", "465") or 465)
 SMTP_USER = os.environ.get("SMTP_USER", "").strip()
 SMTP_PASS = os.environ.get("SMTP_PASS", "").strip()
 SMTP_FROM_NAME = os.environ.get("SMTP_FROM_NAME", "").strip() or "文献在线 · 每日关键词"
+def site_url(path: str, **params) -> str:
+    """拼托管站链接：带上分享码，再附业务参数。"""
+    query = []
+    if SITE_SHARECODE:
+        query.append("sharecode=" + urllib.parse.quote(SITE_SHARECODE))
+    for k, v in params.items():
+        query.append(k + "=" + urllib.parse.quote(str(v or "")))
+    return SITE_BASE + "/" + path.lstrip("/") + ("?" + "&".join(query) if query else "")
+
 UA = f"lit-subscriber-mail/1.0 (mailto:{CROSSREF_MAILTO or 'noreply@example.com'})"
 
 LEDGER_DIR = Path("subscribers/ledger")
@@ -293,7 +305,7 @@ def render_html(sub: dict, items: list[dict], summaries: list[str]) -> str:
             f'<tr><td style="padding:8px 10px;background:#f8fafc;border-left:3px solid #c7d2fe">{paras}</td></tr>'
             f'</table>'
         )
-    unsub = f"{SITE_BASE}/unsubscribe.html?id={urllib.parse.quote(sub['id'])}&t={urllib.parse.quote(sub.get('unsubscribe_token') or '')}"
+    unsub = site_url("unsubscribe.html", id=sub["id"], t=sub.get("unsubscribe_token") or "")
     return (
         '<div style="margin:0;padding:18px 10px;background:#EEF1F5;'
         'font-family:-apple-system,\'Segoe UI\',Roboto,\'PingFang SC\',\'Microsoft YaHei\',sans-serif">'
@@ -308,13 +320,13 @@ def render_html(sub: dict, items: list[dict], summaries: list[str]) -> str:
         + "".join(rows) +
         '<div style="margin-top:22px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:11.5px;color:#9ca3af">'
         f'不想再收：<a href="{html.escape(unsub)}" style="color:#9ca3af">一键退订</a>'
-        f'　·　更多文献：<a href="{SITE_BASE}/" style="color:#9ca3af">文献在线</a></div>'
+        f'　·　更多文献：<a href="{html.escape(site_url("index.html"))}" style="color:#9ca3af">文献在线</a></div>'
         '</td></tr></table></td></tr></table></div>'
     )
 
 
 def render_confirm(sub: dict) -> str:
-    link = f"{SITE_BASE}/confirm.html?id={urllib.parse.quote(sub['id'])}&t={urllib.parse.quote(sub.get('confirm_token') or '')}"
+    link = site_url("confirm.html", id=sub["id"], t=sub.get("confirm_token") or "")
     return (
         '<div style="font-family:-apple-system,\'Segoe UI\',\'PingFang SC\',sans-serif;'
         'max-width:560px;margin:0 auto;padding:24px 20px;color:#1f2937">'
