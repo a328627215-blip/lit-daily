@@ -272,8 +272,12 @@ def fetch_openalex(term: str, since: date) -> list[dict]:
 
 
 def gather(keywords: list[str], since: date, seen_dois: set[str],
-           translate=None) -> tuple[list[dict], list[str]]:
-    """按关键词抓取并做相关性过滤；返回 (论文, 无法检索的关键词)。"""
+           translate=None, sources=None) -> tuple[list[dict], list[str]]:
+    """按关键词抓取并做相关性过滤；返回 (论文, 无法检索的关键词)。
+
+    sources 来自订阅行里用户自己勾的检索源（"数据源"页），默认两者都用。
+    """
+    use = set(sources or ["crossref", "openalex"])
     pool: dict[str, dict] = {}
     skipped: list[str] = []
     for kw in keywords[:6]:
@@ -282,7 +286,12 @@ def gather(keywords: list[str], since: date, seen_dois: set[str],
             skipped.append(kw)
             continue
         for term in terms:
-            for item in fetch_crossref(term, since) + fetch_openalex(term, since):
+            batch = []
+            if "crossref" in use:
+                batch += fetch_crossref(term, since)
+            if "openalex" in use:
+                batch += fetch_openalex(term, since)
+            for item in batch:
                 key = item["doi"].lower()
                 if key in pool or key in seen_dois:
                     continue
@@ -549,7 +558,10 @@ def main(argv=None) -> int:
 
         seen = load_ledger(sid)
         translate = lambda kw: translate_kw(kw, api_key, base_url, model, args.mock_llm)  # noqa: E731
-        items, skipped = gather(kws, since, seen, translate)
+        srcs = sub.get("sources") if isinstance(sub.get("sources"), list) and sub.get("sources") else None
+        if srcs:
+            print(f"  检索源：{', '.join(srcs)}")
+        items, skipped = gather(kws, since, seen, translate, srcs)
         print(f"  命中 {len(items)} 篇（已扣除台账 {len(seen)} 条）")
         if skipped:
             print(f"  无法检索的关键词（词典外且翻译失败）：{', '.join(skipped)}")
