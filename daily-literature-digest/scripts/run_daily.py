@@ -206,6 +206,9 @@ def main(argv: list[str] | None = None) -> int:
                     "mark-success",
                     "--data-file", str(data_json),
                     "--digest-file", str(md_path),
+                    # 必须显式传：mark-success 分支只认 state_file / 默认路径，不读 output_dir，
+                    # 不传就会写到 daily-literature-digests/state.json，与 fetch 用的不是同一个文件。
+                    "--state-file", str(out_dir / "state.json"),
                     "--email-status", email_status,
                 ],
             )
