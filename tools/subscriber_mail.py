@@ -382,6 +382,7 @@ def main(argv=None) -> int:
     ap.add_argument("--mock-llm", action="store_true", help="不调模型，用占位摘要验证链路")
     ap.add_argument("--only", default="", help="只处理指定订阅 id")
     ap.add_argument("--max-subs", type=int, default=MAX_SUBS)
+    ap.add_argument("--confirm-only", action="store_true", help="只发确认信，不做内容推送")
     args = ap.parse_args(argv)
 
     if not DB_KEY:
@@ -440,6 +441,9 @@ def main(argv=None) -> int:
                 patch_sub(sid, {"confirm_token": token, "confirm_sent_at": datetime.now(timezone.utc).isoformat(),
                                 "last_status": "待确认：确认信已发送"})
                 print("  已发确认信")
+            continue
+
+        if args.confirm_only:
             continue
 
         if sub.get("frequency") == "weekly" and today.weekday() != 0:
