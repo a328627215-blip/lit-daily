@@ -333,10 +333,17 @@ def fetch_crossref(term: str, since: date, issns: list[str] | None = None,
                 dp = parts[0] if parts else []
                 pub = date(int(dp[0]), int(dp[1]) if len(dp) > 1 else 1, int(dp[2]) if len(dp) > 2 else 1) if dp else None
                 authors = []
+                affil = ""
                 for a in it.get("author") or []:
                     name = " ".join(x for x in [a.get("given"), a.get("family")] if x).strip()
                     if name:
                         authors.append(name)
+                    if not affil:
+                        for af in a.get("affiliation") or []:
+                            got = _strip_tags(af.get("name") or "").strip()
+                            if got:
+                                affil = got
+                                break
                 out.append({
                     "doi": doi,
                     "title": _strip_tags((it.get("title") or [""])[0]),
@@ -344,6 +351,7 @@ def fetch_crossref(term: str, since: date, issns: list[str] | None = None,
                     "date": pub.isoformat() if pub else "",
                     "abstract": _strip_tags(it.get("abstract") or ""),
                     "authors": authors[:8],
+                    "affil": affil,
                     "issns": [normalize_issn(x) for x in (it.get("ISSN") or [])],
                     "url": it.get("URL") or f"https://doi.org/{doi}",
                     "source": "Crossref",
@@ -352,6 +360,26 @@ def fetch_crossref(term: str, since: date, issns: list[str] | None = None,
         except Exception as exc:  # noqa: BLE001
             print(f"  [warn] Crossref「{term}」失败：{exc}")
     return out
+
+
+def _oa_abstract(rec: dict) -> str:
+    """OpenAlex 的摘要是倒排索引 {词: [位置...]}，要按位置重排还原成正文。"""
+    inv = rec.get("abstract_inverted_index") or {}
+    words: list[tuple[int, str]] = []
+    for w, positions in inv.items():
+        for p in positions or []:
+            words.append((p, w))
+    return " ".join(w for _, w in sorted(words))
+
+
+def _oa_affil(rec: dict) -> str:
+    """取第一作者的第一家机构；第一作者没挂机构时顺延到后面的作者。"""
+    for a in rec.get("authorships") or []:
+        for inst in a.get("institutions") or []:
+            name = (inst.get("display_name") or "").strip()
+            if name:
+                return name
+    return ""
 
 
 def fetch_openalex(term: str, since: date, issns: list[str] | None = None,
@@ -387,12 +415,7 @@ def fetch_openalex(term: str, since: date, issns: list[str] | None = None,
                 src_type = (((it.get("primary_location") or {}).get("source") or {}).get("type") or "")
                 if src_type not in ("journal", ""):
                     continue
-                inv = it.get("abstract_inverted_index") or {}
-                words: list[tuple[int, str]] = []
-                for w, positions in inv.items():
-                    for p in positions:
-                        words.append((p, w))
-                abstract = " ".join(w for _, w in sorted(words))
+                abstract = _oa_abstract(it)
                 loc = it.get("primary_location") or {}
                 src = loc.get("source") or {}
                 out.append({
@@ -402,6 +425,7 @@ def fetch_openalex(term: str, since: date, issns: list[str] | None = None,
                     "date": it.get("publication_date") or "",
                     "abstract": _strip_tags(abstract),
                     "authors": [a.get("author", {}).get("display_name", "") for a in (it.get("authorships") or [])][:8],
+                    "affil": _oa_affil(it),
                     "issns": [normalize_issn(x) for x in (src.get("issn") or [])],
                     "url": f"https://doi.org/{doi}",
                     "source": "OpenAlex",
@@ -479,6 +503,49 @@ def gather(keywords: list[str], since: date, seen_dois: set[str],
     return items, skipped
 
 
+# ---------------------------------------------------------------- 事后补字段
+AFFIL_CHUNK = 25  # 一次按 DOI 批量查多少篇（再多 URL 会过长）
+
+
+def fill_missing(items: list[dict]) -> None:
+    """选题定稿后统一补「单位」和「英文摘要」。
+
+    为什么不在 fetch 阶段解决：gather 里 Crossref 先入池、OpenAlex 后入池，
+    同一篇的 OpenAlex 记录被 DOI 去重挡掉了；而 Crossref 的 author[].affiliation
+    大多数出版商根本不上传，摘要也常因版权缺失。所以这里按 DOI 直接反查 OpenAlex，
+    一次请求批量取回，顺手把空摘要一起补上。
+    失败只打印警告，不能让整个推送挂掉。
+    """
+    need = [it for it in items if not it.get("affil") or not it.get("abstract")]
+    if not need:
+        return
+    by_doi = {it["doi"].lower(): it for it in need}
+    for chunk in _chunked(list(by_doi), AFFIL_CHUNK):
+        params = {
+            "filter": "doi:" + "|".join(chunk),
+            "select": "doi,authorships,abstract_inverted_index",
+            "per-page": str(len(chunk)),
+        }
+        if CROSSREF_MAILTO:
+            params["mailto"] = CROSSREF_MAILTO
+        if OPENALEX_KEY:
+            params["api_key"] = OPENALEX_KEY
+        try:
+            url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
+            for rec in _get_json(url).get("results", []):
+                doi = (rec.get("doi") or "").replace("https://doi.org/", "").strip().lower()
+                item = by_doi.get(doi)
+                if not item:
+                    continue
+                if not item.get("affil"):
+                    item["affil"] = _oa_affil(rec)
+                if not item.get("abstract"):
+                    item["abstract"] = _strip_tags(_oa_abstract(rec))
+        except Exception as exc:  # noqa: BLE001
+            print(f"  [warn] 补单位/摘要失败（{len(chunk)} 篇）：{exc}")
+        time.sleep(0.3)
+
+
 # ---------------------------------------------------------------- AI 摘要
 SUMMARY_PROMPT = (
     "你是土木/材料/力学方向的科研助理。基于给出的论文标题和英文摘要，写中文解读。"
@@ -527,6 +594,20 @@ def render_html(sub: dict, items: list[dict], summaries: list[str],
             for line in sm.splitlines() if line.strip()
         )
         authors = ", ".join(it["authors"][:4]) + ("…" if len(it["authors"]) > 4 else "")
+        affil = " ".join((it.get("affil") or "").split())
+        affil_html = (
+            f'<div style="font-size:11px;color:#9ca3af;margin-top:3px">'
+            f'{html.escape(affil[:88])}{"…" if len(affil) > 88 else ""}</div>'
+            if affil else ""
+        )
+        en = " ".join((it.get("abstract") or "").split())
+        en_html = (
+            '<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #d1d5db;'
+            'font-size:12px;line-height:1.7;color:#6b7280">'
+            '<span style="color:#9ca3af;font-weight:600">Abstract　</span>'
+            + html.escape(en[:1600]) + ("…" if len(en) > 1600 else "")
+            + '</div>'
+        ) if en else ""
         badge = ('<span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;'
                  'background:#dcfce7;color:#166534;font-size:10.5px">PDF 已附</span>'
                  if it["doi"].lower() in attach_dois else "")
@@ -537,8 +618,9 @@ def render_html(sub: dict, items: list[dict], summaries: list[str],
             f'<div style="font-size:11.5px;color:#6b7280;margin-top:4px">'
             f'{html.escape(it["journal"])} ｜ {html.escape(it["date"]) or "日期未知"} ｜ '
             f'<a href="{html.escape(it["url"])}" style="color:#2563eb;text-decoration:none">DOI {html.escape(it["doi"])}</a>'
-            f'{" ｜ " + html.escape(authors) if authors else ""}</div></td></tr>'
-            f'<tr><td style="padding:8px 10px;background:#f8fafc;border-left:3px solid #c7d2fe">{paras}</td></tr>'
+            f'{" ｜ " + html.escape(authors) if authors else ""}</div>'
+            f'{affil_html}</td></tr>'
+            f'<tr><td style="padding:8px 10px;background:#f8fafc;border-left:3px solid #c7d2fe">{paras}{en_html}</td></tr>'
             f'</table>'
         )
     unsub = site_url("unsubscribe.html", id=sub["id"], t=sub.get("unsubscribe_token") or "")
@@ -554,7 +636,8 @@ def render_html(sub: dict, items: list[dict], summaries: list[str],
         + '</div>'
         '<h2 style="margin:6px 0 4px;font-size:20px;color:#111827">今日命中 ' + str(len(items)) + ' 篇新论文</h2>'
         '<div style="font-size:12px;color:#6b7280;margin-bottom:18px">'
-        '首作者单位、全文 PDF 请点 DOI 到出版页查看；本信由你自己的 AI 额度生成中文解读。</div>'
+        '单位取自 OpenAlex，查不到就省略；全文 PDF 请点 DOI 到出版页查看。'
+        '本信由你自己的 AI 额度生成中文解读。</div>'
         + "".join(rows) +
         '<div style="margin-top:22px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:11.5px;color:#9ca3af">'
         f'不想再收：<a href="{html.escape(unsub)}" style="color:#9ca3af">一键退订</a>'
@@ -853,6 +936,8 @@ def main(argv=None) -> int:
                 patch_sub(sid, {"last_status": note})
             continue
         items = items[:max_items]
+        # 先补单位/英文摘要，再交给 AI 写中文解读（摘要补齐能减少「摘要暂缺」）
+        fill_missing(items)
 
         summaries = []
         for it in items:
