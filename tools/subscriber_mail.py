@@ -39,6 +39,9 @@ DB_KEY = os.environ.get("WB_DB_KEY", "").strip()
 SITE_BASE = os.environ.get("SITE_BASE", "https://literature-online.app.workbuddy.host").rstrip("/")
 SITE_SHARECODE = os.environ.get("SITE_SHARECODE", "VSY5O7I52R").strip()
 CROSSREF_MAILTO = os.environ.get("CROSSREF_MAILTO", "").strip()
+# OpenAlex 从 2026 年起对匿名调用几乎一律 429，只能靠 API Key 进付费/登记池；
+# 没配也不报错，由 Crossref 兜底，但「数据源」页会显示为限流状态。
+OPENALEX_KEY = os.environ.get("OPENALEX_API_KEY", "").strip()
 PRIVATE_KEY_PEM = os.environ.get("SUBSCRIBER_KEY_PRIVATE", "").strip()
 SMTP_HOST = os.environ.get("SMTP_HOST", "").strip()
 SMTP_PORT = int(os.environ.get("SMTP_PORT", "465") or 465)
@@ -179,10 +182,18 @@ def decrypt_key(b64_ct: str) -> str:
 
 
 # ---------------------------------------------------------------- 抓论文
-def _get_json(url: str, timeout: int = 30):
+def _get_json(url: str, timeout: int = 30, retry_429: int = 1):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as res:
-        return json.loads(res.read().decode("utf-8", "replace"))
+    for attempt in range(retry_429 + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as res:
+                return json.loads(res.read().decode("utf-8", "replace"))
+        except urllib.error.HTTPError as exc:
+            # 429 多是瞬时窗口打满，退一步再试一次，别直接把整个来源判死
+            if exc.code == 429 and attempt < retry_429:
+                time.sleep(3 * (attempt + 1))
+                continue
+            raise
 
 
 def _strip_tags(text: str) -> str:
@@ -240,6 +251,8 @@ def fetch_openalex(term: str, since: date) -> list[dict]:
     }
     if CROSSREF_MAILTO:
         params["mailto"] = CROSSREF_MAILTO
+    if OPENALEX_KEY:
+        params["api_key"] = OPENALEX_KEY
     url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
     out = []
     try:
