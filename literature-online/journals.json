@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T11:19:12.745191+00:00",
+ "generated_at": "2026-12-13T11:28:19.424853+00:00",
  "total": 90,
  "enabled": 90,
  "journals": [
@@ -23,7 +23,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 65,
+   "articles": 66,
    "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
@@ -227,8 +227,20 @@
    "priority": "P2",
    "enabled": true,
    "builtin": true,
-   "articles": 5,
+   "articles": 6,
    "last_date": "2026-12-11",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_23524316",
+   "issn": "2352-4316",
+   "title": "Extreme Mechanics Letters",
+   "publisher": null,
+   "priority": "P0",
+   "enabled": true,
+   "builtin": true,
+   "articles": 6,
+   "last_date": "2026-12-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -244,21 +256,21 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_22149147",
-   "issn": "2214-9147",
-   "title": "Defence Technology",
+   "id": "j_21983844",
+   "issn": "2198-3844",
+   "title": "Advanced Science",
    "publisher": null,
-   "priority": "P0",
+   "priority": "P2",
    "enabled": true,
    "builtin": true,
    "articles": 5,
-   "last_date": "2026-12-01",
+   "last_date": "2026-12-06",
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_23524316",
-   "issn": "2352-4316",
-   "title": "Extreme Mechanics Letters",
+   "id": "j_22149147",
+   "issn": "2214-9147",
+   "title": "Defence Technology",
    "publisher": null,
    "priority": "P0",
    "enabled": true,
@@ -288,18 +300,6 @@
    "enabled": true,
    "builtin": true,
    "articles": 5,
-   "last_date": "2026-12-06",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_21983844",
-   "issn": "2198-3844",
-   "title": "Advanced Science",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 4,
    "last_date": "2026-12-06",
    "owner_profile": "p_system_builtin"
   },
