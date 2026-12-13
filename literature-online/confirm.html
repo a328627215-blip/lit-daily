@@ -63,6 +63,8 @@
   }
 
   var qs = new URLSearchParams(location.search);
+  // 托管站有分享码门禁，回到首页也得带上，否则 403
+  if (qs.get("sharecode")) back.href = "./?sharecode=" + encodeURIComponent(qs.get("sharecode"));
   var id = qs.get("id") || "";
   var token = qs.get("t") || "";
   if (!id || !token) { setState("链接不完整：缺少订阅标识或确认码。", "err"); return; }
