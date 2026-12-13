@@ -37,7 +37,7 @@
   <p class="muted" id="subLine"></p>
   <div class="state" id="state">正在校验退订链接…</div>
   <button class="btn ghost" id="resumeBtn" style="display:none" type="button">误点了，恢复订阅</button>
-  <a class="btn" href="./">回到文献库</a>
+  <a class="btn" href="./" id="backLink">回到文献库</a>
 </div>
 <script>
 (function () {
@@ -68,6 +68,7 @@
   }
 
   var qs = new URLSearchParams(location.search);
+  if (qs.get("sharecode")) document.getElementById("backLink").href = "./?sharecode=" + encodeURIComponent(qs.get("sharecode"));
   var id = qs.get("id") || "";
   var token = qs.get("t") || "";
   if (!id || !token) { setState("链接不完整：缺少订阅标识或退订码。", "err"); return; }
