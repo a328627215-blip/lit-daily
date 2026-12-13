@@ -864,13 +864,12 @@ def main(argv=None) -> int:
 
         subject = f"关键词速递 · {today.isoformat()} · {len(items)} 篇"
         attachments: list[tuple[str, bytes]] = []
-        if not args.dry_run:
-            try:
-                attachments = collect_attachments(items, limit=3, max_mb=10.0)
-            except Exception as exc:  # noqa: BLE001
-                print(f"  [warn] 附件汇总失败：{exc}")
-            if attachments:
-                print(f"  附 PDF {len(attachments)} 个：" + ", ".join(n for n, _ in attachments))
+        try:
+            attachments = collect_attachments(items, limit=3, max_mb=10.0)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  [warn] 附件汇总失败：{exc}")
+        if attachments:
+            print(f"  附 PDF {len(attachments)} 个：" + ", ".join(n for n, _ in attachments))
         attach_dois = {it["doi"].lower() for it in items[:3]} if attachments else set()
         if args.dry_run:
             print(f"  [dry] 会发送 {len(items)} 篇到 {email}")
