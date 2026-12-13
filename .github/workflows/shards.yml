@@ -34,6 +34,9 @@ jobs:
           python-version: "3.12"
 
       - name: 重新生成热词分片（Crossref + OpenAlex）
+        env:
+          CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: |
           DAYS="${{ github.event.inputs.days }}"
           python tools/hot_terms.py --config config.github.json --site-dir literature-online \
