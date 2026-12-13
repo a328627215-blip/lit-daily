@@ -724,22 +724,116 @@ function renderSubscription() {
   document.getElementById("subFreq").value = s.frequency === "weekly" ? "weekly" : "daily";
   document.getElementById("subMax").value = String(s.max_items || 8);
   document.getElementById("subEnabled").checked = Boolean(s.enabled);
+  const llmBase = s.llm_base_url || "";
+  const llmModel = s.llm_model || "";
+  const provEl = document.getElementById("subLlmProvider");
+  const baseEl = document.getElementById("subLlmBase");
+  const modelEl = document.getElementById("subLlmModel");
+  if (provEl) provEl.value = guessProvider(llmBase) || "deepseek";
+  if (baseEl && document.activeElement !== baseEl) baseEl.value = llmBase || (LLM_PRESETS[provEl && provEl.value] || {}).base || "";
+  if (modelEl && document.activeElement !== modelEl) modelEl.value = llmModel || (LLM_PRESETS[provEl && provEl.value] || {}).model || "";
+  if (baseEl) baseEl.readOnly = (provEl && provEl.value !== "custom");
+  if (modelEl) modelEl.readOnly = (provEl && provEl.value !== "custom");
+
+  const keyState = document.getElementById("subKeyState");
+  if (keyState) {
+    keyState.classList.toggle("on", Boolean(s.llm_key_enc));
+    keyState.textContent = s.llm_key_enc
+      ? "已保存 API Key（加密存储，永不回显）" + (s.llm_key_updated_at ? " · 更新于 " + formatTime(s.llm_key_updated_at) : "")
+      : "尚未保存 API Key：没有它不会推送";
+  }
   cancelBtn.classList.remove("hidden");
 
-  const freq = s.frequency === "weekly" ? "每周一 08:30" : "每天 08:30";
+  const freq = s.frequency === "weekly" ? "每周一 08:45" : "每天 08:45";
   const kwText = state.keywords.length ? "关键词 " + state.keywords.length + " 个" : "尚未设置关键词，暂时收不到内容";
   const last = s.last_sent_at ? " · 上次发送 " + formatTime(s.last_sent_at) : "";
+  const lastStatus = s.last_status ? " · 状态：" + s.last_status : "";
   if (!s.enabled) {
     statusEl.classList.add("warn");
     statusEl.textContent = "已暂停 · " + s.email + " · " + freq + "（开启后恢复）";
     return;
   }
+  if (!s.confirmed) {
+    statusEl.classList.add("warn");
+    statusEl.textContent = "待确认 · 确认信已发到 " + s.email + "，点邮件里的链接后才会开始推送";
+    return;
+  }
+  if (!s.llm_key_enc) {
+    statusEl.classList.add("warn");
+    statusEl.textContent = "已订阅，但缺 AI 额度 · " + s.email + "：填入 API Key 并保存后才会推送";
+    return;
+  }
   statusEl.classList.add("on");
-  statusEl.textContent = "已开启 · " + s.email + " · " + freq + " · 每期 " + (s.max_items || 8) + " 条 · " + kwText + last;
+  statusEl.textContent = "已生效 · " + s.email + " · " + freq + " · 每期 " + (s.max_items || 8) + " 条 · " + kwText + last + lastStatus;
 }
 
 function validEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+}
+
+// —— 订阅者自带 AI 额度 ——
+// 只在浏览器里用公钥加密，私钥仅存在于 GitHub Actions 的 Secret，库里永远只存密文。
+const LLM_PRESETS = {
+  deepseek: { base: "https://api.deepseek.com/v1", model: "deepseek-chat" },
+  openai: { base: "https://api.openai.com/v1", model: "gpt-4o-mini" },
+  moonshot: { base: "https://api.moonshot.cn/v1", model: "moonshot-v1-8k" },
+  custom: { base: "", model: "" }
+};
+
+function subPublicKey() {
+  return (siteConfig.subscriber && siteConfig.subscriber.publicKey) || "";
+}
+
+function b64FromBuf(buf) {
+  const bytes = new Uint8Array(buf);
+  let s = "";
+  for (let i = 0; i < bytes.length; i += 1) s += String.fromCharCode(bytes[i]);
+  return btoa(s);
+}
+
+async function encryptLlmKey(plain) {
+  const pub = subPublicKey();
+  if (!pub) throw new Error("站点未配置订阅公钥，无法保存 key");
+  if (!window.crypto || !crypto.subtle) throw new Error("当前浏览器不支持加密上传（需 https 或 localhost 打开）");
+  const der = Uint8Array.from(atob(pub), ch => ch.charCodeAt(0));
+  const key = await crypto.subtle.importKey("spki", der, { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]);
+  const ct = await crypto.subtle.encrypt({ name: "RSA-OAEP" }, key, new TextEncoder().encode(plain));
+  return b64FromBuf(ct);
+}
+
+function randomToken() {
+  if (window.crypto && crypto.getRandomValues) {
+    const a = new Uint8Array(16);
+    crypto.getRandomValues(a);
+    return Array.from(a).map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+  return String(Date.now()) + Math.random().toString(16).slice(2, 10);
+}
+
+function guessProvider(base) {
+  const b = String(base || "").toLowerCase();
+  if (!b) return "";
+  if (b.indexOf("deepseek") >= 0) return "deepseek";
+  if (b.indexOf("openai") >= 0) return "openai";
+  if (b.indexOf("moonshot") >= 0) return "moonshot";
+  return "custom";
+}
+
+function syncLlmProvider() {
+  const sel = document.getElementById("subLlmProvider");
+  const baseEl = document.getElementById("subLlmBase");
+  const modelEl = document.getElementById("subLlmModel");
+  if (!sel || !baseEl || !modelEl) return;
+  const preset = LLM_PRESETS[sel.value] || { base: "", model: "" };
+  if (sel.value === "custom") {
+    baseEl.readOnly = false;
+    modelEl.readOnly = false;
+    return;
+  }
+  baseEl.readOnly = true;
+  modelEl.readOnly = true;
+  baseEl.value = preset.base;
+  modelEl.value = preset.model;
 }
 
 async function saveSubscription() {
@@ -756,34 +850,58 @@ async function saveSubscription() {
   const frequency = document.getElementById("subFreq").value === "weekly" ? "weekly" : "daily";
   const maxItems = Number(document.getElementById("subMax").value) || 8;
   const enabled = document.getElementById("subEnabled").checked;
+  const provider = document.getElementById("subLlmProvider").value;
+  const preset = LLM_PRESETS[provider] || { base: "", model: "" };
+  const baseUrl = (document.getElementById("subLlmBase").value || "").trim() || preset.base;
+  const model = (document.getElementById("subLlmModel").value || "").trim() || preset.model;
+  const rawKey = (document.getElementById("subLlmKey").value || "").trim();
+
+  const prev = state.subscription || {};
+  const emailChanged = Boolean(prev.email) && prev.email !== email;
+  const payload = {
+    id: state.profileKey,
+    email: email,
+    frequency: frequency,
+    max_items: maxItems,
+    enabled: enabled,
+    updated_at: new Date().toISOString(),
+    llm_base_url: baseUrl,
+    llm_model: model
+  };
+  // 令牌：换邮箱就作废旧确认，重发确认信；退订令牌缺失也补一个
+  if (emailChanged) {
+    payload.confirmed = false;
+    payload.confirm_sent_at = null;
+    payload.confirm_token = randomToken();
+  } else if (!prev.confirm_token) {
+    payload.confirm_token = randomToken();
+  }
+  if (!prev.unsubscribe_token || emailChanged) payload.unsubscribe_token = randomToken();
 
   const btn = document.getElementById("subSaveBtn");
   btn.disabled = true;
   btn.textContent = "保存中…";
   try {
-    const { error } = await cloud.database.from("email_subscriptions").upsert({
-      id: state.profileKey,
-      email: email,
-      frequency: frequency,
-      max_items: maxItems,
-      enabled: enabled,
-      updated_at: new Date().toISOString()
-    });
+    if (rawKey) {
+      if (rawKey.length < 12) throw new Error("API Key 看起来太短，请检查是否复制完整");
+      payload.llm_key_enc = await encryptLlmKey(rawKey);
+      payload.llm_key_updated_at = new Date().toISOString();
+    }
+    const { error } = await cloud.database.from("email_subscriptions").upsert(payload);
     if (error) throw new Error(error.message || "云端保存失败");
-    state.subscription = Object.assign({}, state.subscription, {
-      id: state.profileKey,
-      email: email,
-      frequency: frequency,
-      max_items: maxItems,
-      enabled: enabled
-    });
+    state.subscription = Object.assign({}, prev, payload);
+    document.getElementById("subLlmKey").value = "";
     renderSubscription();
-    showToast(
-      state.keywords.length
-        ? "订阅已保存，明早 08:30 起按关键词推送"
-        : "订阅已保存，但还没有关键词，先添加关键词才会收到论文",
-      !state.keywords.length
-    );
+    const hasKey = Boolean(payload.llm_key_enc || prev.llm_key_enc);
+    if (!hasKey) {
+      showToast("订阅已保存，但还没配 AI 额度：填入 API Key 并保存后才会推送", true);
+    } else if (!state.subscription.confirmed) {
+      showToast("订阅已保存，去邮箱点确认链接后才会开始推送", true);
+    } else if (!state.keywords.length) {
+      showToast("订阅已保存，但还没有关键词，先添加关键词才会收到论文", true);
+    } else {
+      showToast("订阅已保存，明早 08:45 起按关键词推送到 " + email);
+    }
   } catch (err) {
     showToast("保存失败：" + (err && err.message ? err.message : "未知错误"), true);
   } finally {
@@ -805,6 +923,17 @@ async function cancelSubscription() {
     state.subscription = null;
     document.getElementById("subEmail").value = "";
     document.getElementById("subEnabled").checked = false;
+    const keyEl = document.getElementById("subLlmKey");
+    if (keyEl) keyEl.value = "";
+    const baseEl = document.getElementById("subLlmBase");
+    if (baseEl) baseEl.value = "";
+    const modelEl = document.getElementById("subLlmModel");
+    if (modelEl) modelEl.value = "";
+    const keyState = document.getElementById("subKeyState");
+    if (keyState) {
+      keyState.classList.remove("on");
+      keyState.textContent = "尚未保存 API Key";
+    }
     renderSubscription();
     showToast("已取消邮件订阅");
   } catch (err) {
@@ -1507,6 +1636,8 @@ function bindEvents() {
   document.getElementById("addKeywordBtn").addEventListener("click", addKeyword);
   document.getElementById("subSaveBtn").addEventListener("click", saveSubscription);
   document.getElementById("subCancelBtn").addEventListener("click", cancelSubscription);
+  const provSel = document.getElementById("subLlmProvider");
+  if (provSel) provSel.addEventListener("change", syncLlmProvider);
   document.getElementById("subEmail").addEventListener("keydown", e => {
     if (e.key === "Enter") {
       e.preventDefault();
