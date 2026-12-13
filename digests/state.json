@@ -1,10 +1,10 @@
 {
-  "last_success_utc": "2026-12-13T08:09:01.747014+00:00",
+  "last_success_utc": "2026-12-13T08:42:46.657870+00:00",
   "last_run_id": "2026-12-13",
-  "last_data_file": "/home/runner/work/lit-daily/lit-daily/digests/data/2026-12-13T080901Z.json",
+  "last_data_file": "/home/runner/work/lit-daily/lit-daily/digests/data/2026-12-13T084246Z.json",
   "last_digest_file": "/home/runner/work/lit-daily/lit-daily/digests/2026-12-13.md",
-  "last_email_status": "skipped",
-  "updated_utc": "2026-12-13T08:12:53.147648+00:00",
+  "last_email_status": "sent",
+  "updated_utc": "2026-12-13T08:47:48.061129+00:00",
   "seen_dois": [
     "10.1002/adfm.79935",
     "10.1002/adfm.79957",
