@@ -28,6 +28,12 @@ concurrency:
   group: daily-digest
   cancel-in-progress: false
 
+# 这两个值本来就公开（写在站点 site-config.js 里，浏览器可见），
+# 用于读写云库的期刊清单与订阅表，不需要额外配置 Secret。
+env:
+  WB_DB_ENDPOINT: "https://literature-online.app.workbuddy.host"
+  WB_DB_KEY: "wbpk_uKjisjeU1ccXmC5ZOw0TC4_CVNXYB6ezHDJ9jBJHDUQBcPU2LCUy44N"
+
 jobs:
   digest:
     runs-on: ubuntu-latest
@@ -46,6 +52,12 @@ jobs:
           pip install --quiet openpyxl pypdf
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk
+
+      - name: 合并云端期刊清单（站点上的增删 / 停用在此生效）
+        run: |
+          python tools/journals_merge.py --config config.github.json --out config.effective.json
+          echo "---- 生效刊数 ----"
+          python -c "import json;print(len(json.load(open('config.effective.json'))['journal_filters']))"
 
       - name: 跑全流程（抓取 → 摘要 → PDF → 邮件 → 更新站点）
         env:
@@ -69,12 +81,23 @@ jobs:
             EXTRA="$EXTRA --no-email"
           fi
           python daily-literature-digest/scripts/run_daily.py \
-            --config config.github.json \
+            --config config.effective.json \
             --output-dir digests \
             --site literature-online/data.json \
             --attach-xlsx \
             --skip-empty-email \
             $EXTRA
+
+      - name: 刷新期刊统计与数据源快照（站点「期刊库 / 数据源」页读这两个文件）
+        if: always()
+        env:
+          CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
+          ELSEVIER_API_KEY: ${{ secrets.ELSEVIER_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          CFG=config.github.json
+          if [ -f config.effective.json ]; then CFG=config.effective.json; fi
+          python tools/journals_sync.py --config "$CFG" --site literature-online || echo "期刊统计刷新失败（不阻塞发布）"
 
       - name: 上传 PDF / Markdown / Excel（留 90 天，不进 git）
         if: always()
