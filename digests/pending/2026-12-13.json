@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "count": 302,
+  "count": 303,
   "papers": [
     {
       "doi": "10.1016/j.engfracmech.2026.112886",
@@ -528,6 +528,156 @@
       "publisher": "Elsevier BV"
     },
     {
+      "doi": "10.1016/j.ijsolstr.2026.114506",
+      "title": "On the uniaxial in-plane bending test for plasticity characterization and tension-compression asymmetry in sheet metals",
+      "journal": "International Journal of Solids and Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2027-03-01",
+      "authors": "Mahmoud Howeyze; Advaith Narayanan; Sandipkumar Dayani; Sarin Thokala; David Anderson; Kaan Inal; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.ijsolstr.2026.114506",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.ijsolstr.2026.114503",
+      "title": "Effects of elastic deformation on wetting of micro-sessile droplets on compliant substrates",
+      "journal": "International Journal of Solids and Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2027-03-01",
+      "authors": "H. Gu; J. Wu; K.M. Bertin; L. Zhang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.ijsolstr.2026.114503",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.ijsolstr.2026.114483",
+      "title": "Bimaterial Eshelby’s inclusion problem for polyhedra",
+      "journal": "International Journal of Solids and Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2027-03-01",
+      "authors": "Chunlin Wu; Huiming Yin",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.ijsolstr.2026.114483",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.ijsolstr.2026.114501",
+      "title": "A multiscale Monte Carlo model for stress–strain behavior of 2D woven ceramic matrix composites",
+      "journal": "International Journal of Solids and Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2027-03-01",
+      "authors": "Jie Huang; Li-Yuan Wang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.ijsolstr.2026.114501",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.cemconcomp.2026.106928",
+      "title": "Rainfall-inspired liquid circulation seepage for accelerated carbonation of recycled fine aggregates from waste concrete: Performance enhancement and carbonation mechanisms",
+      "journal": "Cement and Concrete Composites",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2027-03-01",
+      "authors": "Yifan Gong; Yingxin Hui; Wei Wang; Sheng Yan; Zijian Jia; Qian Lin; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.cemconcomp.2026.106928",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.cemconres.2026.108486",
+      "title": "Hydraulic magnesium carbonate cement containing high-volume nesquehonite: Hydration, microstructure, and properties",
+      "journal": "Cement and Concrete Research",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2027-03-01",
+      "authors": "Jihui Qin; Bowen Tan; Xing Cheng; Vincent Hallet; Barbara Lothenbach; Hongyan Ma",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.cemconres.2026.108486",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.cemconres.2026.108497",
+      "title": "Surface matters: XPS insights into storage-induced alterations of slag reactivity in alkali activation",
+      "journal": "Cement and Concrete Research",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2027-03-01",
+      "authors": "Lukáš Kalina; Vlastimil Bílek; Radoslav Novotný; František Šoukal",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.cemconres.2026.108497",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.cemconres.2026.108488",
+      "title": "Effect of calcium nitrate on early-age hydration kinetics, phase evolution, and microstructure of limestone calcined clay cement",
+      "journal": "Cement and Concrete Research",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2027-03-01",
+      "authors": "Dongming Wang; Dayou Luo; Chunjin Lin; Feng Zhang; Shucai Li",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.cemconres.2026.108488",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.cemconres.2026.108457",
+      "title": "Reactivity-informed machine learning for performance prediction and design space exploration of alkali-activated slag",
+      "journal": "Cement and Concrete Research",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2027-03-01",
+      "authors": "Qiyao He; Zhanzhao Li; Kai Gong",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.cemconres.2026.108457",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.cemconres.2026.108482",
+      "title": "Carbonation-enabled in-situ capture of nanomaterials on recycled fine aggregates: Toward mechanically reinforced and conductive aggregates for self-sensing cementitious composites",
+      "journal": "Cement and Concrete Research",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2027-03-01",
+      "authors": "Le Xu; Tong Zhang; Meng Chen; Qingliang Yu",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.cemconres.2026.108482",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
       "doi": "10.1016/j.cma.2026.119688",
       "title": "Real-time parametric topology optimization via operator learning",
       "journal": "Computer Methods in Applied Mechanics and Engineering",
@@ -702,156 +852,6 @@
       "authors": "Weilong Yang; Wei Sun; Shun Zhang; Yisong Qiu; Feng Lv; Hongfei Ye; et al.",
       "abstract_en": "",
       "url": "https://doi.org/10.1016/j.cma.2026.119631",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.ijsolstr.2026.114506",
-      "title": "On the uniaxial in-plane bending test for plasticity characterization and tension-compression asymmetry in sheet metals",
-      "journal": "International Journal of Solids and Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2027-03-01",
-      "authors": "Mahmoud Howeyze; Advaith Narayanan; Sandipkumar Dayani; Sarin Thokala; David Anderson; Kaan Inal; et al.",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.ijsolstr.2026.114506",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.ijsolstr.2026.114503",
-      "title": "Effects of elastic deformation on wetting of micro-sessile droplets on compliant substrates",
-      "journal": "International Journal of Solids and Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2027-03-01",
-      "authors": "H. Gu; J. Wu; K.M. Bertin; L. Zhang",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.ijsolstr.2026.114503",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.ijsolstr.2026.114483",
-      "title": "Bimaterial Eshelby’s inclusion problem for polyhedra",
-      "journal": "International Journal of Solids and Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2027-03-01",
-      "authors": "Chunlin Wu; Huiming Yin",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.ijsolstr.2026.114483",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.ijsolstr.2026.114501",
-      "title": "A multiscale Monte Carlo model for stress–strain behavior of 2D woven ceramic matrix composites",
-      "journal": "International Journal of Solids and Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2027-03-01",
-      "authors": "Jie Huang; Li-Yuan Wang",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.ijsolstr.2026.114501",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.cemconcomp.2026.106928",
-      "title": "Rainfall-inspired liquid circulation seepage for accelerated carbonation of recycled fine aggregates from waste concrete: Performance enhancement and carbonation mechanisms",
-      "journal": "Cement and Concrete Composites",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2027-03-01",
-      "authors": "Yifan Gong; Yingxin Hui; Wei Wang; Sheng Yan; Zijian Jia; Qian Lin; et al.",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.cemconcomp.2026.106928",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.cemconres.2026.108497",
-      "title": "Surface matters: XPS insights into storage-induced alterations of slag reactivity in alkali activation",
-      "journal": "Cement and Concrete Research",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2027-03-01",
-      "authors": "Lukáš Kalina; Vlastimil Bílek; Radoslav Novotný; František Šoukal",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.cemconres.2026.108497",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.cemconres.2026.108486",
-      "title": "Hydraulic magnesium carbonate cement containing high-volume nesquehonite: Hydration, microstructure, and properties",
-      "journal": "Cement and Concrete Research",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2027-03-01",
-      "authors": "Jihui Qin; Bowen Tan; Xing Cheng; Vincent Hallet; Barbara Lothenbach; Hongyan Ma",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.cemconres.2026.108486",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.cemconres.2026.108488",
-      "title": "Effect of calcium nitrate on early-age hydration kinetics, phase evolution, and microstructure of limestone calcined clay cement",
-      "journal": "Cement and Concrete Research",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2027-03-01",
-      "authors": "Dongming Wang; Dayou Luo; Chunjin Lin; Feng Zhang; Shucai Li",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.cemconres.2026.108488",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.cemconres.2026.108457",
-      "title": "Reactivity-informed machine learning for performance prediction and design space exploration of alkali-activated slag",
-      "journal": "Cement and Concrete Research",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2027-03-01",
-      "authors": "Qiyao He; Zhanzhao Li; Kai Gong",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.cemconres.2026.108457",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.cemconres.2026.108482",
-      "title": "Carbonation-enabled in-situ capture of nanomaterials on recycled fine aggregates: Toward mechanically reinforced and conductive aggregates for self-sensing cementitious composites",
-      "journal": "Cement and Concrete Research",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2027-03-01",
-      "authors": "Le Xu; Tong Zhang; Meng Chen; Qingliang Yu",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.cemconres.2026.108482",
       "pdf_url": "",
       "relevance_score": 0,
       "keyword_hits": [],
@@ -2308,23 +2308,6 @@
       "publisher": "Elsevier BV"
     },
     {
-      "doi": "10.1016/j.engstruct.2026.124259",
-      "title": "A drive-by PBSHM framework for bridge damage detection under temperature variability",
-      "journal": "Engineering Structures",
-      "journal_priority": "P1",
-      "stage_rule": "keyword",
-      "published_date": "2027-02-01",
-      "authors": "Jiangyu Zeng; Qipei Mei; Nima Shirzad-Ghaleroudkhani; Maziar Jamshidi; Mustafa Gül",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.engstruct.2026.124259",
-      "pdf_url": "",
-      "relevance_score": 3,
-      "keyword_hits": [
-        "断裂·损伤·本构"
-      ],
-      "publisher": "Elsevier BV"
-    },
-    {
       "doi": "10.1016/j.engstruct.2026.124150",
       "title": "A new column damage state classification for performance-based seismic assessment of temporary bridges",
       "journal": "Engineering Structures",
@@ -2334,6 +2317,23 @@
       "authors": "Seyyedmahdi Kashizadeh; Floriana Petrone; Sashi Kunnath",
       "abstract_en": "",
       "url": "https://doi.org/10.1016/j.engstruct.2026.124150",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.engstruct.2026.124259",
+      "title": "A drive-by PBSHM framework for bridge damage detection under temperature variability",
+      "journal": "Engineering Structures",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2027-02-01",
+      "authors": "Jiangyu Zeng; Qipei Mei; Nima Shirzad-Ghaleroudkhani; Maziar Jamshidi; Mustafa Gül",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.engstruct.2026.124259",
       "pdf_url": "",
       "relevance_score": 3,
       "keyword_hits": [
@@ -2512,23 +2512,6 @@
       "publisher": "Elsevier BV"
     },
     {
-      "doi": "10.1016/j.conbuildmat.2026.149136",
-      "title": "Effects of multiple factors on interlayer bonding and mesoscopic damage evolution of steel slag ultra-thin friction courses",
-      "journal": "Construction and Building Materials",
-      "journal_priority": "P1",
-      "stage_rule": "keyword",
-      "published_date": "2027-01-01",
-      "authors": "Zixuan Xiao; Huanan Yu; Ruochen Lei; Chao Zhang; Wan Dai; Taojun Li; et al.",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.conbuildmat.2026.149136",
-      "pdf_url": "",
-      "relevance_score": 3,
-      "keyword_hits": [
-        "断裂·损伤·本构"
-      ],
-      "publisher": "Elsevier BV"
-    },
-    {
       "doi": "10.1016/j.conbuildmat.2026.149142",
       "title": "Effect of nano-silica on residual steel fiber-matrix interfacial behavior of UHPCC after elevated temperature exposure",
       "journal": "Construction and Building Materials",
@@ -2542,6 +2525,23 @@
       "relevance_score": 3,
       "keyword_hits": [
         "混凝土·水泥基"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.conbuildmat.2026.149136",
+      "title": "Effects of multiple factors on interlayer bonding and mesoscopic damage evolution of steel slag ultra-thin friction courses",
+      "journal": "Construction and Building Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2027-01-01",
+      "authors": "Zixuan Xiao; Huanan Yu; Ruochen Lei; Chao Zhang; Wan Dai; Taojun Li; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.conbuildmat.2026.149136",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
       ],
       "publisher": "Elsevier BV"
     },
@@ -2595,6 +2595,23 @@
         "超材料·点阵·多功能"
       ],
       "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1038/s41467-026-81134-y",
+      "title": "Global dynamics of coastal reclamation and its impact on biodiversity and blue carbon",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-13",
+      "authors": "Qian Zhang; Zhen Zhang; Christian Otto; Yangfan Li",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1038/s41467-026-81134-y",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
     },
     {
       "doi": "10.1038/s41467-026-80593-7",
@@ -2767,23 +2784,6 @@
       "publisher": "Elsevier BV"
     },
     {
-      "doi": "10.1016/j.conbuildmat.2026.149059",
-      "title": "Influence of coarse aggregate typology on the fresh-state, mechanical and fracture behavior of structural lime-based concretes",
-      "journal": "Construction and Building Materials",
-      "journal_priority": "P1",
-      "stage_rule": "keyword",
-      "published_date": "2026-12-01",
-      "authors": "Ángel De La Rosa; José J. Ortega; Lucía Garijo; Gonzalo Ruiz; Rodrigo Moreno",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.conbuildmat.2026.149059",
-      "pdf_url": "",
-      "relevance_score": 3,
-      "keyword_hits": [
-        "断裂·损伤·本构"
-      ],
-      "publisher": "Elsevier BV"
-    },
-    {
       "doi": "10.1016/j.conbuildmat.2026.149133",
       "title": "Combined fatigue and alkaline aging of GFRP bars",
       "journal": "Construction and Building Materials",
@@ -2793,6 +2793,23 @@
       "authors": "Arthur Behenck Aramburu; Murilo Oliveira da Luz; Raphael Duarte Gimnecki; Daniel Carlos Taissum Cardoso; Sandro Campos Amico",
       "abstract_en": "",
       "url": "https://doi.org/10.1016/j.conbuildmat.2026.149133",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.conbuildmat.2026.149059",
+      "title": "Influence of coarse aggregate typology on the fresh-state, mechanical and fracture behavior of structural lime-based concretes",
+      "journal": "Construction and Building Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-01",
+      "authors": "Ángel De La Rosa; José J. Ortega; Lucía Garijo; Gonzalo Ruiz; Rodrigo Moreno",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.conbuildmat.2026.149059",
       "pdf_url": "",
       "relevance_score": 3,
       "keyword_hits": [
@@ -3311,23 +3328,6 @@
       "publisher": "American Association for the Advancement of Science (AAAS)"
     },
     {
-      "doi": "10.1126/sciadv.aef1933",
-      "title": "Chemical diversity promotes ecosystem function in freshwater ecosystems",
-      "journal": "Science Advances",
-      "journal_priority": "P1",
-      "stage_rule": "keyword",
-      "published_date": "2026-12-11",
-      "authors": "Jeremy A. Fonvielle; Sarah R. Sandor; Thorsten Dittmar; Andrew J. Tanentzap",
-      "abstract_en": "Nature benefits people in many ways that rely on how microorganisms and abiotic processes interact with organic matter to influence ecosystem function (EF). Despite many studies evaluating how biodiversity affects EF, most variation in EF remains unexplained. Here, we tested how the variety of organic compounds in the environment, termed chemodiversity, influences EF. Using laboratory experiments and a 101-lake survey spanning Europe, we found that chemodiversity consistently explained variation in multiple functions related to carbon cycling and ecosystem metabolism. Biodiversity was comparatively as important as chemodiversity but only when considering the functional diversity of species, highlighting the importance of trait-based metrics for EF. We attributed positive chemodiversity-ecosystem multifunctionality relationships to the accumulation of compounds that could be biochemically transformed in more diverse ways at higher chemodiversity. These findings position chemodiversity as complementary to our biodiversity-centric understanding of EF and suggest that chemodiversity can help sustain the benefits that nature delivers to people.",
-      "url": "https://doi.org/10.1126/sciadv.aef1933",
-      "pdf_url": "",
-      "relevance_score": 2,
-      "keyword_hits": [
-        "超材料·点阵·多功能"
-      ],
-      "publisher": "American Association for the Advancement of Science (AAAS)"
-    },
-    {
       "doi": "10.1126/sciadv.aek3971",
       "title": "Spatial liquid-metal programming in single fibers for junction-free electronic textiles",
       "journal": "Science Advances",
@@ -3341,6 +3341,23 @@
       "relevance_score": 2,
       "keyword_hits": [
         "断裂·损伤·本构"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1126/sciadv.aef1933",
+      "title": "Chemical diversity promotes ecosystem function in freshwater ecosystems",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-11",
+      "authors": "Jeremy A. Fonvielle; Sarah R. Sandor; Thorsten Dittmar; Andrew J. Tanentzap",
+      "abstract_en": "Nature benefits people in many ways that rely on how microorganisms and abiotic processes interact with organic matter to influence ecosystem function (EF). Despite many studies evaluating how biodiversity affects EF, most variation in EF remains unexplained. Here, we tested how the variety of organic compounds in the environment, termed chemodiversity, influences EF. Using laboratory experiments and a 101-lake survey spanning Europe, we found that chemodiversity consistently explained variation in multiple functions related to carbon cycling and ecosystem metabolism. Biodiversity was comparatively as important as chemodiversity but only when considering the functional diversity of species, highlighting the importance of trait-based metrics for EF. We attributed positive chemodiversity-ecosystem multifunctionality relationships to the accumulation of compounds that could be biochemically transformed in more diverse ways at higher chemodiversity. These findings position chemodiversity as complementary to our biodiversity-centric understanding of EF and suggest that chemodiversity can help sustain the benefits that nature delivers to people.",
+      "url": "https://doi.org/10.1126/sciadv.aef1933",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
       ],
       "publisher": "American Association for the Advancement of Science (AAAS)"
     },
