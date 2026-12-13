@@ -43,7 +43,11 @@ applyTaxonomy((typeof window !== "undefined" && window.__LIT_TAXONOMY__) || DEFA
 async function loadTaxonomy() {
   if (location.protocol === "file:") return;
   try {
-    const res = await fetch(withShareCode("taxonomy.json?v=" + Date.now()), { cache: "no-store" });
+    const res = await withTimeout(
+      fetch(withShareCode("taxonomy.json?v=" + Date.now()), { cache: "no-store" }),
+      6000,
+      "读取分类表"
+    );
     if (res.ok) applyTaxonomy(await res.json());
   } catch (_) {
     // 已预加载 taxonomy.js 时静默沿用
@@ -229,6 +233,21 @@ function withShareCode(url) {
   }
 }
 
+// 弱网自保：云端请求一律加超时，卡住就退回本机存档，绝不让首屏一起等。
+const CLOUD_TIMEOUT = 8000;
+
+function withTimeout(promise, ms, label) {
+  let timer = null;
+  const guard = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error((label || "云端请求") + "超时（" + ms + "ms）")), ms);
+  });
+  return Promise.race([Promise.resolve(promise), guard]).finally(() => clearTimeout(timer));
+}
+
+function cloudCall(promise, label) {
+  return withTimeout(promise, CLOUD_TIMEOUT, label);
+}
+
 // 文献正文加载策略：
 // 1) file:// 双击打开时动态加载 data.js，读它挂在 window.__LIT_DATA__ 的全量数据（零 CORS 报错）；
 // 2) HTTP(S) 下优先读轻量 index.json（首屏快 ~50%），再按需/空闲加载 chunks/YYYY-MM.json；
@@ -357,33 +376,38 @@ async function loadAll(showMessage) {
   state.articles = articles;
   state.loadedChunks.clear();
   state.ready = true;
-  invalidateScores();
   annotateTopics(state.articles);
   renderTopicOptions();
 
+  // ① 先用本机存档立刻画一版：弱网、云端卡住、离线时都不会白屏。
+  state.events = loadLocalEvents();
+  state.keywords = loadLocalKeywords();
+  paintLoaded("已加载 " + articles.length + " 条文献（本机偏好），正在同步云端…", false, cloud ? "pending" : true);
+
+  // ② 云端同步：每个请求最多等 8 秒，任一失败就整体退回本机存档。
   let cloudOk = false;
   if (cloud) {
     cloudOk = true;
     try {
-      const syncResult = await cloud.database.from("sync_state").select("*").eq("id", "daily").maybeSingle();
+      const syncResult = await cloudCall(cloud.database.from("sync_state").select("*").eq("id", "daily").maybeSingle(), "读取同步状态");
       if (syncResult.error) throw new Error(syncResult.error.message || "同步状态读取失败");
       state.sync = syncResult.data || null;
       state.lastSyncAt = state.sync && state.sync.last_updated_at ? state.sync.last_updated_at : null;
 
-      state.events = unwrap(await cloud.database
+      state.events = unwrap(await cloudCall(cloud.database
         .from("article_events")
         .select("*")
         .eq("profile_key", state.profileKey)
-        .limit(500));
+        .limit(500), "读取阅读记录"));
       saveLocalEvents(state.events);
 
       let cloudKeywords = [];
       try {
-        cloudKeywords = unwrap(await cloud.database
+        cloudKeywords = unwrap(await cloudCall(cloud.database
           .from("profile_keywords")
           .select("keyword")
           .eq("profile_key", state.profileKey)
-          .limit(100))
+          .limit(100), "读取关键词"))
           .map(r => r.keyword)
           .filter(k => typeof k === "string" && k.trim());
       } catch (_) {
@@ -392,7 +416,7 @@ async function loadAll(showMessage) {
 
       state.keywords = Array.from(new Set(cloudKeywords)).slice(0, 30);
       saveLocalKeywords(state.keywords);
-      await loadSubscription();
+      await cloudCall(loadSubscription(), "读取订阅");
     } catch (_) {
       cloudOk = false;
       state.events = loadLocalEvents();
@@ -403,15 +427,12 @@ async function loadAll(showMessage) {
     state.keywords = loadLocalKeywords();
   }
 
-  invalidateScores();
-  renderAll();
-  renderSubscription();
-  updateSyncInfo(!cloudOk);
-  setStatus(
+  paintLoaded(
     cloud
       ? (cloudOk ? "已加载 " + articles.length + " 条文献，云端偏好已同步" : "已加载 " + articles.length + " 条文献（云端不可用，已切换本机偏好）")
       : "已加载 " + articles.length + " 条文献（本地独立模式，偏好自动保存在本机）",
-    true
+    true,
+    !cloudOk
   );
   hydrateAllChunksInBackground();
   loadExternalIndex().then(() => {
@@ -472,11 +493,25 @@ async function recordEvent(articleId, eventType) {
   if (eventType === "dislike") showToast("已降低此类文献的推荐权重");
 }
 
+// 首屏与云端同步后各画一次：同一套刷新动作，避免两处逻辑漂移。
+function paintLoaded(message, ok, cloudFailed) {
+  if (!state.ready) return;
+  invalidateScores();
+  renderAll();
+  renderSubscription();
+  updateSyncInfo(cloudFailed === "pending" ? "pending" : Boolean(cloudFailed));
+  setStatus(message, ok);
+}
+
 function updateSyncInfo(failed) {
   const el = document.getElementById("syncInfo");
   const total = state.articles.length;
   if (!cloud) {
     el.textContent = total + " 条文献 · 本地独立模式";
+    return;
+  }
+  if (failed === "pending") {
+    el.textContent = total + " 条文献 · 正在同步云端偏好…";
     return;
   }
   if (failed) {
