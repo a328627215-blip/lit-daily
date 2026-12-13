@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import re
 import subprocess
 import sys
@@ -45,6 +46,8 @@ import export_xlsx  # noqa: E402
 import lit_paths  # noqa: E402
 
 MAILTO = "anonymous@example.com"
+# OpenAlex 2026 起对匿名调用几乎一律 429，必须带 key；配置优先，其次环境变量（CI 从 Secret 注入）。
+OPENALEX_API_KEY = os.environ.get("OPENALEX_API_KEY", "").strip()
 
 
 def curl_text(url: str, timeout: int = 35, accept: str = "application/json") -> str:
@@ -252,8 +255,14 @@ def search_openalex_journal(
             "page": str(page),
             "mailto": MAILTO,
         }
+        if OPENALEX_API_KEY:
+            params["api_key"] = OPENALEX_API_KEY
         url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
         payload = curl_json(url)
+        if payload is None and OPENALEX_API_KEY:
+            # 429 多是瞬时窗口打满，退一步再试一次，别把整刊判死
+            time.sleep(4)
+            payload = curl_json(url)
         items = (payload or {}).get("results") or []
         if not items:
             break
@@ -499,9 +508,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--push", action="store_true")
     args = ap.parse_args(argv)
 
-    global MAILTO
+    global MAILTO, OPENALEX_API_KEY
     cfg = lit_paths.load_config(args.config)
     MAILTO = cfg.get("crossref_mailto") or "anonymous@example.com"
+    OPENALEX_API_KEY = str(cfg.get("openalex_api_key") or "").strip() or OPENALEX_API_KEY
     out_dir = lit_paths.resolve_output_dir(cfg, args.output_dir or None)
 
     terms = [t.strip() for t in re.split(r"[;；,，]", args.keyword) if t.strip()]
