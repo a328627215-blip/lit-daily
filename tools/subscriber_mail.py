@@ -373,12 +373,24 @@ def _oa_abstract(rec: dict) -> str:
 
 
 def _oa_affil(rec: dict) -> str:
-    """取第一作者的第一家机构；第一作者没挂机构时顺延到后面的作者。"""
+    """取第一作者的第一家机构。
+
+    分两层：先找结构化机构（display_name，短且规范）；全篇都没有时退回原始单位串
+    （raw_affiliation_strings —— OpenAlex 有时只保留原文没做机构匹配，这层是白送的）。
+    """
     for a in rec.get("authorships") or []:
         for inst in a.get("institutions") or []:
             name = (inst.get("display_name") or "").strip()
             if name:
                 return name
+    for a in rec.get("authorships") or []:
+        raws = a.get("raw_affiliation_strings") or []
+        if not raws and a.get("raw_affiliation_string"):
+            raws = [a.get("raw_affiliation_string")]
+        for s in raws:
+            s = " ".join((s or "").split())
+            if s:
+                return s
     return ""
 
 
@@ -505,6 +517,7 @@ def gather(keywords: list[str], since: date, seen_dois: set[str],
 
 # ---------------------------------------------------------------- 事后补字段
 AFFIL_CHUNK = 25  # 一次按 DOI 批量查多少篇（再多 URL 会过长）
+CROSSREF_AFFIL_MAX = 6  # 第二层逐篇问 Crossref 的上限，防止拖慢推送
 
 
 def fill_missing(items: list[dict]) -> None:
@@ -544,6 +557,27 @@ def fill_missing(items: list[dict]) -> None:
         except Exception as exc:  # noqa: BLE001
             print(f"  [warn] 补单位/摘要失败（{len(chunk)} 篇）：{exc}")
         time.sleep(0.3)
+
+    # 第二层：OpenAlex 也空的，逐篇问 Crossref 单条记录（Crossref 不支持 DOI 批量 OR，
+    # 只能一篇一请求，所以只查今天真要发的那几篇，上限 CROSSREF_AFFIL_MAX）
+    still = [it for it in items if not it.get("affil")][:CROSSREF_AFFIL_MAX]
+    for it in still:
+        try:
+            path = "https://api.crossref.org/works/" + urllib.parse.quote(it["doi"], safe="")
+            if CROSSREF_MAILTO:
+                path += "?" + urllib.parse.urlencode({"mailto": CROSSREF_MAILTO})
+            msg = _get_json(path, timeout=20).get("message") or {}
+            for a in msg.get("author") or []:
+                for af in a.get("affiliation") or []:
+                    got = _strip_tags(af.get("name") or "").strip()
+                    if got:
+                        it["affil"] = got
+                        break
+                if it.get("affil"):
+                    break
+        except Exception as exc:  # noqa: BLE001
+            print(f"  [warn] Crossref 补单位失败 {it['doi']}：{exc}")
+        time.sleep(0.2)
 
 
 # ---------------------------------------------------------------- AI 摘要
