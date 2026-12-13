@@ -382,6 +382,7 @@ const SOURCE_META = [
     role: "关键词检索补充",
     key: "openalex_key",
     keyLabel: "API Key（可选）",
+    optionalKey: true,
     note: "覆盖更广，但匿名调用限流很严（常见 429），失败时由 Crossref 兜住。",
     personal: true
   },
@@ -424,10 +425,18 @@ function renderSources() {
     let stateText;
     if (s.id === "arxiv") {
       ok = Boolean(env.include_arxiv);
-      stateText = ok ? "已启用" : "已关闭";
+      stateText = ok ? "已启用（抓取队列含预印本）" : "已关闭（抓取队列不含预印本）";
     } else if (s.key === "crossref_mailto") {
       ok = true;
-      stateText = env.crossref_mailto ? "已接入 · 已配置" + s.keyLabel : "已接入 · " + s.keyLabel + " 未配置";
+      stateText = env.crossref_mailto
+        ? "已接入 · " + s.keyLabel + " 已配置"
+        : "已接入 · " + s.keyLabel + " 未配置（限流更紧）";
+    } else if (s.optionalKey) {
+      // 可选密钥：没配照样能用，只是更容易被限流，别误标成「未接入」
+      ok = true;
+      stateText = env[s.key]
+        ? "已接入 · " + s.keyLabel + " 已配置"
+        : "已接入 · 未配" + s.keyLabel + "（匿名调用，常见 429）";
     } else {
       ok = Boolean(env[s.key]);
       stateText = ok ? "已接入 · " + s.keyLabel + " 已配置" : "未接入 · 缺 " + s.keyLabel;
