@@ -1,0 +1,34 @@
+name: SMTP 投递探针
+
+on:
+  workflow_dispatch:
+    inputs:
+      to:
+        description: "收件人（逗号分隔，建议同时填 163 与 QQ 做对照）"
+        required: true
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 发送探针邮件并打印 SMTP 会话
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          SMTP_FROM_NAME: ${{ secrets.SMTP_FROM_NAME }}
+        run: python tools/smtp_probe.py --to "${{ github.event.inputs.to }}"
