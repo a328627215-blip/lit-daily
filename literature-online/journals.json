@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T11:41:59.887585+00:00",
+ "generated_at": "2026-12-13T15:58:06.729759+00:00",
  "total": 90,
  "enabled": 90,
  "journals": [
@@ -11,7 +11,7 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 68,
+   "articles": 71,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -172,6 +172,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_01410296",
+   "issn": "0141-0296",
+   "title": "Engineering Structures",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 9,
+   "last_date": "2027-02-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_13595997",
    "issn": "1359-5997",
    "title": "Materials and Structures",
@@ -184,18 +196,6 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_01410296",
-   "issn": "0141-0296",
-   "title": "Engineering Structures",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 8,
-   "last_date": "2027-02-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
    "id": "j_13598368",
    "issn": "1359-8368",
    "title": "Composites Part B Engineering",
@@ -203,7 +203,7 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 7,
+   "articles": 8,
    "last_date": "2026-12-01",
    "owner_profile": "p_system_builtin"
   },
@@ -256,6 +256,42 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_8756758X",
+   "issn": "8756-758X",
+   "title": "Fatigue & Fracture of Engineering Materials & Structures",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 6,
+   "last_date": "2026-12-11",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_14644177",
+   "issn": "1464-4177",
+   "title": "Structural Concrete",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 6,
+   "last_date": "2026-12-08",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_01678442",
+   "issn": "0167-8442",
+   "title": "Theoretical and Applied Fracture Mechanics",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 6,
+   "last_date": "2027-03-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_21983844",
    "issn": "2198-3844",
    "title": "Advanced Science",
@@ -280,6 +316,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_0143974X",
+   "issn": "0143-974X",
+   "title": "Journal of Constructional Steel Research",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 5,
+   "last_date": "2027-03-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_09641726",
    "issn": "0964-1726",
    "title": "Smart Materials and Structures",
@@ -292,21 +340,9 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_14644177",
-   "issn": "1464-4177",
-   "title": "Structural Concrete",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 5,
-   "last_date": "2026-12-06",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_0143974X",
-   "issn": "0143-974X",
-   "title": "Journal of Constructional Steel Research",
+   "id": "j_13506307",
+   "issn": "1350-6307",
+   "title": "Engineering Failure Analysis",
    "publisher": null,
    "priority": "P1",
    "enabled": true,
@@ -337,18 +373,6 @@
    "builtin": true,
    "articles": 4,
    "last_date": "2026-12-11",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_01678442",
-   "issn": "0167-8442",
-   "title": "Theoretical and Applied Fracture Mechanics",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 4,
-   "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -424,30 +448,6 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_13506307",
-   "issn": "1350-6307",
-   "title": "Engineering Failure Analysis",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 2,
-   "last_date": "2027-03-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_8756758X",
-   "issn": "8756-758X",
-   "title": "Fatigue & Fracture of Engineering Materials & Structures",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 2,
-   "last_date": "2026-11-30",
-   "owner_profile": "p_system_builtin"
-  },
-  {
    "id": "j_20414196",
    "issn": "2041-4196",
    "title": "International Journal of Protective Structures",
@@ -463,6 +463,18 @@
    "id": "j_0022460X",
    "issn": "0022-460X",
    "title": "Journal of Sound and Vibration",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 2,
+   "last_date": "2026-12-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_00027820",
+   "issn": "0002-7820",
+   "title": "Journal of the American Ceramic Society",
    "publisher": null,
    "priority": "P2",
    "enabled": true,
@@ -625,6 +637,18 @@
    "builtin": true,
    "articles": 1,
    "last_date": "2026-12-03",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_07339399",
+   "issn": "0733-9399",
+   "title": "Journal of Engineering Mechanics",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 1,
+   "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -892,33 +916,9 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_07339399",
-   "issn": "0733-9399",
-   "title": "Journal of Engineering Mechanics",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 0,
-   "last_date": null,
-   "owner_profile": "p_system_builtin"
-  },
-  {
    "id": "j_1045389X",
    "issn": "1045-389X",
    "title": "Journal of Intelligent Material Systems and Structures",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 0,
-   "last_date": null,
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_00027820",
-   "issn": "0002-7820",
-   "title": "Journal of the American Ceramic Society",
    "publisher": null,
    "priority": "P2",
    "enabled": true,
