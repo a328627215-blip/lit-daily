@@ -113,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
     port = int(os.environ.get("SMTP_PORT", "465").strip() or "465")
     user = os.environ.get("SMTP_USER", "").strip() or "digest@localhost"
     password = os.environ.get("SMTP_PASS", "").strip()
-    from_name = os.environ.get("SMTP_FROM_NAME", "每日文献摘要").strip()
+    from_name = os.environ.get("SMTP_FROM_NAME", "").strip() or "每日文献摘要"
 
     msg = build_message(
         sender_email=user,
