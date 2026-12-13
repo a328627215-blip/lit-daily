@@ -63,6 +63,7 @@ jobs:
           SITE_BASE: "https://literature-online.app.workbuddy.host"
           SITE_SHARECODE: "VSY5O7I52R"
           CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           SUBSCRIBER_KEY_PRIVATE: ${{ secrets.SUBSCRIBER_KEY_PRIVATE }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
