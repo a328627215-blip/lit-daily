@@ -1820,15 +1820,17 @@ function bindEvents() {
 
 // 管理页与主站在同一门禁下，跳转链接必须把 sharecode 透传过去，否则 403
 function syncManageLink() {
-  const link = document.getElementById("manageLink");
-  if (!link) return;
   let code = "";
   try {
     code = new URLSearchParams(location.search).get("sharecode") || "";
   } catch (_) {
     code = "";
   }
-  link.href = "manage.html" + (code ? "?sharecode=" + encodeURIComponent(code) : "");
+  const href = "manage.html" + (code ? "?sharecode=" + encodeURIComponent(code) : "");
+  ["manageLink", "manageSubLink"].forEach(id => {
+    const link = document.getElementById(id);
+    if (link) link.href = href;
+  });
 }
 
 async function init() {
