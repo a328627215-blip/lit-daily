@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>确认订阅 · 文献在线</title>
+<script src="site-config.js"></script>
+<style>
+  :root { --brand:#2f6fed; --line:#e3e8ee; --muted:#6b7280; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #eef1f5; color: #1f2937;
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .card {
+    width: min(560px, calc(100% - 32px)); background: #fff; border: 1px solid var(--line);
+    border-radius: 14px; padding: 30px 30px 26px; box-shadow: 0 10px 30px rgba(31,41,55,.06);
+  }
+  h1 { margin: 0 0 10px; font-size: 20px; }
+  p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.75; color: #374151; }
+  .state { font-size: 13px; padding: 10px 12px; border-left: 3px solid var(--brand); background: #f5f8ff; border-radius: 4px; }
+  .state.ok { border-left-color: #16a34a; background: #f2f9f7; color: #15803d; }
+  .state.err { border-left-color: #dc2626; background: #fdf3f3; color: #b91c1c; }
+  a.btn {
+    display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: 8px;
+    background: var(--brand); color: #fff; text-decoration: none; font-size: 13px;
+  }
+  .muted { font-size: 11.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>确认邮件订阅</h1>
+  <p class="muted" id="subLine"></p>
+  <div class="state" id="state">正在校验确认链接…</div>
+  <a class="btn" href="./" id="backLink" style="display:none">回到文献库</a>
+</div>
+<script>
+(function () {
+  var cfg = window.SITE_CONFIG || {};
+  var cloud = cfg.cloud || {};
+  var ep = cloud.endpoint || "";
+  var key = cloud.publishableKey || "";
+  var stateEl = document.getElementById("state");
+  var subLine = document.getElementById("subLine");
+  var back = document.getElementById("backLink");
+
+  function setState(text, cls) {
+    stateEl.textContent = text;
+    stateEl.className = "state" + (cls ? " " + cls : "");
+  }
+  function api(path, opts) {
+    opts = opts || {};
+    var headers = { "x-wb-webapp-access-key": key };
+    if (opts.body) headers["Content-Type"] = "application/json";
+    return fetch(ep + "/.cloud/database/rest/" + path, {
+      method: opts.method || "GET",
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      cache: "no-store"
+    });
+  }
+
+  var qs = new URLSearchParams(location.search);
+  var id = qs.get("id") || "";
+  var token = qs.get("t") || "";
+  if (!id || !token) { setState("链接不完整：缺少订阅标识或确认码。", "err"); return; }
+  if (!ep || !key) { setState("站点未配置云端后端，无法确认。", "err"); return; }
+
+  api("email_subscriptions?select=id,email,confirmed,confirm_token&id=eq." + encodeURIComponent(id))
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)); })
+    .then(function (rows) {
+      var row = rows && rows[0];
+      if (!row) throw new Error("找不到这条订阅，可能已被删除。");
+      if (row.confirm_token !== token) throw new Error("确认码不匹配，请使用邮件里最新的链接。");
+      if (row.confirmed) {
+        setState("这个邮箱已经确认过了，无需重复操作。", "ok");
+        back.style.display = "inline-block";
+        return null;
+      }
+      subLine.textContent = "收件邮箱：" + row.email;
+      return api("email_subscriptions?id=eq." + encodeURIComponent(id), {
+        method: "PATCH",
+        body: { confirmed: true, confirm_sent_at: new Date().toISOString(), last_status: "已确认，等待首次推送" }
+      }).then(function (r2) {
+        if (!r2.ok) throw new Error("写入失败（HTTP " + r2.status + "）");
+        setState("已确认。明天 08:45 起会按你的关键词推送论文；想停随时点邮件底部的退订链接。", "ok");
+        back.style.display = "inline-block";
+      });
+    })
+    .catch(function (err) {
+      setState("确认失败：" + (err && err.message ? err.message : "未知错误"), "err");
+    });
+})();
+</script>
+</body>
+</html>
