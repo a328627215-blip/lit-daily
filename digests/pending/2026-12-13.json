@@ -3,40 +3,6 @@
   "count": 302,
   "papers": [
     {
-      "doi": "10.1016/j.engfracmech.2026.112897",
-      "title": "A fracture-mechanics-based enhanced Mogi–Coulomb criterion considering principal stress rotation for rock strength degradation and failure assessment",
-      "journal": "Engineering Fracture Mechanics",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2027-02-01",
-      "authors": "Wang Liu; Yugui Yang; Runpeng Shang; Fanfei Meng; Yanchao Sun",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.engfracmech.2026.112897",
-      "pdf_url": "",
-      "relevance_score": 3,
-      "keyword_hits": [
-        "断裂·损伤·本构"
-      ],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.engfracmech.2026.112888",
-      "title": "A fracture-state-driven approach for explicit dynamic fracture with fixed-interface crack realization",
-      "journal": "Engineering Fracture Mechanics",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2027-02-01",
-      "authors": "Xin Wang; Cheng Wang; Yuyang Guo",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.engfracmech.2026.112888",
-      "pdf_url": "",
-      "relevance_score": 3,
-      "keyword_hits": [
-        "断裂·损伤·本构"
-      ],
-      "publisher": "Elsevier BV"
-    },
-    {
       "doi": "10.1016/j.engfracmech.2026.112886",
       "title": "Numerical simulation study on vertical propagation of hydraulic fractures in shale considering lamination interface debonding",
       "journal": "Engineering Fracture Mechanics",
@@ -190,6 +156,40 @@
       "publisher": "Elsevier BV"
     },
     {
+      "doi": "10.1016/j.compstruct.2026.121184",
+      "title": "An ANN-Driven failure model for the dynamic damage evolution of woven composite",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2027-02-01",
+      "authors": "Yue Zhuo; Yonghai Wang; Siyang Wu; Licheng Guo; Zhixing Li",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121184",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121182",
+      "title": "A coupled visco-hyperelastic constitutive model for passive mechanical behavior of skeletal muscle: Bridging between macroscopic mechanical properties and microstructural evolution",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2027-02-01",
+      "authors": "Xuhong Tao; Haixia Huang; Wanhong He; Enlai Zheng; Liang Ma; Yawei Zhang; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121182",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
       "doi": "10.1016/j.ijplas.2026.104898",
       "title": "An incremental damage accumulation framework phenomenologically motivated by shape and volume changes of spherical voids under multiaxial nonproportional loading",
       "journal": "International Journal of Plasticity",
@@ -203,57 +203,6 @@
       "relevance_score": 3,
       "keyword_hits": [
         "断裂·损伤·本构"
-      ],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121187",
-      "title": "Quasi-static compressive mechanical properties and deformation mechanisms of composite lattice structure combining arch-shaped modification and load-bearing struts",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2026-12-01",
-      "authors": "Jing Li; Ben Niu; Hongqiao Qu; Jianxin Xing; Zexin Chang; Guangyuan Tian; et al.",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121187",
-      "pdf_url": "",
-      "relevance_score": 3,
-      "keyword_hits": [
-        "超材料·点阵·多功能"
-      ],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121196",
-      "title": "Broadband sound absorption of lightweight carbon-fiber reinforced sandwich composite metamaterials with superior load-bearing capabilities",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2026-12-01",
-      "authors": "Yagang Han; Junli Chen; Chuanbao Yang; Dan Sui; Leilei Yan; Jie Zhou; et al.",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121196",
-      "pdf_url": "",
-      "relevance_score": 3,
-      "keyword_hits": [
-        "超材料·点阵·多功能"
-      ],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121180",
-      "title": "Explainable multi-output prediction of surface denting and internal delamination in CFRP laminates under low-velocity impact",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2026-12-01",
-      "authors": "Ahmetcan Alkoç; Ege Demir; Mete Bakır",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121180",
-      "pdf_url": "",
-      "relevance_score": 3,
-      "keyword_hits": [
-        "冲击·侵彻·吸能·应变率"
       ],
       "publisher": "Elsevier BV"
     },
@@ -509,6 +458,57 @@
       "relevance_score": 3,
       "keyword_hits": [
         "超材料·点阵·多功能"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121187",
+      "title": "Quasi-static compressive mechanical properties and deformation mechanisms of composite lattice structure combining arch-shaped modification and load-bearing struts",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Jing Li; Ben Niu; Hongqiao Qu; Jianxin Xing; Zexin Chang; Guangyuan Tian; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121187",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121196",
+      "title": "Broadband sound absorption of lightweight carbon-fiber reinforced sandwich composite metamaterials with superior load-bearing capabilities",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Yagang Han; Junli Chen; Chuanbao Yang; Dan Sui; Leilei Yan; Jie Zhou; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121196",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121180",
+      "title": "Explainable multi-output prediction of surface denting and internal delamination in CFRP laminates under low-velocity impact",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Ahmetcan Alkoç; Ege Demir; Mete Bakır",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121180",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
       ],
       "publisher": "Elsevier BV"
     },
@@ -858,51 +858,6 @@
       "publisher": "Elsevier BV"
     },
     {
-      "doi": "10.1016/j.compstruct.2026.121195",
-      "title": "Pseudo-ductility of unidirectional high-modulus/high-strength CFRP hybrids with thick plies: experimental design and FE modeling",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2027-02-01",
-      "authors": "Qiang Liu; Junyu Wu; Qi Wu; Man Zhu; Jun Tang; Changping Yin; et al.",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121195",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121194",
-      "title": "A biaxial elastic-fiber prestressing to tailor bistability and bending behavior in composite tape-spring structures",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2027-02-01",
-      "authors": "Chenmin Zhao; Qingyu Guo; Guofu Lian; Changrong Chen; Xu Huang; Bing Wang",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121194",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121178",
-      "title": "Thermo-mechanical coupled topology optimization of phase-change integrated thermal protection systems",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2027-02-01",
-      "authors": "Mingzheng Liu; Daili Feng; Yanhui Feng",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121178",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
       "doi": "10.1016/j.engfracmech.2026.112894",
       "title": "CNN-based inverse analysis integrated with 3D-RBSM for crack-driven estimation of internal corrosion in complex RC structures",
       "journal": "Engineering Fracture Mechanics",
@@ -1158,6 +1113,51 @@
       "publisher": "Elsevier BV"
     },
     {
+      "doi": "10.1016/j.compstruct.2026.121195",
+      "title": "Pseudo-ductility of unidirectional high-modulus/high-strength CFRP hybrids with thick plies: experimental design and FE modeling",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2027-02-01",
+      "authors": "Qiang Liu; Junyu Wu; Qi Wu; Man Zhu; Jun Tang; Changping Yin; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121195",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121194",
+      "title": "A biaxial elastic-fiber prestressing to tailor bistability and bending behavior in composite tape-spring structures",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2027-02-01",
+      "authors": "Chenmin Zhao; Qingyu Guo; Guofu Lian; Changrong Chen; Xu Huang; Bing Wang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121194",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121178",
+      "title": "Thermo-mechanical coupled topology optimization of phase-change integrated thermal protection systems",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2027-02-01",
+      "authors": "Mingzheng Liu; Daili Feng; Yanhui Feng",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121178",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
       "doi": "10.1016/j.eml.2026.102555",
       "title": "A B-spline formula for the statistical distribution of the extension of a freely jointed chain",
       "journal": "Extreme Mechanics Letters",
@@ -1257,171 +1257,6 @@
       "authors": "Ruichen Tao; Bao Meng; Jia Zeng; Shenlong Li; Binyu Yan; Jinquan Han; et al.",
       "abstract_en": "",
       "url": "https://doi.org/10.1016/j.ijmecsci.2026.112361",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121206",
-      "title": "In-situ tailoring of interlayer architectures in additively manufactured continuous carbon fibre reinforced dual-polymer composites via co-axial powder-filament feeding",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2026-12-01",
-      "authors": "Yubo Shao; Jiang Wu; Aonan Li; Weixiang Shi; Bin Yang; Wei Li; et al.",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121206",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121199",
-      "title": "Synergistic effects of hybrid fiber on the single-lap shear strength and tribological performance of porous phenolic composites",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2026-12-01",
-      "authors": "Xintao Zhao; Chunhui Zhang; Lu Liu; Mingyu Liu; Xinying Guo; Anan Lu; et al.",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121199",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121198",
-      "title": "Isogeometric robust dynamic topology optimization of fiber-reinforced composite structures under harmonic excitation and correlated uncertainties",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2026-12-01",
-      "authors": "Jin Cheng; Qihao Zhu; Deshang Peng; Xu Tan; Zhenyu Liu; Jianrong Tan",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121198",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121202",
-      "title": "Supersonic flutter of composite truncated conical shells with a porous functionally graded coating under prescribed uniform thermal conditions",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2026-12-01",
-      "authors": "Jinan Li; Yang Liu; Hui Li; Bin Wu; Lei Meng; Kai Feng; et al.",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121202",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121188",
-      "title": "Architected continuous-fibre composites through manufacturable structural gradation: a multiscale design framework",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2026-12-01",
-      "authors": "Abhilash Sreekumar; Amin Farrokhabadi; Amirhossein Behravesh; Amir Bakhtiari; Xiaoling Liu; Dimitrios Chronopoulos",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121188",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121171",
-      "title": "Hygrothermal stability and adaptive deformation via dual-coupling mechanisms in asymmetric laminated curved structures",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2026-12-01",
-      "authors": "Da Cui; Minghao Zhang; Daokui Li; Youhe Zhou",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121171",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121183",
-      "title": "Multiscale flexural failure mechanics of inter- and intra-ply hemp/glass woven hybrid composites",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2026-12-01",
-      "authors": "Napat Nawawithan; Pathawee Kunakorn-ong; Kitchanon Ruangjirakit; Pattaramon Jongpradist",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121183",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121192",
-      "title": "A multi-filament winding strategy for composite overwrapped pressure vessels: from winding pattern design to burst validation",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2026-12-01",
-      "authors": "Xiaodong Zhao; Jianguo Liang; Jianglin Liu; Yuqin Xue; Jinbo Huang; Qinan Shao",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121192",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121189",
-      "title": "Isogeometric analysis of size-dependent magneto-electro-elastic functionally graded nanobeams",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2026-12-01",
-      "authors": "Ziyu Zhang; Xiaoming Liu; Bin Zhang",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121189",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121203",
-      "title": "A physics-informed data-driven framework for concurrent multi-scale analysis of textile composites",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2026-12-01",
-      "authors": "Haipeng Ren; Yang Liu; Miaomiao Zhang; Jianming Chen; Xungai Wang",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121203",
-      "pdf_url": "",
-      "relevance_score": 0,
-      "keyword_hits": [],
-      "publisher": "Elsevier BV"
-    },
-    {
-      "doi": "10.1016/j.compstruct.2026.121186",
-      "title": "Experimental study on double-lap composite bolted joints based on the double–double laminating concept",
-      "journal": "Composite Structures",
-      "journal_priority": "P0",
-      "stage_rule": "keep_all",
-      "published_date": "2026-12-01",
-      "authors": "Yizhou Huang; Jiaxuan Fei; Cheng Qiu; Jinglei Yang",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.compstruct.2026.121186",
       "pdf_url": "",
       "relevance_score": 0,
       "keyword_hits": [],
@@ -1842,6 +1677,171 @@
       "authors": "Jianghuai Li; Hanzhe Lu; Guohao Wan; Zihua Zhang",
       "abstract_en": "",
       "url": "https://doi.org/10.1016/j.tws.2026.116132",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121206",
+      "title": "In-situ tailoring of interlayer architectures in additively manufactured continuous carbon fibre reinforced dual-polymer composites via co-axial powder-filament feeding",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Yubo Shao; Jiang Wu; Aonan Li; Weixiang Shi; Bin Yang; Wei Li; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121206",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121199",
+      "title": "Synergistic effects of hybrid fiber on the single-lap shear strength and tribological performance of porous phenolic composites",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Xintao Zhao; Chunhui Zhang; Lu Liu; Mingyu Liu; Xinying Guo; Anan Lu; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121199",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121198",
+      "title": "Isogeometric robust dynamic topology optimization of fiber-reinforced composite structures under harmonic excitation and correlated uncertainties",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Jin Cheng; Qihao Zhu; Deshang Peng; Xu Tan; Zhenyu Liu; Jianrong Tan",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121198",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121202",
+      "title": "Supersonic flutter of composite truncated conical shells with a porous functionally graded coating under prescribed uniform thermal conditions",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Jinan Li; Yang Liu; Hui Li; Bin Wu; Lei Meng; Kai Feng; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121202",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121188",
+      "title": "Architected continuous-fibre composites through manufacturable structural gradation: a multiscale design framework",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Abhilash Sreekumar; Amin Farrokhabadi; Amirhossein Behravesh; Amir Bakhtiari; Xiaoling Liu; Dimitrios Chronopoulos",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121188",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121171",
+      "title": "Hygrothermal stability and adaptive deformation via dual-coupling mechanisms in asymmetric laminated curved structures",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Da Cui; Minghao Zhang; Daokui Li; Youhe Zhou",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121171",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121183",
+      "title": "Multiscale flexural failure mechanics of inter- and intra-ply hemp/glass woven hybrid composites",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Napat Nawawithan; Pathawee Kunakorn-ong; Kitchanon Ruangjirakit; Pattaramon Jongpradist",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121183",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121192",
+      "title": "A multi-filament winding strategy for composite overwrapped pressure vessels: from winding pattern design to burst validation",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Xiaodong Zhao; Jianguo Liang; Jianglin Liu; Yuqin Xue; Jinbo Huang; Qinan Shao",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121192",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121189",
+      "title": "Isogeometric analysis of size-dependent magneto-electro-elastic functionally graded nanobeams",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Ziyu Zhang; Xiaoming Liu; Bin Zhang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121189",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121203",
+      "title": "A physics-informed data-driven framework for concurrent multi-scale analysis of textile composites",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Haipeng Ren; Yang Liu; Miaomiao Zhang; Jianming Chen; Xungai Wang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121203",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121186",
+      "title": "Experimental study on double-lap composite bolted joints based on the double–double laminating concept",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Yizhou Huang; Jiaxuan Fei; Cheng Qiu; Jinglei Yang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121186",
       "pdf_url": "",
       "relevance_score": 0,
       "keyword_hits": [],
@@ -3260,23 +3260,6 @@
       "publisher": "American Association for the Advancement of Science (AAAS)"
     },
     {
-      "doi": "10.1126/sciadv.aei7802",
-      "title": "In vitro dormancy models improve ability to predict treatment response in severe marmoset tuberculosis lesions",
-      "journal": "Science Advances",
-      "journal_priority": "P1",
-      "stage_rule": "keyword",
-      "published_date": "2026-12-11",
-      "authors": "Joshua J. Whiteley; Talia Greenstein; Mariana Pereira Moraes; Maral Budak; Danielle M. Weiner; Ayan Abdi; et al.",
-      "abstract_en": "Tuberculosis lesions are structurally and physiologically heterogeneous, creating microenvironments that restrict antibiotic penetration and alter bacterial susceptibility. This heterogeneity remains a major impediment to shortening tuberculosis treatment, as it is difficult to predict which regimens will sterilize bacteria in these hard-to-treat lesion niches. Many in vitro systems and commonly used animal models fail to recapitulate the necrotic, caseous lesion pathology associated with treatment failure and relapse. Here, we show that resource-efficient in vitro assays engineered to mimic key lesion microenvironments, including those with lipid-rich, caseum-like matrices with controlled oxygenation and pH, generate drug-response metrics that predict lesion-level treatment responses in a nonhuman primate model. We stratified individual marmoset lesions by baseline 2-deoxy-2-[ 18 F]fluoro- d -glucose ([ 18 F]FDG) positron emission tomography/computed tomography (PET/CT) features and then quantified drug potency and interactions across three lipid-induced dormancy (LID) conditions under both equipotent and lesion pharmacokinetic-informed dosing schemes. LID-based and pharmacokinetic-informed measurements aligned more closely with treatment responses in severe lesions than conventional in vitro data and recapitulated interaction patterns consistent with known regimen performance. Integrating imaging-derived and in vitro features in multivariate, sequential computational models improved predictive accuracy over baseline imaging alone and identified a subset of informative in vitro metrics. Together, these results establish a scalable framework linking lesion-mimicking assays to lesion-specific outcomes, enabling earlier, more cost-effective prioritization of preclinical regimens aimed at sterilizing hard-to-treat tuberculosis lesions and shortening therapy.",
-      "url": "https://doi.org/10.1126/sciadv.aei7802",
-      "pdf_url": "",
-      "relevance_score": 2,
-      "keyword_hits": [
-        "冲击·侵彻·吸能·应变率"
-      ],
-      "publisher": "American Association for the Advancement of Science (AAAS)"
-    },
-    {
       "doi": "10.1126/sciadv.aei8773",
       "title": "NINJ1 mediates lysis of Mycobacterium tuberculosis –infected human macrophages",
       "journal": "Science Advances",
@@ -3294,23 +3277,6 @@
       "publisher": "American Association for the Advancement of Science (AAAS)"
     },
     {
-      "doi": "10.1126/sciadv.aef1933",
-      "title": "Chemical diversity promotes ecosystem function in freshwater ecosystems",
-      "journal": "Science Advances",
-      "journal_priority": "P1",
-      "stage_rule": "keyword",
-      "published_date": "2026-12-11",
-      "authors": "Jeremy A. Fonvielle; Sarah R. Sandor; Thorsten Dittmar; Andrew J. Tanentzap",
-      "abstract_en": "Nature benefits people in many ways that rely on how microorganisms and abiotic processes interact with organic matter to influence ecosystem function (EF). Despite many studies evaluating how biodiversity affects EF, most variation in EF remains unexplained. Here, we tested how the variety of organic compounds in the environment, termed chemodiversity, influences EF. Using laboratory experiments and a 101-lake survey spanning Europe, we found that chemodiversity consistently explained variation in multiple functions related to carbon cycling and ecosystem metabolism. Biodiversity was comparatively as important as chemodiversity but only when considering the functional diversity of species, highlighting the importance of trait-based metrics for EF. We attributed positive chemodiversity-ecosystem multifunctionality relationships to the accumulation of compounds that could be biochemically transformed in more diverse ways at higher chemodiversity. These findings position chemodiversity as complementary to our biodiversity-centric understanding of EF and suggest that chemodiversity can help sustain the benefits that nature delivers to people.",
-      "url": "https://doi.org/10.1126/sciadv.aef1933",
-      "pdf_url": "",
-      "relevance_score": 2,
-      "keyword_hits": [
-        "超材料·点阵·多功能"
-      ],
-      "publisher": "American Association for the Advancement of Science (AAAS)"
-    },
-    {
       "doi": "10.1126/sciadv.aeh1594",
       "title": "Enhanced light-matter coupling and nonlinearities of moiré excitons from a bound state in the continuum",
       "journal": "Science Advances",
@@ -3320,6 +3286,40 @@
       "authors": "Jiaxin Zhao; Qiuyu Shang; Simone Zanotti; Zhe Wang; Xiaodan Lyu; Kevin Dini; et al.",
       "abstract_en": "Nonlinear optical phenomena are crucial to both quantum science and emerging photonic and polaritonic technologies, especially when nonlinear responses can be accessed at the level of individual or a few quanta. However, realizing strong optical interactions in solid-state systems at low excitation densities remains a major challenge. Moiré excitons offer a promising route forward, benefiting from their spatially localized and engineerable trap potential. In these Van der Waals heterostructures, the twist angle or lattice mismatch between layers introduces an additional degree of freedom that reshapes the exciton band structure into an equivalent lattice of quantum dots. In parallel, recent nanotechnology advances have established bound state in the continuum (BIC) photonic modes, with exceptionally large quality factors, as robust photonic building blocks for polaritons. Here, by combining moiré heterostructure excitons with BIC photonic modes, we observe the achievement therein of the strong light-matter coupling regime. Under resonant excitation, we observe pronounced and reversible density-dependent energy shifts larger than that on a monolayer, illustrating unambiguously higher nonlinearities. This hybrid lithographically defined architecture is compact and compatible with integrated photonics, providing a practical route to low-power switches, modulators, and nonlinear polaritonic circuits. Our results establish BIC-enabled moiré polaritons as a general strategy for boosting light-matter interactions and advancing polariton-based information processing.",
       "url": "https://doi.org/10.1126/sciadv.aeh1594",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1126/sciadv.aei7802",
+      "title": "In vitro dormancy models improve ability to predict treatment response in severe marmoset tuberculosis lesions",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-11",
+      "authors": "Joshua J. Whiteley; Talia Greenstein; Mariana Pereira Moraes; Maral Budak; Danielle M. Weiner; Ayan Abdi; et al.",
+      "abstract_en": "Tuberculosis lesions are structurally and physiologically heterogeneous, creating microenvironments that restrict antibiotic penetration and alter bacterial susceptibility. This heterogeneity remains a major impediment to shortening tuberculosis treatment, as it is difficult to predict which regimens will sterilize bacteria in these hard-to-treat lesion niches. Many in vitro systems and commonly used animal models fail to recapitulate the necrotic, caseous lesion pathology associated with treatment failure and relapse. Here, we show that resource-efficient in vitro assays engineered to mimic key lesion microenvironments, including those with lipid-rich, caseum-like matrices with controlled oxygenation and pH, generate drug-response metrics that predict lesion-level treatment responses in a nonhuman primate model. We stratified individual marmoset lesions by baseline 2-deoxy-2-[ 18 F]fluoro- d -glucose ([ 18 F]FDG) positron emission tomography/computed tomography (PET/CT) features and then quantified drug potency and interactions across three lipid-induced dormancy (LID) conditions under both equipotent and lesion pharmacokinetic-informed dosing schemes. LID-based and pharmacokinetic-informed measurements aligned more closely with treatment responses in severe lesions than conventional in vitro data and recapitulated interaction patterns consistent with known regimen performance. Integrating imaging-derived and in vitro features in multivariate, sequential computational models improved predictive accuracy over baseline imaging alone and identified a subset of informative in vitro metrics. Together, these results establish a scalable framework linking lesion-mimicking assays to lesion-specific outcomes, enabling earlier, more cost-effective prioritization of preclinical regimens aimed at sterilizing hard-to-treat tuberculosis lesions and shortening therapy.",
+      "url": "https://doi.org/10.1126/sciadv.aei7802",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1126/sciadv.aef1933",
+      "title": "Chemical diversity promotes ecosystem function in freshwater ecosystems",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-11",
+      "authors": "Jeremy A. Fonvielle; Sarah R. Sandor; Thorsten Dittmar; Andrew J. Tanentzap",
+      "abstract_en": "Nature benefits people in many ways that rely on how microorganisms and abiotic processes interact with organic matter to influence ecosystem function (EF). Despite many studies evaluating how biodiversity affects EF, most variation in EF remains unexplained. Here, we tested how the variety of organic compounds in the environment, termed chemodiversity, influences EF. Using laboratory experiments and a 101-lake survey spanning Europe, we found that chemodiversity consistently explained variation in multiple functions related to carbon cycling and ecosystem metabolism. Biodiversity was comparatively as important as chemodiversity but only when considering the functional diversity of species, highlighting the importance of trait-based metrics for EF. We attributed positive chemodiversity-ecosystem multifunctionality relationships to the accumulation of compounds that could be biochemically transformed in more diverse ways at higher chemodiversity. These findings position chemodiversity as complementary to our biodiversity-centric understanding of EF and suggest that chemodiversity can help sustain the benefits that nature delivers to people.",
+      "url": "https://doi.org/10.1126/sciadv.aef1933",
       "pdf_url": "",
       "relevance_score": 2,
       "keyword_hits": [
@@ -4392,23 +4392,6 @@
       "publisher": "Elsevier BV"
     },
     {
-      "doi": "10.1016/j.istruc.2026.113799",
-      "title": "An assessment framework for fatigue crack repair at diaphragm cutouts using stop-holes and adhesively bonded steel or CFRP patches",
-      "journal": "Structures",
-      "journal_priority": "P2",
-      "stage_rule": "title",
-      "published_date": "2027-01-01",
-      "authors": "Xudong Wang; Davide Leonetti; Fei Xu; Liming Zhou; Changqing Miao",
-      "abstract_en": "",
-      "url": "https://doi.org/10.1016/j.istruc.2026.113799",
-      "pdf_url": "",
-      "relevance_score": 3,
-      "keyword_hits": [
-        "断裂·损伤·本构"
-      ],
-      "publisher": "Elsevier BV"
-    },
-    {
       "doi": "10.1016/j.istruc.2026.113713",
       "title": "Effects of cross-sectional geometry on the axial compressive and impact behaviour of pultruded fibre reinforced composites",
       "journal": "Structures",
@@ -4422,6 +4405,23 @@
       "relevance_score": 3,
       "keyword_hits": [
         "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.istruc.2026.113799",
+      "title": "An assessment framework for fatigue crack repair at diaphragm cutouts using stop-holes and adhesively bonded steel or CFRP patches",
+      "journal": "Structures",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2027-01-01",
+      "authors": "Xudong Wang; Davide Leonetti; Fei Xu; Liming Zhou; Changqing Miao",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.istruc.2026.113799",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
       ],
       "publisher": "Elsevier BV"
     },
