@@ -24,6 +24,12 @@ on:
         description: "只处理某个订阅 id（留空=全部）"
         required: false
         default: ""
+      confirm_only:
+        description: "只发确认信（不推内容）"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
 
 permissions:
   contents: write
@@ -53,7 +59,9 @@ jobs:
           # publishableKey 本来就是公开的（在网页源码里），不属于机密
           WB_DB_ENDPOINT: "https://literature-online.app.workbuddy.host"
           WB_DB_KEY: "wbpk_uKjisjeU1ccXmC5ZOw0TC4_CVNXYB6ezHDJ9jBJHDUQBcPU2LCUy44N"
-          SITE_BASE: "https://a328627215-blip.github.io/lit-daily"
+          # 确认/退订页面要写云库，只有托管域名能写（Pages 域名会被云端 403）
+          SITE_BASE: "https://literature-online.app.workbuddy.host"
+          SITE_SHARECODE: "VSY5O7I52R"
           CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
           SUBSCRIBER_KEY_PRIVATE: ${{ secrets.SUBSCRIBER_KEY_PRIVATE }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
@@ -70,6 +78,9 @@ jobs:
             EXTRA="$EXTRA --mock-llm"
           fi
           if [ "${{ github.event.schedule }}" = "15 */3 * * *" ]; then
+            EXTRA="$EXTRA --confirm-only"
+          fi
+          if [ "${{ github.event.inputs.confirm_only }}" = "true" ]; then
             EXTRA="$EXTRA --confirm-only"
           fi
           if [ -n "${{ github.event.inputs.only }}" ]; then
