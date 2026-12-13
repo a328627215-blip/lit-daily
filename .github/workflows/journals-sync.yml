@@ -1,0 +1,57 @@
+name: 期刊台账同步
+
+# 只刷新「期刊库」页要用的数字（每本刊已入库多少篇、最近入库日期），
+# 不抓论文、不调模型、不发邮件。每日抓取流程里本来也会跑同一段逻辑，
+# 这里是给「刚在网页上增删了期刊，想立刻看到统计」准备的手动入口。
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: journals-sync
+  cancel-in-progress: true
+
+env:
+  WB_DB_ENDPOINT: "https://literature-online.app.workbuddy.host"
+  WB_DB_KEY: "wbpk_uKjisjeU1ccXmC5ZOw0TC4_CVNXYB6ezHDJ9jBJHDUQBcPU2LCUy44N"
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 合并云端期刊清单（看合并是否正常，不写入仓库）
+        run: python tools/journals_merge.py --config config.github.json --out config.effective.json
+
+      - name: 刷新云库统计 + 生成 journals.json / sources.json
+        env:
+          CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
+          ELSEVIER_API_KEY: ${{ secrets.ELSEVIER_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          CFG=config.github.json
+          if [ -f config.effective.json ]; then CFG=config.effective.json; fi
+          python tools/journals_sync.py --config "$CFG" --site literature-online
+
+      - name: 提交快照
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A literature-online/journals.json literature-online/sources.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "快照无变化"
+          else
+            git commit -m "chore(journals): 快照同步 $(date -u +'%Y-%m-%d %H:%MZ')"
+            git push
+          fi
