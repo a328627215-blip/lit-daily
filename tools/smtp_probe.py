@@ -78,10 +78,13 @@ def main(argv: list[str] | None = None) -> int:
             server.starttls(context=ctx)
             server.ehlo()
         server.login(user, password)
-        # 逐个投递，能精确看到哪个收件人被拒
+        # 逐个投递：sendmail 返回「被拒收件人 dict」，空 dict 表示全部被接收
         for rcpt in to:
-            code, resp = server.sendmail(user, [rcpt], msg.as_string())
-            print(f"sendmail -> {rcpt}: code={code} resp={resp!r}")
+            refused = server.sendmail(user, [rcpt], msg.as_string())
+            if refused:
+                print(f"sendmail -> {rcpt}: 被拒 {refused}")
+            else:
+                print(f"sendmail -> {rcpt}: 250 服务器已接收（投递成功与否要看收件端）")
         server.quit()
     except smtplib.SMTPRecipientsRefused as exc:
         print(f"收件人被拒（这是关键词）：{exc.recipients}")
