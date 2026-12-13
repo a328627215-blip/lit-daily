@@ -200,13 +200,33 @@ def _strip_tags(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text or "")).strip()
 
 
+# 数据集 / 预印本仓库的 DOI 前缀：Crossref 与 OpenAlex 都会把它们当"论文"带进来
+BLOCKED_DOI_PREFIXES = (
+    "10.17632/",        # Mendeley Data
+    "10.5281/zenodo",
+    "10.5061/dryad",
+    "10.6084/",         # figshare
+    "10.24435/",
+    "10.48550/arxiv",
+    "10.21227/",        # IEEE DataPort
+)
+
+
+def is_blocked_doi(doi: str) -> bool:
+    d = (doi or "").strip().lower()
+    return any(d.startswith(p) for p in BLOCKED_DOI_PREFIXES)
+
+
 def fetch_crossref(term: str, since: date) -> list[dict]:
     params = {
         "query.bibliographic": term,
-        "filter": f"from-index-date:{since.isoformat()}",
+        # from-created-date = DOI 记录首次入库时间；原来的 from-index-date 是"最近被重新索引"，
+        # 老论文被重新收割时同样会命中（实测 3 天窗口里混进 2013 年的文章），等于没有时间窗。
+        # type:journal-article 挡掉数据集、书章、整本书。
+        "filter": f"from-created-date:{since.isoformat()},type:journal-article",
         "rows": str(PER_KEYWORD),
-        "select": "DOI,title,container-title,published,issued,abstract,author,URL",
-        "sort": "indexed",
+        "select": "DOI,title,container-title,published,issued,abstract,author,URL,type",
+        "sort": "score",
         "order": "desc",
     }
     if CROSSREF_MAILTO:
@@ -217,6 +237,10 @@ def fetch_crossref(term: str, since: date) -> list[dict]:
         for it in _get_json(url).get("message", {}).get("items", []):
             doi = (it.get("DOI") or "").strip()
             if not doi:
+                continue
+            if (it.get("type") or "journal-article") != "journal-article":
+                continue
+            if is_blocked_doi(doi):
                 continue
             parts = (it.get("published") or it.get("issued") or {}).get("date-parts") or [[]]
             dp = parts[0] if parts else []
@@ -245,9 +269,13 @@ def fetch_crossref(term: str, since: date) -> list[dict]:
 def fetch_openalex(term: str, since: date) -> list[dict]:
     params = {
         "search": term,
-        "filter": f"from_publication_date:{since.isoformat()}",
+        # 只要期刊论文：type:article 挡掉 dataset/book，source.type:journal 挡掉 Zenodo/机构仓库预印本
+        "filter": (
+            f"from_publication_date:{since.isoformat()},type:article,"
+            "primary_location.source.type:journal"
+        ),
         "per-page": str(PER_KEYWORD),
-        "sort": "publication_date:desc",
+        "sort": "relevance_score:desc",
     }
     if CROSSREF_MAILTO:
         params["mailto"] = CROSSREF_MAILTO
@@ -259,6 +287,11 @@ def fetch_openalex(term: str, since: date) -> list[dict]:
         for it in _get_json(url).get("results", []):
             doi = (it.get("doi") or "").replace("https://doi.org/", "").strip()
             if not doi:
+                continue
+            if is_blocked_doi(doi):
+                continue
+            src_type = (((it.get("primary_location") or {}).get("source") or {}).get("type") or "")
+            if src_type not in ("journal", ""):
                 continue
             inv = it.get("abstract_inverted_index") or {}
             words: list[tuple[int, str]] = []
@@ -306,6 +339,8 @@ def gather(keywords: list[str], since: date, seen_dois: set[str],
                 batch += fetch_openalex(term, since)
             for item in batch:
                 key = item["doi"].lower()
+                if is_blocked_doi(key):
+                    continue
                 if key in pool or key in seen_dois:
                     continue
                 # 相关性闸门：检索词必须真的出现在标题或摘要里，否则不进邮件。
