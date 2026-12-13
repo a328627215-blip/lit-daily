@@ -280,26 +280,27 @@ def enabled_issns() -> list[str]:
     """取「已启用期刊」的 ISSN 白名单；云库读不到时回落到仓库里的 journals.json 快照。"""
     out: list[str] = []
     try:
+        if not DB_KEY:
+            raise RuntimeError("未配置云库密钥，直接用快照")
         rows = db("custom_journals?select=issn&enabled=eq.true") or []
         out = [r.get("issn") for r in rows if (r.get("issn") or "").strip()]
     except Exception as exc:  # noqa: BLE001
         print(f"  [warn] 读云库期刊清单失败（{exc}），改用 journals.json 快照")
     if not out:
-        for p in (Path("literature-online/journals.json"), Path("journals.json")):
-            if p.exists():
-                try:
-                    snap = json.loads(p.read_text(encoding="utf-8"))
-                    out = [j.get("issn") for j in snap.get("journals", [])
-                           if j.get("enabled", True) and (j.get("issn") or "").strip()]
-                    break
-                except Exception:  # noqa: BLE001
-                    continue
+        snap = load_journal_snapshot()
+        out = [j.get("issn") for j in snap
+               if j.get("enabled", True) and (j.get("issn") or "").strip()]
     return list(dict.fromkeys(normalize_issn(x) for x in out if normalize_issn(x)))
 
 
 def fetch_crossref(term: str, since: date, issns: list[str] | None = None,
-                   rows: int = PER_KEYWORD) -> list[dict]:
-    """issns 非空 = 只在这些刊里搜（订阅勾了「限定期刊」）。"""
+                   rows: int = PER_KEYWORD, pages: int = 1) -> list[dict]:
+    """issns 非空 = 只在这些刊里搜（订阅勾了「限定期刊」）。
+
+    pages > 1 时换成 cursor 深翻页 + 按登记日期倒序。原因有两条：一是回溯检索要
+    "把命中的都列出来"，score 排序翻到后面会把长尾截掉；二是 Crossref 的 offset
+    上限是 10000 条，只有 cursor 能翻过去。
+    """
     base_filter = (
         # from-created-date = DOI 记录首次入库时间；原来的 from-index-date 是"最近被重新索引"，
         # 老论文被重新收割时同样会命中（实测 3 天窗口里混进 2013 年的文章），等于没有时间窗。
@@ -309,19 +310,30 @@ def fetch_crossref(term: str, since: date, issns: list[str] | None = None,
     chunks = list(_chunked(issns, ISSN_CHUNK)) if issns else [[]]
     out: list[dict] = []
     for chunk in chunks:
-        params = {
-            "query.bibliographic": term,
-            "filter": base_filter + "".join(f",issn:{i}" for i in chunk),
-            "rows": str(rows),
-            "select": "DOI,title,container-title,ISSN,published,issued,abstract,author,URL,type",
-            "sort": "score",
-            "order": "desc",
-        }
-        if CROSSREF_MAILTO:
-            params["mailto"] = CROSSREF_MAILTO
-        url = "https://api.crossref.org/works?" + urllib.parse.urlencode(params)
-        try:
-            for it in _get_json(url).get("message", {}).get("items", []):
+        cursor = "*"
+        for _page in range(max(1, pages)):
+            params = {
+                "query.bibliographic": term,
+                "filter": base_filter + "".join(f",issn:{i}" for i in chunk),
+                "rows": str(rows),
+                "select": "DOI,title,container-title,ISSN,published,issued,abstract,author,URL,type",
+                "order": "desc",
+            }
+            if pages > 1:
+                params["sort"] = "created"
+                params["cursor"] = cursor
+            else:
+                params["sort"] = "score"
+            if CROSSREF_MAILTO:
+                params["mailto"] = CROSSREF_MAILTO
+            url = "https://api.crossref.org/works?" + urllib.parse.urlencode(params)
+            try:
+                msg = _get_json(url).get("message", {}) or {}
+            except Exception as exc:  # noqa: BLE001
+                print(f"  [warn] Crossref「{term}」失败：{exc}")
+                break
+            items = msg.get("items") or []
+            for it in items:
                 doi = (it.get("DOI") or "").strip()
                 if not doi:
                     continue
@@ -357,8 +369,12 @@ def fetch_crossref(term: str, since: date, issns: list[str] | None = None,
                     "source": "Crossref",
                     "term": term,
                 })
-        except Exception as exc:  # noqa: BLE001
-            print(f"  [warn] Crossref「{term}」失败：{exc}")
+            if pages <= 1 or not items:
+                break
+            cursor = msg.get("next-cursor") or ""
+            if not cursor:
+                break
+            time.sleep(0.2)
     return out
 
 
@@ -395,7 +411,8 @@ def _oa_affil(rec: dict) -> str:
 
 
 def fetch_openalex(term: str, since: date, issns: list[str] | None = None,
-                   rows: int = PER_KEYWORD) -> list[dict]:
+                   rows: int = PER_KEYWORD, pages: int = 1) -> list[dict]:
+    """pages > 1 时用 cursor 翻页、按发表日期倒序；单页仍按相关度（日常推送的行为不变）。"""
     base_filter = (
         f"from_publication_date:{since.isoformat()},type:article,"
         "primary_location.source.type:journal"
@@ -403,22 +420,33 @@ def fetch_openalex(term: str, since: date, issns: list[str] | None = None,
     chunks = list(_chunked(issns, ISSN_CHUNK)) if issns else [[]]
     out: list[dict] = []
     for chunk in chunks:
-        params = {
-            "search": term,
-            # 只要期刊论文：type:article 挡掉 dataset/book，source.type:journal 挡掉 Zenodo/机构仓库预印本
-            "filter": base_filter + (
-                ",primary_location.source.issn:" + "|".join(chunk) if chunk else ""
-            ),
-            "per-page": str(rows),
-            "sort": "relevance_score:desc",
-        }
-        if CROSSREF_MAILTO:
-            params["mailto"] = CROSSREF_MAILTO
-        if OPENALEX_KEY:
-            params["api_key"] = OPENALEX_KEY
-        url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
-        try:
-            for it in _get_json(url).get("results", []):
+        cursor = "*"
+        for _page in range(max(1, pages)):
+            params = {
+                "search": term,
+                # 只要期刊论文：type:article 挡掉 dataset/book，source.type:journal 挡掉 Zenodo/机构仓库预印本
+                "filter": base_filter + (
+                    ",primary_location.source.issn:" + "|".join(chunk) if chunk else ""
+                ),
+                "per-page": str(rows),
+            }
+            if pages > 1:
+                params["sort"] = "publication_date:desc"
+                params["cursor"] = cursor
+            else:
+                params["sort"] = "relevance_score:desc"
+            if CROSSREF_MAILTO:
+                params["mailto"] = CROSSREF_MAILTO
+            if OPENALEX_KEY:
+                params["api_key"] = OPENALEX_KEY
+            url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
+            try:
+                data = _get_json(url)
+            except Exception as exc:  # noqa: BLE001
+                print(f"  [warn] OpenAlex「{term}」失败：{exc}")
+                break
+            results = data.get("results") or []
+            for it in results:
                 doi = (it.get("doi") or "").replace("https://doi.org/", "").strip()
                 if not doi:
                     continue
@@ -443,8 +471,12 @@ def fetch_openalex(term: str, since: date, issns: list[str] | None = None,
                     "source": "OpenAlex",
                     "term": term,
                 })
-        except Exception as exc:  # noqa: BLE001
-            print(f"  [warn] OpenAlex「{term}」失败：{exc}")
+            if pages <= 1 or not results:
+                break
+            cursor = (data.get("meta") or {}).get("next_cursor") or ""
+            if not cursor:
+                break
+            time.sleep(0.2)
     return out
 
 
@@ -906,6 +938,362 @@ def save_ledger(sub_id: str, dois: set[str]) -> None:
     )
 
 
+# ---------------------------------------------------------------- 回溯检索（--query）
+# 日常推送回答"过去 3 天新出了什么"；回溯检索回答"给定关键词，这批刊里到底有哪些文章"。
+# 两者共用同一套检索词表（ZH_MAP）与 ISSN 白名单，但这里不做台账去重、不发信、不写库，
+# 只把命中的文章摊成一份可筛选的清单（xlsx + csv）。
+RETRO_CR_ROWS = 500    # Crossref 单页上限 1000；取 500 是因为失败重翻时代价更小
+RETRO_OA_ROWS = 200    # OpenAlex per-page 的硬上限就是 200
+RETRO_MAX_PAGES = 6
+RETRO_FILL_MAX = 400   # 补单位/摘要最多做多少篇，几千条时不要逐条追
+
+
+def load_journal_snapshot() -> list[dict]:
+    """仓库里那份 journals.json 快照（90 本刊的 ISSN / 名称 / 分档）。
+
+    不能只按 cwd 找：从 tools/ 里直接跑脚本时 cwd 是 tools/，Actions 里 cwd 是仓库根，
+    两种都要能取到，所以按 脚本目录 → 上级 → 仓库根 依次找。
+    """
+    here = Path(__file__).resolve().parent
+    roots = [Path.cwd(), here, here.parent, here.parent.parent]
+    seen: set[Path] = set()
+    for root in roots:
+        for rel in ("literature-online/journals.json", "journals.json"):
+            p = (root / rel)
+            if p in seen:
+                continue
+            seen.add(p)
+            if not p.exists():
+                continue
+            try:
+                d = json.loads(p.read_text(encoding="utf-8"))
+                js = d.get("journals") if isinstance(d, dict) else d
+                if isinstance(js, list) and js:
+                    return js
+            except Exception:  # noqa: BLE001
+                continue
+    return []
+
+
+def resolve_journals(spec: str) -> tuple[list[str], list[str], list[str]]:
+    """把 --journals 的写法解析成 ISSN 列表。
+
+    三种写法可以混用，用逗号/顿号隔开：
+      - ISSN：0950-0618 或 09500618
+      - 刊名片段：cement、composites（不区分大小写，命中几本就算几本）
+      - 分档：P0 / P1 / P2
+    返回 (ISSN 列表, 命中的刊名, 没匹配上的 token)。
+    """
+    js = load_journal_snapshot()
+    issns: list[str] = []
+    names: list[str] = []
+    miss: list[str] = []
+    for raw in re.split(r"[,，;；、]", spec or ""):
+        tok = raw.strip()
+        if not tok:
+            continue
+        if re.fullmatch(r"\d{4}-?\d{3}[\dXx]", tok):
+            issns.append(normalize_issn(tok))
+            continue
+        if tok.upper() in ("P0", "P1", "P2"):
+            hit = [j for j in js if (j.get("priority") or "").upper() == tok.upper()
+                   and j.get("enabled", True)]
+            for j in hit:
+                issns.append(normalize_issn(j.get("issn") or ""))
+                names.append(j.get("title") or "")
+            if not hit:
+                miss.append(tok)
+            continue
+        low = tok.lower()
+        hit = [j for j in js if j.get("enabled", True) and low in (j.get("title") or "").lower()]
+        if hit:
+            for j in hit:
+                issns.append(normalize_issn(j.get("issn") or ""))
+                names.append(j.get("title") or "")
+        else:
+            miss.append(tok)
+    return ([i for i in dict.fromkeys(issns) if i],
+            [n for n in dict.fromkeys(names) if n],
+            miss)
+
+
+def _merge_retro(pool: dict[str, dict], item: dict, gi: int) -> None:
+    """同一 DOI 在多个源/多个检索词里出现时合并成一条，保留信息量最大的那个版本。
+
+    Crossref 常常没有摘要、OpenAlex 有；OpenAlex 的单位比 Crossref 全。谁长用谁的。
+    """
+    key = item["doi"].lower()
+    cur = pool.get(key)
+    if cur is None:
+        item = dict(item)
+        item["hit_groups"] = {gi}
+        item["sources"] = {item.get("source") or ""}
+        pool[key] = item
+        return
+    cur["hit_groups"].add(gi)
+    cur["sources"].add(item.get("source") or "")
+    if len(item.get("abstract") or "") > len(cur.get("abstract") or ""):
+        cur["abstract"] = item["abstract"]
+    for f in ("affil", "journal", "date"):
+        if not cur.get(f) and item.get(f):
+            cur[f] = item[f]
+    if len(item.get("authors") or []) > len(cur.get("authors") or []):
+        cur["authors"] = item["authors"]
+    if len(item.get("title") or "") > len(cur.get("title") or ""):
+        cur["title"] = item["title"]
+
+
+def retro_search(keyword: str, since: date, issns: list[str] | None,
+                 sources=("crossref", "openalex"), pages: int = RETRO_MAX_PAGES,
+                 translate=None, terms_per_concept: int = 2) -> dict:
+    """回溯检索：把所有命中概念的论文都捞回来，不截断、不按天数窗口。
+
+    检索策略和日常推送一致（每个概念都必须在标题或摘要里出现），区别只是翻页取全
+    和按 DOI 合并多源结果。
+    """
+    groups = term_groups(keyword, translate)
+    if not groups:
+        raise ValueError(f"关键词「{keyword}」无法转成检索词（不在词典里，且翻译不可用）")
+    use = list(sources or ("crossref", "openalex"))
+    allow = set(issns or [])
+    pool: dict[str, dict] = {}
+    raw = {"Crossref": 0, "OpenAlex": 0}
+    plan = [(gi, t) for gi, g in enumerate(groups) for t in g[:terms_per_concept]]
+    print(f"  检索词 {len(plan)} 个 × 源 {len(use)} 个 × 每词最多 {pages} 页")
+    for gi, term in plan:
+        for src in use:
+            if src == "crossref":
+                batch = fetch_crossref(term, since, issns, rows=RETRO_CR_ROWS, pages=pages)
+            else:
+                batch = fetch_openalex(term, since, issns, rows=RETRO_OA_ROWS, pages=pages)
+            raw["Crossref" if src == "crossref" else "OpenAlex"] += len(batch)
+            for it in batch:
+                _merge_retro(pool, it, gi)
+            print(f"    [{src:8s}] {term:36s} → {len(batch):5d} 条（累计候选 {len(pool)}）")
+            time.sleep(0.25)
+
+    items: list[dict] = []
+    drop_issn = drop_text = 0
+    for it in pool.values():
+        if allow and not (allow & set(it.get("issns") or [])):
+            drop_issn += 1
+            continue
+        hay = ((it.get("title") or "") + " " + (it.get("abstract") or "")).lower()
+        matched = []
+        ok = True
+        for g in groups:
+            m = [t for t in g if t.lower() in hay]
+            if not m:
+                ok = False
+                break
+            matched.append(m[0])
+        if not ok:
+            drop_text += 1
+            continue
+        it["hit_terms"] = matched
+        it["sources"] = sorted(x for x in it.get("sources", set()) if x)
+        items.append(it)
+
+    items.sort(key=lambda x: (x.get("date") or "", x.get("journal") or ""), reverse=True)
+    return {"items": items, "candidates": len(pool), "raw": raw,
+            "drop_issn": drop_issn, "drop_text": drop_text}
+
+
+def write_retro_report(items: list[dict], meta: dict, out_base: Path) -> tuple[Path, Path]:
+    """写 xlsx（主表 + 查询说明）和 csv。csv 用 utf-8-sig，Excel 双击打开不乱码。"""
+    import csv as _csv
+
+    out_base.parent.mkdir(parents=True, exist_ok=True)
+    xlsx = out_base.with_suffix(".xlsx")
+    csvp = out_base.with_suffix(".csv")
+    cols = ["序号", "标题", "期刊", "发表日期", "DOI", "作者", "单位", "命中检索词", "来源", "英文摘要"]
+
+    rows = []
+    for i, it in enumerate(items, 1):
+        affil = " ".join((it.get("affil") or "").split())
+        rows.append([
+            i,
+            it.get("title") or "",
+            it.get("journal") or "",
+            it.get("date") or "",
+            it.get("doi") or "",
+            "；".join(it.get("authors") or []),
+            affil,
+            " / ".join(it.get("hit_terms") or []),
+            "+".join(it.get("sources") or []),
+            (it.get("abstract") or "").replace("\n", " "),
+        ])
+
+    with csvp.open("w", encoding="utf-8-sig", newline="") as fh:
+        w = _csv.writer(fh)
+        w.writerow(cols)
+        w.writerows(rows)
+
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+    from openpyxl.utils import get_column_letter
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "文献清单"
+    head_fill = PatternFill("solid", fgColor="1F4E79")
+    for c, name in enumerate(cols, 1):
+        cell = ws.cell(row=1, column=c, value=name)
+        cell.font = Font(bold=True, color="FFFFFF", size=10)
+        cell.fill = head_fill
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+    for r, row in enumerate(rows, 2):
+        for c, v in enumerate(row, 1):
+            cell = ws.cell(row=r, column=c, value=v)
+            cell.alignment = Alignment(vertical="top", wrap_text=c in (2, 6, 7, 10))
+            cell.font = Font(size=9)
+    widths = [6, 62, 30, 12, 32, 30, 38, 20, 15, 80]
+    for c, w in enumerate(widths, 1):
+        ws.column_dimensions[get_column_letter(c)].width = w
+    ws.freeze_panes = "B2"
+    ws.auto_filter.ref = f"A1:{get_column_letter(len(cols))}{max(1, len(rows) + 1)}"
+    ws.row_dimensions[1].height = 22
+
+    # 第二张表：这次查了什么、丢了多少
+    info = wb.create_sheet("查询说明")
+    kv = [
+        ("关键词", meta.get("keyword", "")),
+        ("检索词", " / ".join(meta.get("terms_flat") or [])),
+        ("期刊范围", meta.get("journals", "")),
+        ("时间窗口", f"{meta.get('since')} → {meta.get('until')}（{meta.get('days')} 天）"),
+        ("数据源", meta.get("sources", "")),
+        ("每个检索词翻页上限", str(meta.get("pages"))),
+        ("原始候选（去重前累计）", f"Crossref {meta.get('raw_cr', 0)} 条 / OpenAlex {meta.get('raw_oa', 0)} 条"),
+        ("按 DOI 去重后候选", str(meta.get("candidates", 0))),
+        ("ISSN 白名单外剔除", str(meta.get("drop_issn", 0))),
+        ("关键词未全命中剔除", str(meta.get("drop_text", 0))),
+        ("最终命中", str(len(items))),
+        ("生成时间", meta.get("generated", "")),
+    ]
+    for r, (k, v) in enumerate(kv, 1):
+        info.cell(row=r, column=1, value=k).font = Font(bold=True, size=10)
+        info.cell(row=r, column=2, value=v).font = Font(size=10)
+    info.column_dimensions["A"].width = 24
+    info.column_dimensions["B"].width = 90
+    info.cell(row=len(kv) + 2, column=1, value="按期刊分布").font = Font(bold=True, size=10)
+    for i, (jn, n) in enumerate(meta.get("by_journal") or [], 1):
+        info.cell(row=len(kv) + 2 + i, column=1, value=jn).font = Font(size=9)
+        info.cell(row=len(kv) + 2 + i, column=2, value=n).font = Font(size=9)
+
+    wb.save(xlsx)
+    return xlsx, csvp
+
+
+def run_query(args) -> int:
+    kws = (args.keywords or "").strip()
+    if not kws:
+        print('--query 模式必须给 --keywords，例如：--keywords "超材料" --days 365')
+        return 2
+    if args.journals and args.journals.strip() and args.journals.strip().lower() != "all":
+        issns, names, miss = resolve_journals(args.journals)
+        if miss:
+            print(f"  [warn] 没匹配到期刊的写法：{', '.join(miss)}")
+        if not issns:
+            print("--journals 没匹配到任何期刊，中止")
+            return 2
+        jdesc = f"{len(names)} 本刊（{len(issns)} 个 ISSN）：{', '.join(names[:6])}" + \
+                ("…" if len(names) > 6 else "")
+    else:
+        issns = enabled_issns()
+        jdesc = f"全部启用期刊（{len(issns)} 个 ISSN）"
+
+    today = biz_today()
+    if args.from_date:
+        since = date.fromisoformat(args.from_date)
+    else:
+        since = today - timedelta(days=max(1, args.days))
+    if since >= today:
+        print(f"--from-date {since} 必须早于今天 {today}")
+        return 2
+
+    print("=== 回溯检索 ===")
+    src_arg = (args.sources or "both").strip().lower()
+    if src_arg in ("both", ""):
+        sources = ("crossref", "openalex")
+    elif src_arg in ("crossref", "cr"):
+        sources = ("crossref",)
+    elif src_arg in ("openalex", "oa"):
+        sources = ("openalex",)
+    else:
+        print(f"--sources 只认 both / crossref / openalex，收到 {args.sources}")
+        return 2
+    print(f"  关键词：{kws}")
+    print(f"  期刊：  {jdesc}")
+    print(f"  时间：  {since} → {today}（{(today - since).days} 天）")
+    print(f"  数据源：" + " + ".join("Crossref" if s == "crossref" else "OpenAlex" for s in sources))
+
+    t0 = time.time()
+    try:
+        res = retro_search(kws, since, issns, sources=sources, pages=max(1, args.pages))
+    except ValueError as exc:
+        print(f"  {exc}")
+        return 2
+    items = res["items"]
+    print(f"\n  候选 {res['candidates']} 篇 → 白名单外 {res['drop_issn']}、"
+          f"未全命中 {res['drop_text']} → 命中 {len(items)} 篇"
+          f"（{time.time() - t0:.0f}s）")
+    for name, n in res["raw"].items():
+        if n == 0:
+            print(f"  [warn] {name} 本轮 0 条：可能被限流（OpenAlex 无 key 时按 IP 扣额度），"
+                  f"可加 --sources crossref 跳过")
+
+    if args.limit and len(items) > args.limit:
+        print(f"  --limit {args.limit}：只保留前 {args.limit} 篇")
+        items = items[:args.limit]
+
+    if items and not args.no_fill:
+        todo = items[:RETRO_FILL_MAX]
+        print(f"  补全单位/缺失摘要（{len(todo)} 篇）…")
+        try:
+            fill_missing(todo)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  [warn] 补全失败：{exc}")
+
+    by_journal: dict[str, int] = {}
+    by_year: dict[str, int] = {}
+    for it in items:
+        by_journal[it.get("journal") or "(未知期刊)"] = by_journal.get(it.get("journal") or "(未知期刊)", 0) + 1
+        y = (it.get("date") or "")[:4] or "(无日期)"
+        by_year[y] = by_year.get(y, 0) + 1
+    top_j = sorted(by_journal.items(), key=lambda x: -x[1])[:10]
+
+    groups = term_groups(kws) or []
+    meta = {
+        "keyword": kws,
+        "terms_flat": [t for g in groups for t in g],
+        "journals": jdesc,
+        "since": since.isoformat(), "until": today.isoformat(),
+        "days": (today - since).days,
+        "sources": "Crossref + OpenAlex",
+        "pages": args.pages,
+        "raw_cr": res["raw"]["Crossref"], "raw_oa": res["raw"]["OpenAlex"],
+        "candidates": res["candidates"],
+        "drop_issn": res["drop_issn"], "drop_text": res["drop_text"],
+        "by_journal": top_j,
+        "generated": datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M"),
+    }
+    out_base = Path(args.out) if args.out else (
+        Path(__file__).resolve().parent.parent / "output" / "retro" /
+        f"{re.sub(r'[^0-9A-Za-z一-龥]+', '-', kws)}_{since.isoformat()}_{today.isoformat()}"
+    )
+    xlsx, csvp = write_retro_report(items, meta, out_base)
+
+    print(f"\n  年份分布：{'  '.join(f'{y} {n} 篇' for y, n in sorted(by_year.items(), reverse=True))}")
+    print("  期刊分布 top10：" + "；".join(f"{j} {n}" for j, n in top_j))
+    print(f"\n  清单：{xlsx}")
+    print(f"  CSV ：{csvp}")
+    if items:
+        print("\n  前 10 条：")
+        for i, it in enumerate(items[:10], 1):
+            print(f"   {i:2d}. {it['date']}  {(it['journal'] or '')[:28]:28s}  {it['title'][:70]}")
+    return 0
+
+
 # ---------------------------------------------------------------- 主流程
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="按订阅者关键词推送论文（云库 + 订阅者自带 AI 额度）")
@@ -914,7 +1302,21 @@ def main(argv=None) -> int:
     ap.add_argument("--only", default="", help="只处理指定订阅 id")
     ap.add_argument("--max-subs", type=int, default=MAX_SUBS)
     ap.add_argument("--confirm-only", action="store_true", help="只发确认信，不做内容推送")
+    # ---- 回溯检索（不发信、不写库，只出清单） ----
+    ap.add_argument("--query", action="store_true", help="回溯检索模式：给定关键词出清单，不发邮件")
+    ap.add_argument("--keywords", default="", help="检索关键词；AND 用 + 连接，如 混凝土 + 冲击")
+    ap.add_argument("--journals", default="", help="限定期刊：刊名片段/ISSN/P0-P2，逗号分隔；留空或 all = 全部启用刊")
+    ap.add_argument("--days", type=int, default=90, help="回溯天数（默认 90）")
+    ap.add_argument("--from-date", default="", help="起始日期 YYYY-MM-DD，给了就忽略 --days")
+    ap.add_argument("--pages", type=int, default=RETRO_MAX_PAGES, help="每个检索词最多翻几页")
+    ap.add_argument("--limit", type=int, default=0, help="只保留前 N 条（0 = 不限）")
+    ap.add_argument("--no-fill", action="store_true", help="跳过单位/摘要补全，跑得更快")
+    ap.add_argument("--sources", default="both", help="数据源：both（默认）/ crossref / openalex")
+    ap.add_argument("--out", default="", help="输出文件前缀（不含扩展名）")
     args = ap.parse_args(argv)
+
+    if args.query:
+        return run_query(args)
 
     if not DB_KEY:
         print("缺少 WB_DB_KEY（站点 publishableKey）")
