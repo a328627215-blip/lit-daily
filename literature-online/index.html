@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>文献在线 · 实时文献平台</title>
-  <link rel="stylesheet" href="styles.css?v=20261213e">
+  <link rel="stylesheet" href="styles.css?v=20261213h">
 </head>
 <body>
   <header class="topbar">
@@ -73,10 +73,19 @@
       </div>
     </section>
 
-    <section class="panel subscribe-panel">
+    <section id="subscribe" class="panel subscribe-panel">
       <div class="section-head">
         <h2>邮件订阅</h2>
         <span class="hint">每天 08:45 把命中你关键词的新论文发到邮箱</span>
+      </div>
+      <div id="subUnavailable" class="sub-unavailable hidden">
+        <p class="sub-unavailable-title">订阅要在这里填不了 —— 需要托管域名</p>
+        <p class="sub-unavailable-text">
+          你现在打开的是 GitHub Pages 上的<b>静态镜像</b>。云端数据库按来源域名放行，只接受托管站写入，
+          所以在当前页面点「保存订阅」一定会报 <code>Failed to fetch</code>。
+        </p>
+        <a id="subUnavailableBtn" class="btn primary small" href="https://literature-online.app.workbuddy.host/?sharecode=VSY5O7I52R#subscribe" target="_blank" rel="noopener">去订阅页填写 →</a>
+        <p class="sub-unavailable-tip">托管站与这里数据相同（它从 Pages 取每日数据），邮箱、关键词、AI 额度在那里都能正常保存。</p>
       </div>
       <div class="sub-form">
         <label class="field">
@@ -204,11 +213,11 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="site-config.js?v=20261213d"></script>
+  <script src="site-config.js?v=20261213h"></script>
   <script src="taxonomy.js?v=20261213d"></script>
   <!-- data.js（约 2.1MB 内嵌全量数据）只在 file:// 双击打开时由 app.js 动态加载，
        HTTP 部署下改读 index.json + chunks/，避免首屏多拉一份全量数据。 -->
   <script src="vendor/workbuddy-cloud-sdk.js"></script>
-  <script src="app.js?v=20261213g"></script>
+  <script src="app.js?v=20261213h"></script>
 </body>
 </html>
