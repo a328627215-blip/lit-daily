@@ -10,5 +10,11 @@ window.SITE_CONFIG = {
     oauthRelayBaseUrl: "https://www.workbuddy.cn/v2/as/genie-baas/oauth",
     publishableKey: "wbpk_uKjisjeU1ccXmC5ZOw0TC4_CVNXYB6ezHDJ9jBJHDUQBcPU2LCUy44N"
   },
+  // 订阅者自带 AI 额度的加密公钥（RSA-OAEP / SHA-256，SPKI base64）。
+  // 浏览器只用它加密，明文 key 不离开本机；私钥只存在于 GitHub Actions 的
+  // SUBSCRIBER_KEY_PRIVATE Secret，数据库被拖走也解不开。
+  subscriber: {
+    publicKey: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzxBHjXibj57c7p3Xvcc24Yig0Wtg/A7KPac9wBedQUxeoiGzWZ5iOD2X9wu9soQSad71INrnZWejJCxXw+S4AvqvTlRPHouDW179H/2nq1kBGiSCEHyxYfqn1Fs3vM1mZhr08sloxFwYkOICUtzWPGXYBGnq6pnngAaGuv08s1sVTA1PcLnXaYK6J8LXWqyB8APtQ7NiciWR6tU/aylxi+PJMy6k2Navg+Ek68glrqCoUhLHhR0ccde9TkZQs+ZXsGW5oebNRMxCluJyH2MnEmuwjTSXJhhvxpGsIQqMnTKs85CS82Kq4lXi3QzsPonvYr4IVNFv4y+y9bxvgGEelQIDAQAB"
+  },
   pollIntervalMs: 15000
 };
