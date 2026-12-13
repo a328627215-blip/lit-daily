@@ -21,6 +21,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: daily-digest
@@ -90,13 +92,41 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add digests/state.json digests/*.md 2>/dev/null || true
-          git add literature-online/data.json literature-online/index.json \
-                  literature-online/data.js literature-online/chunks \
-                  literature-online/search literature-online/taxonomy.json 2>/dev/null || true
+          # 用目录整体 add：满路径 add 时只要有一个 pathspec 不存在，整条命令会 fail 并一个都不加。
+          git add -A digests 2>/dev/null || true
+          git add -A literature-online 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "本次没有数据变化"
           else
             git commit -m "chore(digest): 云端更新 $(date -u +'%Y-%m-%d %H:%MZ')"
             git push
           fi
+
+  # GITHUB_TOKEN 推的提交不会触发 pages.yml（GitHub 防递归），所以在同一个 workflow 里直接部署。
+  deploy:
+    needs: digest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 配置 Pages
+        uses: actions/configure-pages@v5
+
+      - name: 打包静态站点
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: literature-online
+
+      - name: 部署
+        id: deployment
+        uses: actions/deploy-pages@v4
