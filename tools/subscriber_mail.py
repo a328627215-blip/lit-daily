@@ -407,10 +407,12 @@ def main(argv=None) -> int:
         print("缺少 SUBSCRIBER_KEY_PRIVATE，无法解密订阅者 key")
         return 2
 
-    subs = db("email_subscriptions?select=*&enabled=eq.true&order=created_at.asc") or []
+    # 不能只取 enabled=true：确认信要能发出去，否则用户勾了「启用」之前永远收不到确认，
+    # 勾了也可能因为 confirm_sent_at 已写而永远跳过。启用与否只影响内容推送。
+    subs = db("email_subscriptions?select=*&order=created_at.asc") or []
     if args.only:
         subs = [s for s in subs if s["id"] == args.only]
-    print(f"启用中的订阅：{len(subs)} 条")
+    print(f"订阅总数：{len(subs)} 条（含未启用/待确认）")
     if not subs:
         return 0
     if len(subs) > args.max_subs:
@@ -453,6 +455,10 @@ def main(argv=None) -> int:
                 patch_sub(sid, {"confirm_token": token, "confirm_sent_at": datetime.now(timezone.utc).isoformat(),
                                 "last_status": "待确认：确认信已发送"})
                 print("  已发确认信")
+            continue
+
+        if not sub.get("enabled"):
+            print("  已确认但未勾选「启用」，跳过推送")
             continue
 
         if args.confirm_only:
