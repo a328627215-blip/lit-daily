@@ -510,3 +510,232 @@ code { background: #f0f2f5; padding: 1px 5px; border-radius: 4px; font-size: 11p
   font-size: 11.5px;
 }
 .sub-unavailable-tip { margin: 10px 0 0; font-size: 11.5px; }
+
+/* ===================== 台账管理页（manage.html） ===================== */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 14px;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 0;
+}
+.tab {
+  appearance: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background: transparent;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-family: inherit;
+  color: var(--muted);
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tab:hover { color: var(--brand); background: #f8f9fb; }
+.tab.active {
+  color: var(--brand);
+  background: #fff;
+  border-color: var(--line-strong);
+  box-shadow: 0 -2px 0 var(--brand) inset;
+  font-weight: 600;
+}
+.tab-badge {
+  background: #eef0f4;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0 6px;
+  font-size: 10px;
+  font-weight: 600;
+  min-width: 18px;
+  text-align: center;
+}
+.tab.active .tab-badge { background: var(--brand-soft); color: var(--brand); }
+
+.empty-tip {
+  padding: 18px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.empty-tip.span-all { grid-column: 1 / -1; }
+
+.manage-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+}
+.manage-note {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #f8f9fb;
+  border-left: 3px solid var(--line-strong);
+  border-radius: 0 6px 6px 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.manage-note code {
+  background: #eef0f4;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 10.5px;
+}
+.btn.danger { color: var(--red); border-color: #f0d5d5; }
+.btn.danger:hover { background: #fdf2f2; color: var(--red); }
+
+/* 订阅卡片 */
+.sub-list { display: flex; flex-direction: column; gap: 12px; }
+.sub-card {
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fff;
+}
+.sub-card-head { margin-bottom: 10px; }
+.sub-card-title { font-size: 13.5px; font-weight: 650; margin-top: 5px; }
+.sub-card-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.sub-card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: flex-end;
+}
+.sub-card-grid .field { display: flex; flex-direction: column; gap: 4px; min-width: 140px; }
+.sub-card-grid .field > span { font-size: 10.5px; color: var(--muted); letter-spacing: 0.3px; }
+.sub-card-grid .field.wide { flex: 1 1 300px; }
+.sub-card-grid .field input,
+.sub-card-grid .field select,
+.j-add input,
+.j-toolbar input,
+.j-toolbar select {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  font-size: 12px;
+  font-family: inherit;
+}
+.sub-card-grid .field input:focus,
+.sub-card-grid .field select:focus,
+.j-add input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.sub-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-strong);
+}
+.sub-card-actions .hint { font-size: 10.5px; color: var(--muted); }
+
+/* 关键词 chips */
+.sub-kw { flex: 1 1 100%; }
+.kw-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; }
+.kw-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-radius: 999px;
+  padding: 2px 4px 2px 9px;
+  font-size: 11.5px;
+}
+.kw-x {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--brand);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0 3px;
+  border-radius: 999px;
+}
+.kw-x:hover { background: #dde5ff; }
+.kw-empty { font-size: 11px; color: var(--muted); }
+.kw-add { display: flex; gap: 6px; }
+.kw-add input { flex: 1 1 auto; }
+
+/* 期刊列表 */
+.j-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #f8f9fb;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.j-add input { flex: 1 1 260px; min-width: 200px; }
+.j-add .select { flex: 0 0 auto; width: auto; }
+.j-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.j-toolbar input { flex: 1 1 240px; }
+.j-toolbar .select { flex: 0 0 auto; width: auto; }
+.j-list {
+  max-height: 620px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.jrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.jrow:last-child { border-bottom: none; }
+.jrow:hover { background: #fafbfd; }
+.jrow.off { opacity: 0.55; }
+.jrow-main { flex: 1 1 auto; min-width: 0; }
+.jrow-title { font-size: 12.5px; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.jrow-meta { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+.jrow-acts { display: flex; gap: 6px; flex: 0 0 auto; }
+
+/* 数据源卡片 */
+.src-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.src-card {
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.src-card.off { background: #fbfbfc; border-style: dashed; }
+.src-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.src-head strong { font-size: 13px; }
+.src-role { font-size: 11px; color: var(--brand); }
+.src-state { font-size: 11px; color: var(--text); }
+.src-note { font-size: 11px; color: var(--muted); line-height: 1.6; }
+.src-foot { margin-top: auto; padding-top: 6px; }
+.src-foot .switch-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.src-foot .switch-field input { accent-color: var(--brand); width: 14px; height: 14px; cursor: pointer; }
