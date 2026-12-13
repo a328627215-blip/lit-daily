@@ -82,16 +82,67 @@ ZH_MAP = {
     "增材制造": ["additive manufacturing"], "3D打印": ["3D printing"],
     "盾构": ["shield tunnel"], "隧道": ["tunnel"], "抗震": ["seismic"],
     "冲击波": ["shock wave"], "应变率": ["strain rate"], "本构": ["constitutive model"],
+    "超高温陶瓷": ["ultra-high temperature ceramics", "UHTC"],
+    "陶瓷": ["ceramic", "ceramics"], "碳化硅": ["silicon carbide"],
+    "复合材料力学": ["composite mechanics"], "轻量化": ["lightweight"],
+    "机器学习势": ["machine learning potential"], "多尺度": ["multiscale"],
 }
 
 
-def expand_kw(keyword: str) -> list[str]:
+TRANSLATE_PROMPT = (
+    "你是学术检索助手。用户给出一个中文研究关键词，你要把它翻成 1 到 3 个英文检索短语，"
+    "用于 Crossref / OpenAlex 的标题摘要检索。要求：\n"
+    "1. 用该领域国际通用的英文术语，例如 超高温陶瓷 -> ultra-high temperature ceramics。\n"
+    "2. 按常用度排序，第一个是最标准的写法；可再补一个缩写或同义表达。\n"
+    "3. 只输出 JSON 字符串数组，例如 [\"ultra-high temperature ceramics\", \"UHTC\"]，不要任何解释。"
+)
+
+
+def translate_kw(keyword: str, api_key: str, base_url: str, model: str, mock: bool) -> list[str]:
+    """词典外的中文关键词：让订阅者自己的模型给出英文检索词（花他自己的额度）。"""
+    if mock:
+        return []
+    body = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": TRANSLATE_PROMPT},
+            {"role": "user", "content": keyword},
+        ],
+        "temperature": 0,
+    }
+    req = urllib.request.Request(
+        base_url.rstrip("/") + "/chat/completions",
+        data=json.dumps(body).encode(),
+        method="POST",
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json", "User-Agent": UA},
+    )
+    with urllib.request.urlopen(req, timeout=60) as res:
+        payload = json.loads(res.read().decode("utf-8", "replace"))
+    text = (payload.get("choices") or [{}])[0].get("message", {}).get("content", "") or ""
+    text = re.sub(r"^```[a-z]*|```$", "", text.strip(), flags=re.M).strip()
+    m = re.search(r"\[.*?\]", text, re.S)
+    terms = json.loads(m.group(0)) if m else []
+    out = [t.strip() for t in terms if isinstance(t, str) and 2 < len(t.strip()) < 80]
+    if out:
+        print(f"  关键词「{keyword}」词典外，模型译为：{out}")
+    return out[:3]
+
+
+def expand_kw(keyword: str, translate=None) -> list[str]:
     kw = (keyword or "").strip()
     if not kw:
         return []
-    if re.search(r"[\u4e00-\u9fa5]", kw):
-        return list(ZH_MAP.get(kw, []))
-    return [kw]
+    if not re.search(r"[\u4e00-\u9fa5]", kw):
+        return [kw]
+    listed = ZH_MAP.get(kw)
+    if listed:
+        return list(listed)
+    if translate:
+        try:
+            return translate(kw)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  [warn] 关键词「{kw}」翻译失败：{exc}")
+    return []
 
 
 # ---------------------------------------------------------------- 云库 REST
@@ -220,12 +271,13 @@ def fetch_openalex(term: str, since: date) -> list[dict]:
     return out
 
 
-def gather(keywords: list[str], since: date, seen_dois: set[str]) -> tuple[list[dict], list[str]]:
+def gather(keywords: list[str], since: date, seen_dois: set[str],
+           translate=None) -> tuple[list[dict], list[str]]:
     """按关键词抓取并做相关性过滤；返回 (论文, 无法检索的关键词)。"""
     pool: dict[str, dict] = {}
     skipped: list[str] = []
     for kw in keywords[:6]:
-        terms = expand_kw(kw)
+        terms = expand_kw(kw, translate)
         if not terms:
             skipped.append(kw)
             continue
@@ -496,10 +548,11 @@ def main(argv=None) -> int:
         max_items = int(sub.get("max_items") or 8)
 
         seen = load_ledger(sid)
-        items, skipped = gather(kws, since, seen)
+        translate = lambda kw: translate_kw(kw, api_key, base_url, model, args.mock_llm)  # noqa: E731
+        items, skipped = gather(kws, since, seen, translate)
         print(f"  命中 {len(items)} 篇（已扣除台账 {len(seen)} 条）")
         if skipped:
-            print(f"  无法检索的关键词（不在中英映射表里）：{', '.join(skipped)}")
+            print(f"  无法检索的关键词（词典外且翻译失败）：{', '.join(skipped)}")
         if not items:
             if not args.dry_run:
                 note = "今日无新论文" + (f"；跳过词典外关键词 {len(skipped)} 个" if skipped else "")
