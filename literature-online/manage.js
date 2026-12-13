@@ -216,7 +216,7 @@ async function loadAll() {
   setStatus("");
   $("cloudInfo").textContent = state.canWrite
     ? "已连接云端 · 可编辑"
-    : "已连接云端 · 只读模式";
+    : "只读模式 · 数据来自静态快照";
   renderAll();
 }
 
