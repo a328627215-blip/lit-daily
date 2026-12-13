@@ -76,7 +76,7 @@
     <section class="panel subscribe-panel">
       <div class="section-head">
         <h2>邮件订阅</h2>
-        <span class="hint">每天 08:30 把当天的关键词新论文发到邮箱</span>
+        <span class="hint">每天 08:45 把命中你关键词的新论文发到邮箱</span>
       </div>
       <div class="sub-form">
         <label class="field">
@@ -106,6 +106,38 @@
         <button id="subSaveBtn" class="btn primary small" type="button">保存订阅</button>
         <button id="subCancelBtn" class="btn ghost small hidden" type="button">取消订阅</button>
       </div>
+
+      <div class="sub-ai">
+        <div class="sub-ai-head">
+          <strong>AI 摘要额度</strong>
+          <span class="hint">用自己的 key，费用进你自己的账户；不填则不会推送</span>
+        </div>
+        <div class="sub-form">
+          <label class="field">
+            <span>服务商</span>
+            <select id="subLlmProvider" class="select">
+              <option value="deepseek">DeepSeek</option>
+              <option value="openai">OpenAI</option>
+              <option value="moonshot">月之暗面</option>
+              <option value="custom">自定义</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>模型</span>
+            <input id="subLlmModel" type="text" maxlength="60" placeholder="deepseek-chat">
+          </label>
+          <label class="field wide">
+            <span>接口地址</span>
+            <input id="subLlmBase" type="text" maxlength="160" placeholder="https://api.deepseek.com/v1">
+          </label>
+          <label class="field wide">
+            <span>API Key</span>
+            <input id="subLlmKey" type="password" maxlength="200" placeholder="sk-…（留空表示不修改已保存的 key）" autocomplete="off">
+          </label>
+        </div>
+        <div class="sub-key-state" id="subKeyState">尚未保存 API Key</div>
+      </div>
+
       <div id="subStatus" class="sub-status">尚未设置订阅</div>
     </section>
 
