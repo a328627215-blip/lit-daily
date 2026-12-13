@@ -63,6 +63,8 @@ LEDGER_DIR = Path("subscribers/ledger")
 LOOKBACK_DAYS = 3
 PER_KEYWORD = 20
 MAX_SUBS = 25
+# 期刊 ISSN 白名单一轮只读一次，别每个订阅都打一遍云库
+_ISSN_CACHE: list[str] | None = None
 
 # 中文关键词必须先映射成英文检索词，否则 Crossref/OpenAlex 会返回一堆风马牛不相及的结果
 # （实测「超高性能混凝土」直接进 Crossref 会捞到法学教学论文）。
@@ -217,113 +219,167 @@ def is_blocked_doi(doi: str) -> bool:
     return any(d.startswith(p) for p in BLOCKED_DOI_PREFIXES)
 
 
-def fetch_crossref(term: str, since: date) -> list[dict]:
-    params = {
-        "query.bibliographic": term,
+# 订阅者勾了「只在我接入的期刊里搜」时，把期刊 ISSN 白名单拼进检索条件。
+# 两个来源都支持，但一次能塞多少个不一样：Crossref 90 个稳妥（URL 约 1.9 KB），
+# OpenAlex 超过 ~50 个就开始 SSL 握手超时（实测 45 个 1.7 s，60 个 26 s 后失败），
+# 所以分块发请求，块内是 OR 关系，块间结果合并去重。
+ISSN_CHUNK = 30
+
+
+def normalize_issn(v: str) -> str:
+    """统一成不带连字符的大写形式，便于比较（X 校验位要保留）。"""
+    return re.sub(r"[^0-9X]", "", (v or "").upper())
+
+
+def _chunked(seq: list[str], n: int):
+    for i in range(0, len(seq), n):
+        yield seq[i:i + n]
+
+
+def enabled_issns() -> list[str]:
+    """取「已启用期刊」的 ISSN 白名单；云库读不到时回落到仓库里的 journals.json 快照。"""
+    out: list[str] = []
+    try:
+        rows = db("custom_journals?select=issn&enabled=eq.true") or []
+        out = [r.get("issn") for r in rows if (r.get("issn") or "").strip()]
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [warn] 读云库期刊清单失败（{exc}），改用 journals.json 快照")
+    if not out:
+        for p in (Path("literature-online/journals.json"), Path("journals.json")):
+            if p.exists():
+                try:
+                    snap = json.loads(p.read_text(encoding="utf-8"))
+                    out = [j.get("issn") for j in snap.get("journals", [])
+                           if j.get("enabled", True) and (j.get("issn") or "").strip()]
+                    break
+                except Exception:  # noqa: BLE001
+                    continue
+    return list(dict.fromkeys(normalize_issn(x) for x in out if normalize_issn(x)))
+
+
+def fetch_crossref(term: str, since: date, issns: list[str] | None = None) -> list[dict]:
+    """issns 非空 = 只在这些刊里搜（订阅勾了「限定期刊」）。"""
+    base_filter = (
         # from-created-date = DOI 记录首次入库时间；原来的 from-index-date 是"最近被重新索引"，
         # 老论文被重新收割时同样会命中（实测 3 天窗口里混进 2013 年的文章），等于没有时间窗。
         # type:journal-article 挡掉数据集、书章、整本书。
-        "filter": f"from-created-date:{since.isoformat()},type:journal-article",
-        "rows": str(PER_KEYWORD),
-        "select": "DOI,title,container-title,published,issued,abstract,author,URL,type",
-        "sort": "score",
-        "order": "desc",
-    }
-    if CROSSREF_MAILTO:
-        params["mailto"] = CROSSREF_MAILTO
-    url = "https://api.crossref.org/works?" + urllib.parse.urlencode(params)
-    out = []
-    try:
-        for it in _get_json(url).get("message", {}).get("items", []):
-            doi = (it.get("DOI") or "").strip()
-            if not doi:
-                continue
-            if (it.get("type") or "journal-article") != "journal-article":
-                continue
-            if is_blocked_doi(doi):
-                continue
-            parts = (it.get("published") or it.get("issued") or {}).get("date-parts") or [[]]
-            dp = parts[0] if parts else []
-            pub = date(int(dp[0]), int(dp[1]) if len(dp) > 1 else 1, int(dp[2]) if len(dp) > 2 else 1) if dp else None
-            authors = []
-            for a in it.get("author") or []:
-                name = " ".join(x for x in [a.get("given"), a.get("family")] if x).strip()
-                if name:
-                    authors.append(name)
-            out.append({
-                "doi": doi,
-                "title": _strip_tags((it.get("title") or [""])[0]),
-                "journal": (it.get("container-title") or [""])[0],
-                "date": pub.isoformat() if pub else "",
-                "abstract": _strip_tags(it.get("abstract") or ""),
-                "authors": authors[:8],
-                "url": it.get("URL") or f"https://doi.org/{doi}",
-                "source": "Crossref",
-                "term": term,
-            })
-    except Exception as exc:  # noqa: BLE001
-        print(f"  [warn] Crossref「{term}」失败：{exc}")
+        f"from-created-date:{since.isoformat()},type:journal-article"
+    )
+    chunks = list(_chunked(issns, ISSN_CHUNK)) if issns else [[]]
+    out: list[dict] = []
+    for chunk in chunks:
+        params = {
+            "query.bibliographic": term,
+            "filter": base_filter + "".join(f",issn:{i}" for i in chunk),
+            "rows": str(PER_KEYWORD),
+            "select": "DOI,title,container-title,ISSN,published,issued,abstract,author,URL,type",
+            "sort": "score",
+            "order": "desc",
+        }
+        if CROSSREF_MAILTO:
+            params["mailto"] = CROSSREF_MAILTO
+        url = "https://api.crossref.org/works?" + urllib.parse.urlencode(params)
+        try:
+            for it in _get_json(url).get("message", {}).get("items", []):
+                doi = (it.get("DOI") or "").strip()
+                if not doi:
+                    continue
+                if (it.get("type") or "journal-article") != "journal-article":
+                    continue
+                if is_blocked_doi(doi):
+                    continue
+                parts = (it.get("published") or it.get("issued") or {}).get("date-parts") or [[]]
+                dp = parts[0] if parts else []
+                pub = date(int(dp[0]), int(dp[1]) if len(dp) > 1 else 1, int(dp[2]) if len(dp) > 2 else 1) if dp else None
+                authors = []
+                for a in it.get("author") or []:
+                    name = " ".join(x for x in [a.get("given"), a.get("family")] if x).strip()
+                    if name:
+                        authors.append(name)
+                out.append({
+                    "doi": doi,
+                    "title": _strip_tags((it.get("title") or [""])[0]),
+                    "journal": (it.get("container-title") or [""])[0],
+                    "date": pub.isoformat() if pub else "",
+                    "abstract": _strip_tags(it.get("abstract") or ""),
+                    "authors": authors[:8],
+                    "issns": [normalize_issn(x) for x in (it.get("ISSN") or [])],
+                    "url": it.get("URL") or f"https://doi.org/{doi}",
+                    "source": "Crossref",
+                    "term": term,
+                })
+        except Exception as exc:  # noqa: BLE001
+            print(f"  [warn] Crossref「{term}」失败：{exc}")
     return out
 
 
-def fetch_openalex(term: str, since: date) -> list[dict]:
-    params = {
-        "search": term,
-        # 只要期刊论文：type:article 挡掉 dataset/book，source.type:journal 挡掉 Zenodo/机构仓库预印本
-        "filter": (
-            f"from_publication_date:{since.isoformat()},type:article,"
-            "primary_location.source.type:journal"
-        ),
-        "per-page": str(PER_KEYWORD),
-        "sort": "relevance_score:desc",
-    }
-    if CROSSREF_MAILTO:
-        params["mailto"] = CROSSREF_MAILTO
-    if OPENALEX_KEY:
-        params["api_key"] = OPENALEX_KEY
-    url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
-    out = []
-    try:
-        for it in _get_json(url).get("results", []):
-            doi = (it.get("doi") or "").replace("https://doi.org/", "").strip()
-            if not doi:
-                continue
-            if is_blocked_doi(doi):
-                continue
-            src_type = (((it.get("primary_location") or {}).get("source") or {}).get("type") or "")
-            if src_type not in ("journal", ""):
-                continue
-            inv = it.get("abstract_inverted_index") or {}
-            words: list[tuple[int, str]] = []
-            for w, positions in inv.items():
-                for p in positions:
-                    words.append((p, w))
-            abstract = " ".join(w for _, w in sorted(words))
-            loc = it.get("primary_location") or {}
-            src = loc.get("source") or {}
-            out.append({
-                "doi": doi,
-                "title": _strip_tags(it.get("title") or ""),
-                "journal": src.get("display_name") or "",
-                "date": it.get("publication_date") or "",
-                "abstract": _strip_tags(abstract),
-                "authors": [a.get("author", {}).get("display_name", "") for a in (it.get("authorships") or [])][:8],
-                "url": f"https://doi.org/{doi}",
-                "source": "OpenAlex",
-                "term": term,
-            })
-    except Exception as exc:  # noqa: BLE001
-        print(f"  [warn] OpenAlex「{term}」失败：{exc}")
+def fetch_openalex(term: str, since: date, issns: list[str] | None = None) -> list[dict]:
+    base_filter = (
+        f"from_publication_date:{since.isoformat()},type:article,"
+        "primary_location.source.type:journal"
+    )
+    chunks = list(_chunked(issns, ISSN_CHUNK)) if issns else [[]]
+    out: list[dict] = []
+    for chunk in chunks:
+        params = {
+            "search": term,
+            # 只要期刊论文：type:article 挡掉 dataset/book，source.type:journal 挡掉 Zenodo/机构仓库预印本
+            "filter": base_filter + (
+                ",primary_location.source.issn:" + "|".join(chunk) if chunk else ""
+            ),
+            "per-page": str(PER_KEYWORD),
+            "sort": "relevance_score:desc",
+        }
+        if CROSSREF_MAILTO:
+            params["mailto"] = CROSSREF_MAILTO
+        if OPENALEX_KEY:
+            params["api_key"] = OPENALEX_KEY
+        url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
+        try:
+            for it in _get_json(url).get("results", []):
+                doi = (it.get("doi") or "").replace("https://doi.org/", "").strip()
+                if not doi:
+                    continue
+                if is_blocked_doi(doi):
+                    continue
+                src_type = (((it.get("primary_location") or {}).get("source") or {}).get("type") or "")
+                if src_type not in ("journal", ""):
+                    continue
+                inv = it.get("abstract_inverted_index") or {}
+                words: list[tuple[int, str]] = []
+                for w, positions in inv.items():
+                    for p in positions:
+                        words.append((p, w))
+                abstract = " ".join(w for _, w in sorted(words))
+                loc = it.get("primary_location") or {}
+                src = loc.get("source") or {}
+                out.append({
+                    "doi": doi,
+                    "title": _strip_tags(it.get("title") or ""),
+                    "journal": src.get("display_name") or "",
+                    "date": it.get("publication_date") or "",
+                    "abstract": _strip_tags(abstract),
+                    "authors": [a.get("author", {}).get("display_name", "") for a in (it.get("authorships") or [])][:8],
+                    "issns": [normalize_issn(x) for x in (src.get("issn") or [])],
+                    "url": f"https://doi.org/{doi}",
+                    "source": "OpenAlex",
+                    "term": term,
+                })
+        except Exception as exc:  # noqa: BLE001
+            print(f"  [warn] OpenAlex「{term}」失败：{exc}")
     return out
 
 
 def gather(keywords: list[str], since: date, seen_dois: set[str],
-           translate=None, sources=None) -> tuple[list[dict], list[str]]:
+           translate=None, sources=None, issns: list[str] | None = None) -> tuple[list[dict], list[str]]:
     """按关键词抓取并做相关性过滤；返回 (论文, 无法检索的关键词)。
 
     sources 来自订阅行里用户自己勾的检索源（"数据源"页），默认两者都用。
+    issns 非空 = 订阅勾了「只在我接入的期刊里搜」；每个检索词会按 ISSN 分块查询，
+    再用返回结果自带的 ISSN 复核一次（后端过滤语义若变，这里能兜住）。
     """
     use = set(sources or ["crossref", "openalex"])
+    allow = set(issns or [])
     pool: dict[str, dict] = {}
     skipped: list[str] = []
     for kw in keywords[:6]:
@@ -334,14 +390,16 @@ def gather(keywords: list[str], since: date, seen_dois: set[str],
         for term in terms:
             batch = []
             if "crossref" in use:
-                batch += fetch_crossref(term, since)
+                batch += fetch_crossref(term, since, issns)
             if "openalex" in use:
-                batch += fetch_openalex(term, since)
+                batch += fetch_openalex(term, since, issns)
             for item in batch:
                 key = item["doi"].lower()
                 if is_blocked_doi(key):
                     continue
                 if key in pool or key in seen_dois:
+                    continue
+                if allow and not (allow & set(item.get("issns") or [])):
                     continue
                 # 相关性闸门：检索词必须真的出现在标题或摘要里，否则不进邮件。
                 hay = (item["title"] + " " + item["abstract"]).lower()
@@ -422,7 +480,9 @@ def render_html(sub: dict, items: list[dict], summaries: list[str]) -> str:
         '<table cellpadding="0" cellspacing="0" width="680" style="width:100%;max-width:680px;border-collapse:collapse;'
         'background:#fff;border:1px solid #E3E8EE">'
         '<tr><td style="padding:26px 26px 8px">'
-        f'<div style="font-size:11.5px;color:#6b7280">关键词：{html.escape("、".join(sub["keywords"]))} · {date.today().isoformat()}</div>'
+        f'<div style="font-size:11.5px;color:#6b7280">关键词：{html.escape("、".join(sub["keywords"]))} · {date.today().isoformat()}'
+        + ('　·　检索范围：仅限我接入的期刊' if sub.get("restrict_journals") else '')
+        + '</div>'
         '<h2 style="margin:6px 0 4px;font-size:20px;color:#111827">今日命中 ' + str(len(items)) + ' 篇新论文</h2>'
         '<div style="font-size:12px;color:#6b7280;margin-bottom:18px">'
         '首作者单位、全文 PDF 请点 DOI 到出版页查看；本信由你自己的 AI 额度生成中文解读。</div>'
@@ -609,7 +669,18 @@ def main(argv=None) -> int:
         srcs = sub.get("sources") if isinstance(sub.get("sources"), list) and sub.get("sources") else None
         if srcs:
             print(f"  检索源：{', '.join(srcs)}")
-        items, skipped = gather(kws, since, seen, translate, srcs)
+        restrict = bool(sub.get("restrict_journals"))
+        restrict_issns = None
+        if restrict:
+            global _ISSN_CACHE
+            if _ISSN_CACHE is None:
+                _ISSN_CACHE = enabled_issns()
+            restrict_issns = _ISSN_CACHE or None
+            if restrict_issns:
+                print(f"  检索范围：只在我接入的 {len(restrict_issns)} 本期刊内")
+            else:
+                print("  [warn] 勾了「限定期刊」但期刊清单为空，本轮退回全库检索")
+        items, skipped = gather(kws, since, seen, translate, srcs, restrict_issns)
         print(f"  命中 {len(items)} 篇（已扣除台账 {len(seen)} 条）")
         if skipped:
             print(f"  无法检索的关键词（词典外且翻译失败）：{', '.join(skipped)}")
