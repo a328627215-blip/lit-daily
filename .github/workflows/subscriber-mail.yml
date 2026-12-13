@@ -4,6 +4,8 @@ on:
   schedule:
     # UTC 00:45 = 北京时间 08:45，比主流程晚 15 分钟，错开 SMTP 与 Crossref
     - cron: "45 0 * * *"
+    # 每 3 小时只补发确认信：新订阅不该等一整天才能确认
+    - cron: "15 */3 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -66,6 +68,9 @@ jobs:
           fi
           if [ "${{ github.event.inputs.mock_llm }}" = "true" ]; then
             EXTRA="$EXTRA --mock-llm"
+          fi
+          if [ "${{ github.event.schedule }}" = "15 */3 * * *" ]; then
+            EXTRA="$EXTRA --confirm-only"
           fi
           if [ -n "${{ github.event.inputs.only }}" ]; then
             EXTRA="$EXTRA --only ${{ github.event.inputs.only }}"
