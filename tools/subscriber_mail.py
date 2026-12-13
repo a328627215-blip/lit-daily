@@ -518,6 +518,69 @@ def gather(keywords: list[str], since: date, seen_dois: set[str],
 # ---------------------------------------------------------------- 事后补字段
 AFFIL_CHUNK = 25  # 一次按 DOI 批量查多少篇（再多 URL 会过长）
 CROSSREF_AFFIL_MAX = 6  # 第二层逐篇问 Crossref 的上限，防止拖慢推送
+INFER_MAX = 4          # 第三层同作者推断最多做几篇
+INFER_MIN_SHARED = 2   # 至少共享几位作者才采信（防同名不同人）
+
+
+def _name_tokens(name: str) -> set[str]:
+    """把作者名拆成 token 集合。
+
+    不用「只取姓氏」——印度/中文作者在不同出版商那里常把姓和名颠倒，
+    「SEETHAPATHI MAHALINGAM」和「Mahalingam Seethapathi」是同一人，
+    只比最后一个词会判成两个不同的人。改成 token 相交即视为同一人。
+    """
+    parts = re.sub(r"[^A-Za-z\u4e00-\u9fff ]", " ", name or "").split()
+    return {p.lower() for p in parts if len(p) >= 3}
+
+
+def _shared_authors(mine: list[set[str]], theirs: list[set[str]]) -> int:
+    """我方有几位作者能在对方名单里找到（任一个 token 相交即算同一人）。"""
+    return sum(1 for m in mine if m and any(m & t for t in theirs))
+
+
+def infer_affiliations(items: list[dict]) -> None:
+    """第三层：用同组作者在其他论文里挂的单位回推。
+
+    只在「同一批作者至少 2 人同现」时采信，结果写入 affil_inferred（来源 DOI），
+    邮件里以「≈ …（据作者其他论文推断）」呈现 —— 它是推断，不是这篇论文的原标注。
+    """
+    for it in [x for x in items if not x.get("affil")][:INFER_MAX]:
+        authors = it.get("authors") or []
+        mine = [m for m in (_name_tokens(a) for a in authors) if m]
+        if len(mine) < INFER_MIN_SHARED:
+            continue
+        params = {"query.author": authors[0], "rows": "20",
+                  "select": "DOI,author,container-title"}
+        if CROSSREF_MAILTO:
+            params["mailto"] = CROSSREF_MAILTO
+        try:
+            url = "https://api.crossref.org/works?" + urllib.parse.urlencode(params)
+            for w in _get_json(url, timeout=25).get("message", {}).get("items", []):
+                if (w.get("DOI") or "").lower() == it["doi"].lower():
+                    continue
+                theirs = []
+                for a in w.get("author") or []:
+                    name = " ".join(x for x in [a.get("given"), a.get("family")] if x).strip()
+                    if name:
+                        theirs.append((name, a.get("affiliation") or []))
+                if _shared_authors(mine, [_name_tokens(n) for n, _ in theirs]) < INFER_MIN_SHARED:
+                    continue
+                for name, affs in theirs:
+                    if not any(_name_tokens(name) & m for m in mine):
+                        continue
+                    for af in affs:
+                        got = _strip_tags(af.get("name") or "").strip()
+                        if got:
+                            it["affil"] = got
+                            it["affil_inferred"] = (w.get("DOI") or "").lower()
+                            break
+                    if it.get("affil"):
+                        break
+                if it.get("affil"):
+                    break
+        except Exception as exc:  # noqa: BLE001
+            print(f"  [warn] 同作者推断单位失败 {it['doi']}：{exc}")
+        time.sleep(0.2)
 
 
 def fill_missing(items: list[dict]) -> None:
@@ -579,6 +642,9 @@ def fill_missing(items: list[dict]) -> None:
             print(f"  [warn] Crossref 补单位失败 {it['doi']}：{exc}")
         time.sleep(0.2)
 
+    # 第三层：前两层都空，才做同作者推断（带 ≈ 标记，见 infer_affiliations）
+    infer_affiliations(items)
+
 
 # ---------------------------------------------------------------- AI 摘要
 SUMMARY_PROMPT = (
@@ -629,9 +695,13 @@ def render_html(sub: dict, items: list[dict], summaries: list[str],
         )
         authors = ", ".join(it["authors"][:4]) + ("…" if len(it["authors"]) > 4 else "")
         affil = " ".join((it.get("affil") or "").split())
+        if affil:
+            cap = 60 if it.get("affil_inferred") else 88
+            core = affil[:cap] + ("…" if len(affil) > cap else "")
+            affil = f"≈ {core}（据作者其他论文推断）" if it.get("affil_inferred") else core
         affil_html = (
             f'<div style="font-size:11px;color:#9ca3af;margin-top:3px">'
-            f'{html.escape(affil[:88])}{"…" if len(affil) > 88 else ""}</div>'
+            f'{html.escape(affil)}</div>'
             if affil else ""
         )
         en = " ".join((it.get("abstract") or "").split())
@@ -670,8 +740,8 @@ def render_html(sub: dict, items: list[dict], summaries: list[str],
         + '</div>'
         '<h2 style="margin:6px 0 4px;font-size:20px;color:#111827">今日命中 ' + str(len(items)) + ' 篇新论文</h2>'
         '<div style="font-size:12px;color:#6b7280;margin-bottom:18px">'
-        '单位取自 OpenAlex，查不到就省略；全文 PDF 请点 DOI 到出版页查看。'
-        '本信由你自己的 AI 额度生成中文解读。</div>'
+        '单位取自 OpenAlex / Crossref；标 ≈ 的是按同组作者其他论文推断，非本文明注。'
+        '全文 PDF 请点 DOI 到出版页查看。本信由你自己的 AI 额度生成中文解读。</div>'
         + "".join(rows) +
         '<div style="margin-top:22px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:11.5px;color:#9ca3af">'
         f'不想再收：<a href="{html.escape(unsub)}" style="color:#9ca3af">一键退订</a>'
