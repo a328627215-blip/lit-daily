@@ -784,6 +784,9 @@ def openalex_doi_url(doi: str) -> str:
     params = {"filter": f"doi:{doi}", "per-page": "1"}
     if CROSSREF_MAILTO:
         params["mailto"] = CROSSREF_MAILTO
+    # 摘要补全也走 OpenAlex：不带 key 会 429，整批 38 篇摘要就补不回来。
+    if OPENALEX_API_KEY:
+        params["api_key"] = OPENALEX_API_KEY
     return "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
 
 
