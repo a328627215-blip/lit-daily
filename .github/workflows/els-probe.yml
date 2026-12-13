@@ -1,0 +1,32 @@
+name: Elsevier 探针（临时）
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 带 key 请求 ScienceDirect 摘要接口
+        env:
+          ELSEVIER_API_KEY: ${{ secrets.ELSEVIER_API_KEY }}
+        run: |
+          set +e
+          echo "key length: ${#ELSEVIER_API_KEY}"
+          echo "key head: ${ELSEVIER_API_KEY:0:4}...${ELSEVIER_API_KEY: -2}"
+          for ep in article abstract; do
+            echo "== $ep =="
+            code=$(curl -sS -o body.json -w "%{http_code}" --max-time 30 \
+              -H "X-ELS-APIKey: $ELSEVIER_API_KEY" \
+              -H "Accept: application/json" \
+              "https://api.elsevier.com/content/$ep/doi/10.1016/j.compstruct.2026.121204")
+            echo "HTTP $code"
+            head -c 500 body.json; echo
+          done
+          echo "== 带 apiKey 查询参数 =="
+          code=$(curl -sS -o body2.json -w "%{http_code}" --max-time 30 \
+            -H "Accept: application/json" \
+            "https://api.elsevier.com/content/article/doi/10.1016/j.compstruct.2026.121204?apiKey=$ELSEVIER_API_KEY")
+          echo "HTTP $code"
+          head -c 300 body2.json; echo
