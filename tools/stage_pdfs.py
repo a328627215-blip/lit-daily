@@ -38,6 +38,11 @@ import els_pdf as EP  # noqa: E402
 
 REPO = os.environ.get("ATTACH_REPO", "a328627215-blip/lit-daily-attachments")
 TOKEN = os.environ.get("ATTACH_TOKEN", "").strip()
+if not TOKEN:
+    # 定时任务里不方便带环境变量，允许把 token 放在用户目录（不进仓库）
+    _tf = Path(os.environ.get("USERPROFILE") or Path.home()) / ".lit-daily" / "attach_token"
+    if _tf.exists():
+        TOKEN = _tf.read_text(encoding="utf-8").strip()
 API = "https://api.github.com"
 ELSEVIER_KEY = os.environ.get("ELSEVIER_API_KEY", "").strip()
 KEEP_DAYS = 7
@@ -198,7 +203,10 @@ def run(args) -> int:
             continue
         if name in existing:
             print("  已存在，复用", name)
-            manifest["items"][doi] = {"asset": name, "reused": True}
+            size = next((a.get("size") or 0 for a in rel["assets"] if a["name"] == name), 0)
+            total += size / 1048576
+            manifest["items"][doi] = {"asset": name, "bytes": size, "reused": True,
+                                      "title": t.get("title") or ""}
             continue
         print("  生成", doi, flush=True)
         pdf = out_dir / name
@@ -230,9 +238,14 @@ def run(args) -> int:
         mpath = out_dir / "manifest.json"
         mpath.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
         try:
-            up = rel["upload_url"].split("{")[0] + "?name=manifest.json"
+            fresh = get_release(today) or rel
+            for a in [x for x in (fresh.get("assets") or []) if x["name"] == "manifest.json"]:
+                gh("/repos/%s/releases/assets/%s" % (REPO, a["id"]), "DELETE")
+            up = fresh["upload_url"].split("{")[0] + "?name=manifest.json"
             code, _ = gh(up, "POST", raw=mpath.read_bytes(), ctype="application/json")
             print("\nmanifest 上传 %s，附件 %d 个，合计 %.1f MB" % (code, len(manifest["items"]), total))
+            if code not in (200, 201):
+                return 1
         except Exception as exc:  # noqa: BLE001
             print("manifest 上传失败：%s" % exc)
             return 1
