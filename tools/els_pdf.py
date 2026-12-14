@@ -102,6 +102,104 @@ def _children(parent, name: str) -> list:
     return [e for e in parent if _local(e) == name]
 
 
+# ---------------------------------------------------------------- 插图
+FIG_CDN = "https://ars.els-cdn.com/content/image/1-s2.0-%s-%s_lrg.jpg"
+FIG_MAX_W = 1180
+FIG_QUALITY = 82
+_FIG_CACHE: dict[str, bytes] = {}
+
+
+def _figure_bytes(href: str) -> bytes:
+    """href 形如 pii:S0143974X26006413/gr1 → 从 Elsevier CDN 取大图（无需 API Key）。
+
+    图注/坐标轴字号小，多用「标准图」会糊，优先 _lrg 并在本机降采样压体积。
+    """
+    if not href or "/" not in href:
+        return b""
+    if href in _FIG_CACHE:
+        return _FIG_CACHE[href]
+    pii, loc = href.split("/", 1)
+    pii = pii.split(":")[-1].replace("-", "").replace("(", "").replace(")", "")
+    url = FIG_CDN % (pii, loc)
+    blob = b""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with _OPENER.open(req, timeout=40) as r:
+            blob = r.read()
+    except Exception as exc:  # noqa: BLE001
+        print("  [warn] 取图失败 %s：%s" % (loc, exc))
+    if blob[:2] == b"\xff\xd8":
+        blob = _shrink(blob)
+    _FIG_CACHE[href] = blob
+    return blob
+
+
+def _shrink(blob: bytes) -> bytes:
+    """按宽度降到 1180px、JPEG q82：原件常 300–800KB，26 张就是十几 MB。"""
+    try:
+        import io
+
+        from PIL import Image
+
+        im = Image.open(io.BytesIO(blob)).convert("RGB")
+        if im.width > FIG_MAX_W:
+            h = int(im.height * FIG_MAX_W / im.width)
+            im = im.resize((FIG_MAX_W, h), Image.LANCZOS)
+        out = io.BytesIO()
+        im.save(out, "JPEG", quality=FIG_QUALITY, optimize=True)
+        small = out.getvalue()
+        return small if len(small) < len(blob) else blob
+    except Exception:  # noqa: BLE001
+        return blob
+
+
+def _figure_html(label: str, caption: str, href: str) -> str:
+    blob = _figure_bytes(href)
+    if not blob:
+        return ('<div class="fig"><div class="fcap"><b>%s</b> %s'
+                '<br><span class="fna">（图片未能取回，原文见 doi）</span></div></div>'
+                % (html.escape(label), html.escape(caption)))
+    import base64
+    return ('<div class="fig"><img src="data:image/jpeg;base64,%s">'
+            '<div class="fcap"><b>%s</b> %s</div></div>'
+            % (base64.b64encode(blob).decode(), html.escape(label), html.escape(caption)))
+
+
+
+def _walk_blocks(sec):
+    """按文档顺序取本节自己的段落与插图（不进入子 section，子节单独处理）。
+
+    返回 ("p", 正文, "") 或 ("fig", 标签\\x00 图注, 图片 href)。
+    """
+    for child in sec:
+        name = _local(child)
+        if name == "para":
+            txt = _flat(child)
+            if txt:
+                yield ("p", txt, "")
+        elif name == "figure":
+            yield _figure_block(child)
+        elif name == "floats":
+            for fig in child.iter(CE + "figure"):
+                yield _figure_block(fig)
+
+
+def _figure_block(fig):
+    lab_el = _child(fig, "label")
+    label = _flat(lab_el) if lab_el is not None else ""
+    cap_el = _child(fig, "caption")
+    caption = _flat(cap_el) if cap_el is not None else ""
+    href = ""
+    for link in fig.iter(CE + "link"):
+        loc = link.get("locator") or ""
+        if loc.startswith("gr"):
+            href = link.get("{http://www.w3.org/1999/xlink}href") or ""
+            if not href:
+                href = ""
+            break
+    return ("fig", (label or "图") + "\x00" + caption, href)
+
+
 def xml_to_html(raw: bytes) -> tuple[str, dict]:
     import xml.etree.ElementTree as ET
 
@@ -125,27 +223,61 @@ def xml_to_html(raw: bytes) -> tuple[str, dict]:
     authors = [_flat(c) for c in _children(core, "creator")] if core is not None else []
 
     pmap = {c: p for p in root.iter() for c in p}
+    # Elsevier 把插图全塞在 article 级的 <ce:floats> 里，不在正文段落间。
+    # 于是按「首次被正文引用」插到对应段落后面；从没被引用的放到文末。
+    pending: dict[int, tuple] = {}
+    order: list[tuple] = []
+    for fig in root.iter(CE + "figure"):
+        blk = _figure_block(fig)
+        m = re.search(r"(\d+)", blk[1].split("\x00")[0])
+        n = int(m.group(1)) if m else None
+        if n is not None and n not in pending:
+            pending[n] = blk
+            order.append((n, blk))
+    fig_ref = re.compile(r"Fig(?:ure)?s?\.?\s*(\d+)", re.I)
+
+    blocks_of = lambda sec: [b for b in _walk_blocks(sec)]
     sections: list = []
     for sec in root.iter(CE + "section"):
         head_el = _child(sec, "section-title")
         head = _flat(head_el) if head_el is not None else ""
-        paras = [_flat(p) for p in _children(sec, "para")]
-        if not paras and not head:
+        blocks = blocks_of(sec)
+        if not blocks and not head:
             continue
         depth, cur = 1, pmap.get(sec)
         while cur is not None:
             if cur.tag == CE + "section":
                 depth += 1
             cur = pmap.get(cur)
-        sections.append((depth, head, [p for p in paras if p]))
+        sections.append((depth, head, blocks))
 
     body_html: list[str] = []
-    for depth, head, paras in sections:
+    placed: set[int] = set()
+
+    def emit_figs(nums) -> None:
+        for n in nums:
+            blk = pending.get(n)
+            if blk is None or n in placed:
+                continue
+            placed.add(n)
+            label, _, caption = blk[1].partition("\x00")
+            body_html.append(_figure_html(label, caption, blk[2]))
+
+    for depth, head, blocks in sections:
         if head:
             lvl = "h2" if depth <= 1 else "h3"
             body_html.append("<%s>%s</%s>" % (lvl, html.escape(head), lvl))
-        for p in paras:
-            body_html.append("<p>%s</p>" % html.escape(p))
+        for kind, text, href in blocks:
+            if kind == "p":
+                body_html.append("<p>%s</p>" % html.escape(text))
+                emit_figs(int(x) for x in fig_ref.findall(text) if x.isdigit())
+            else:
+                label, _, caption = text.partition("\x00")
+                body_html.append(_figure_html(label, caption, href))
+    rest = [n for n, _ in order if n not in placed]
+    if rest:
+        body_html.append("<h2>附：正文未引用的图</h2>")
+        emit_figs(rest)
 
     doc = """<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
 <style>
@@ -158,6 +290,10 @@ p {{ margin: 0 0 7px; text-align: justify; }}
 .meta {{ font-size: 9pt; color: #555; margin-bottom: 4px; }}
 .abs {{ background: #f4f4f4; padding: 10px 12px; margin: 10px 0 16px; font-size: 9.8pt; }}
 .note {{ margin-top: 26px; font-size: 8.5pt; color: #777; border-top: 1px solid #ccc; padding-top: 8px; }}
+.fig {{ margin: 12px 0 14px; page-break-inside: avoid; text-align: center; }}
+.fig img {{ max-width: 100%; border: 1px solid #ddd; }}
+.fcap {{ font-size: 9pt; color: #333; text-align: left; margin-top: 5px; line-height: 1.5; }}
+.fna {{ color: #999; }}
 </style></head><body>
 <h1>{title}</h1>
 <div class="meta">{journal} · {doi}</div>
@@ -175,8 +311,9 @@ p {{ margin: 0 0 7px; text-align: justify; }}
     )
     meta = {"title": title, "journal": journal, "doi": doi, "authors": authors[:12],
             "sections": len(sections),
-            "paras": sum(len(p) for _, _, p in sections),
-            "chars": sum(len(x) for _, _, p in sections for x in p)}
+            "paras": sum(1 for _, _, bl in sections for k, _, _ in bl if k == "p"),
+            "figs": len(placed), "figs_total": len(order),
+            "chars": sum(len(t) for _, _, bl in sections for k, t, _ in bl if k == "p")}
     return doc, meta
 
 
