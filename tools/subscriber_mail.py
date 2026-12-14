@@ -1615,7 +1615,7 @@ def main(argv=None) -> int:
         # 按订阅自己的发送时刻发信（cron 每 15 分钟一轮，这里决定这轮是否轮到它）
         due, why = schedule_state(sub)
         print(f"  {why}")
-        if not due and not (args.force or test_to):
+        if not due and not (args.force or test_to or args.stats_only):
             continue
 
         if not sub.get("llm_key_enc"):
