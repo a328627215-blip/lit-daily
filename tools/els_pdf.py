@@ -394,6 +394,12 @@ def build(doi: str, out_path: Path, api_key: str) -> dict:
         if pages >= 2:
             res["note_pdf"] = "官方 PDF %.1f MB，超过 %.0f MB 上限，改用 XML 排版" % (size_mb, NATIVE_MAX_MB)
             print("  [info] 官方 PDF %.1f MB 偏大，改走 XML 排版（图已降采样）" % size_mb)
+        else:
+            # 2026-12-15 实测：同一条 Key 下，Applied Mathematical Modelling 能拿 20 MB 全文，
+            # Composite Structures 却只回 1 页（X-ELS-Status: not entitled to resource）
+            # ⇒ 权限是「按刊」授权，不是全局开关。这里必须留痕，否则看起来像代码没走对。
+            res["note_pdf"] = "官方 PDF 只给 %d 页（该刊不在机构授权范围内）" % pages
+            print("  [info] 官方 PDF 只有 %d 页，属按刊未授权，改走 XML 全文" % pages)
     except Exception as exc:  # noqa: BLE001
         res["note_pdf"] = str(exc)
 
