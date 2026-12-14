@@ -174,14 +174,15 @@ def run(args) -> int:
 
     today = SM.biz_today().isoformat()
     if args.dois:
-        targets = [{"doi": d.strip().lower(), "title": "", "journal": "", "date": "", "sid": ""}
-                   for d in args.dois.split(",") if d.strip()]
+        sel = [{"doi": d.strip().lower(), "title": "", "journal": "", "date": "", "sid": ""}
+               for d in args.dois.split(",") if d.strip()]
     else:
         print("按订阅关键词选题（回看 %d 天）" % SM.LOOKBACK_DAYS)
-        targets = pick_from_subs(args.top)
+        sel = pick_from_subs(args.abs_top)
 
-    targets = [t for t in targets if t["doi"].startswith("10.1016/") or args.include_non_elsevier]
-    print("\n待生成 %d 篇（Elsevier）" % len(targets))
+    # PDF 只给前几篇（邮箱体积），摘要尽量全给（几十 KB 而已）
+    targets = [t for t in sel if t["doi"].startswith("10.1016/") or args.include_non_elsevier][:args.top]
+    print("\n待生成 %d 篇（Elsevier）｜摘要目标 %d 篇" % (len(targets), len(sel)))
     if args.dry_run:
         for t in targets:
             print("  [dry]", t["doi"], "|", (t["title"] or "")[:60])
@@ -234,6 +235,26 @@ def run(args) -> int:
                                   "journal": info["meta"].get("journal", t.get("journal") or "")}
         print("    完成 %.1f MB（%s）" % (size_mb, info["mode"]))
 
+    # 摘要随包上云：云端对 Elsevier 一律 403、对 Semantic Scholar 常 429，
+    # 本机（住宅网）这两个源都通，所以摘要在本机取，云端只负责拼进邮件。
+    try:
+        abs_items = [{"doi": t["doi"], "abstract": ""} for t in sel]
+        print("\n补摘要（本机）…")
+        SM.fill_abstracts(abs_items, els_cap=len(abs_items))
+        got = {it["doi"]: it["abstract"] for it in abs_items if (it.get("abstract") or "").strip()}
+        apath = out_dir / "abstracts.json"
+        apath.write_text(json.dumps(
+            {"date": today, "generated_at": datetime.now(timezone.utc).isoformat(), "items": got},
+            ensure_ascii=False, indent=1), encoding="utf-8")
+        fresh = get_release(today) or rel
+        for a in [x for x in (fresh.get("assets") or []) if x["name"] == "abstracts.json"]:
+            gh("/repos/%s/releases/assets/%s" % (REPO, a["id"]), "DELETE")
+        up = fresh["upload_url"].split("{")[0] + "?name=abstracts.json"
+        code, _ = gh(up, "POST", raw=apath.read_bytes(), ctype="application/json")
+        print("abstracts.json 上传 %s，摘要 %d/%d 篇" % (code, len(got), len(sel)))
+    except Exception as exc:  # noqa: BLE001
+        print("摘要包生成/上传失败（不影响 PDF 附件）：%s" % exc)
+
     if manifest["items"]:
         mpath = out_dir / "manifest.json"
         mpath.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -260,7 +281,8 @@ def run(args) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="本机预生成订阅 PDF 附件并上传中转仓库")
     ap.add_argument("--dois", default="", help="逗号分隔的 DOI，指定则不从订阅选题")
-    ap.add_argument("--top", type=int, default=3, help="每个订阅取前几篇（默认 3）")
+    ap.add_argument("--top", type=int, default=3, help="生成 PDF 的篇数（默认 3）")
+    ap.add_argument("--abs-top", type=int, default=20, help="补摘要的选题篇数（默认 20，与邮件条数对齐）")
     ap.add_argument("--dry-run", action="store_true", help="只打印计划")
     ap.add_argument("--include-non-elsevier", action="store_true", help="非 Elsevier DOI 也尝试（一般无效）")
     return run(ap.parse_args(argv))
