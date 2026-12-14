@@ -19,7 +19,11 @@ jobs:
           DOI: ${{ inputs.doi }}
         run: |
           echo "key_len=${#ELS}"
-          echo "key_tail=...${ELS: -6}"
+          echo "key_sha_raw=$(printf '%s' "$ELS" | sha256sum | cut -c1-12)"
+          TRIMMED=$(printf '%s' "$ELS" | tr -d '[:space:]')
+          echo "key_len_trimmed=${#TRIMMED}"
+          echo "key_sha_trimmed=$(printf '%s' "$TRIMMED" | sha256sum | cut -c1-12)"
+          ELS="$TRIMMED"
           for ACC in text/xml application/pdf; do
             echo "--- Accept: $ACC"
             curl -sS -m 60 -H "X-ELS-APIKey: $ELS" -H "Accept: $ACC" \
