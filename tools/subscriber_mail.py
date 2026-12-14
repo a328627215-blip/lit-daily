@@ -195,7 +195,8 @@ def translate_kw(keyword: str, api_key: str, base_url: str, model: str, mock: bo
 
 
 def expand_kw(keyword: str, translate=None) -> list[str]:
-    kw = (keyword or "").strip()
+    # 折叠内部空白：「strain  rate」这类手输的双空格会让 AND 复核永远匹配不上
+    kw = re.sub(r"\s+", " ", (keyword or "")).strip()
     if not kw:
         return []
     if not re.search(r"[\u4e00-\u9fa5]", kw):
@@ -550,9 +551,9 @@ def gather(keywords: list[str], since: date, seen_dois: set[str],
             return False
         if not item["abstract"] and not item["title"]:
             return False
-        hay = (item["title"] + " " + item["abstract"]).lower()
+        hay = re.sub(r"\s+", " ", (item["title"] + " " + item["abstract"]).lower())
         # 每个概念组都必须在标题或摘要里出现（单概念就是一组，等价于原来的 OR）
-        if not all(any(t.lower() in hay for t in g) for g in groups):
+        if not all(any(re.sub(r"\s+", " ", t.lower()) in hay for t in g) for g in groups):
             return False
         item["term"] = kw
         pool[key] = item
@@ -1375,6 +1376,8 @@ def main(argv=None) -> int:
     ap.add_argument("--confirm-only", action="store_true", help="只发确认信，不做内容推送")
     ap.add_argument("--force", action="store_true",
                     help="忽略发送时间与「今天已发」判定，立即推送（排障用，可能重复发）")
+    ap.add_argument("--to", default="",
+                    help="预览发送：把这一轮结果发到该地址，不改订阅、不写台账、跳过确认与时间闸门")
     # ---- 回溯检索（不发信、不写库，只出清单） ----
     ap.add_argument("--query", action="store_true", help="回溯检索模式：给定关键词出清单，不发邮件")
     ap.add_argument("--keywords", default="", help="检索关键词；AND 用 + 连接，如 混凝土 + 冲击")
@@ -1428,15 +1431,24 @@ def main(argv=None) -> int:
         sid = sub["id"]
         email = sub.get("email") or ""
         kws = list(dict.fromkeys(kw_map.get(sid, [])))[:12]
-        print(f"\n--- {email} ({sid}) 关键词 {len(kws)} 个")
+        # 预览模式：把结果发到 --to 指定地址。不改订阅、不写台账、跳过确认与时间闸门，
+        # 也不会把 DOI 记成「已发」，所以不会影响正常的每日推送。
+        test_to = (getattr(args, "to", "") or "").strip()
+        target = test_to or email
+
+        def _save(_kv, _sid=sid) -> None:
+            if not test_to:
+                patch_sub(_sid, _kv)
+
+        print(f"\n--- {email} ({sid}) 关键词 {len(kws)} 个" + (f" → 预览发到 {target}" if test_to else ""))
 
         if not sub.get("unsubscribe_token"):
             token = base64.urlsafe_b64encode(os.urandom(12)).decode().rstrip("=")
             sub["unsubscribe_token"] = token
             if not args.dry_run:
-                patch_sub(sid, {"unsubscribe_token": token})
+                _save({"unsubscribe_token": token})
 
-        if not sub.get("confirmed"):
+        if not sub.get("confirmed") and not test_to:
             if sub.get("confirm_sent_at"):
                 print("  待确认（确认信已发过），本轮跳过")
                 continue
@@ -1446,38 +1458,38 @@ def main(argv=None) -> int:
                 print(f"  [dry] 会发确认信到 {email}")
             else:
                 send_mail(email, "确认订阅 · 文献在线关键词推送", render_confirm(sub))
-                patch_sub(sid, {"confirm_token": token, "confirm_sent_at": datetime.now(timezone.utc).isoformat(),
-                                "last_status": "待确认：确认信已发送"})
+                _save({"confirm_token": token, "confirm_sent_at": datetime.now(timezone.utc).isoformat(),
+                       "last_status": "待确认：确认信已发送"})
                 print("  已发确认信")
             continue
 
-        if not sub.get("enabled"):
+        if not sub.get("enabled") and not test_to:
             print("  已确认但未勾选「启用」，跳过推送")
             continue
 
         if args.confirm_only:
             continue
 
-        if sub.get("frequency") == "weekly" and today.weekday() != 0:
+        if sub.get("frequency") == "weekly" and today.weekday() != 0 and not test_to:
             print("  每周一推送，今天不是周一，跳过")
             continue
 
         # 按订阅自己的发送时刻发信（cron 每 15 分钟一轮，这里决定这轮是否轮到它）
         due, why = schedule_state(sub)
         print(f"  {why}")
-        if not due and not args.force:
+        if not due and not (args.force or test_to):
             continue
 
         if not sub.get("llm_key_enc"):
             print("  未配置 AI 额度，跳过")
             if not args.dry_run:
-                patch_sub(sid, {"last_status": "未配置 AI 额度，未发送"})
+                _save({"last_status": "未配置 AI 额度，未发送"})
             continue
 
         if not kws:
             print("  无关键词，跳过")
             if not args.dry_run:
-                patch_sub(sid, {"last_status": "无关键词，未发送"})
+                _save({"last_status": "无关键词，未发送"})
             continue
 
         if args.mock_llm:
@@ -1488,14 +1500,15 @@ def main(argv=None) -> int:
             except Exception as exc:  # noqa: BLE001
                 print(f"  解密失败：{exc}")
                 if not args.dry_run:
-                    patch_sub(sid, {"last_status": "密钥无法解密，请在站点重新填写 API Key"})
+                    _save({"last_status": "密钥无法解密，请在站点重新填写 API Key"})
                 continue
 
         base_url = (sub.get("llm_base_url") or "https://api.deepseek.com/v1").strip()
         model = (sub.get("llm_model") or "deepseek-chat").strip()
         max_items = int(sub.get("max_items") or 8)
 
-        seen = load_ledger(sid)
+        # 预览模式不扣台账：要看的就是「如果现在发，会发出哪些」
+        seen = set() if test_to else load_ledger(sid)
         translate = lambda kw: translate_kw(kw, api_key, base_url, model, args.mock_llm)  # noqa: E731
         srcs = sub.get("sources") if isinstance(sub.get("sources"), list) and sub.get("sources") else None
         if srcs:
@@ -1522,14 +1535,14 @@ def main(argv=None) -> int:
                 continue
             # 空结果也发一封：用户需要区分「今天确实没有」和「服务挂了」
             try:
-                send_mail(email, f"关键词速递 · {today.isoformat()} · 今日无新论文",
+                send_mail(target, f"{'[预览] ' if test_to else ''}关键词速递 · {today.isoformat()} · 今日无新论文",
                           render_empty(dict(sub, keywords=kws), since))
-                patch_sub(sid, {"last_sent_at": datetime.now(timezone.utc).isoformat(),
-                                "last_status": note + "（已发空信）"})
-                print("  已发空结果通知")
+                _save({"last_sent_at": datetime.now(timezone.utc).isoformat(),
+                       "last_status": note + "（已发空信）"})
+                print(f"  已发空结果通知 → {target}")
             except Exception as exc:  # noqa: BLE001
                 print(f"  空结果通知发送失败：{exc}")
-                patch_sub(sid, {"last_status": note})
+                _save({"last_status": note})
             continue
         items = items[:max_items]
         # 先补单位/英文摘要，再交给 AI 写中文解读（摘要补齐能减少「摘要暂缺」）
@@ -1543,7 +1556,7 @@ def main(argv=None) -> int:
                 print(f"  [warn] AI 摘要失败（{it['doi']}）：{exc}")
                 summaries.append("摘要暂缺")
 
-        subject = f"关键词速递 · {today.isoformat()} · {len(items)} 篇"
+        subject = f"{'[预览] ' if test_to else ''}关键词速递 · {today.isoformat()} · {len(items)} 篇"
         attachments: list[tuple[str, bytes]] = []
         try:
             attachments = collect_attachments(items, limit=3, max_mb=10.0)
@@ -1553,26 +1566,31 @@ def main(argv=None) -> int:
             print(f"  附 PDF {len(attachments)} 个：" + ", ".join(n for n, _ in attachments))
         attach_dois = {it["doi"].lower() for it in items[:3]} if attachments else set()
         if args.dry_run:
-            print(f"  [dry] 会发送 {len(items)} 篇到 {email}")
+            print(f"  [dry] 会发送 {len(items)} 篇到 {target}")
             for it in items:
                 print("    ", it["doi"], it["title"][:60])
             continue
 
         try:
-            send_mail(email, subject,
+            send_mail(target, subject,
                       render_html(dict(sub, keywords=kws), items, summaries, attach_dois),
                       attachments)
         except Exception as exc:  # noqa: BLE001
             print(f"  发送失败：{exc}")
-            patch_sub(sid, {"last_status": f"发送失败：{type(exc).__name__}"})
+            _save({"last_status": f"发送失败：{type(exc).__name__}"})
             continue
 
+        if test_to:
+            # 预览不发号：台账与订阅状态都不动
+            sent_total += 1
+            print(f"  已预览发送 {len(items)} 条 → {target}" + (f"（含 {len(attachments)} 个 PDF）" if attachments else ""))
+            continue
         seen.update(it["doi"].lower() for it in items)
         save_ledger(sid, seen)
-        patch_sub(sid, {"last_sent_at": datetime.now(timezone.utc).isoformat(),
-                        "last_status": f"已发送 {len(items)} 条" + (f"，附 PDF {len(attachments)} 个" if attachments else "")})
+        _save({"last_sent_at": datetime.now(timezone.utc).isoformat(),
+               "last_status": f"已发送 {len(items)} 条" + (f"，附 PDF {len(attachments)} 个" if attachments else "")})
         sent_total += 1
-        print(f"  已发送 {len(items)} 条 → {email}" + (f"（含 {len(attachments)} 个 PDF）" if attachments else ""))
+        print(f"  已发送 {len(items)} 条 → {target}" + (f"（含 {len(attachments)} 个 PDF）" if attachments else ""))
 
     print(f"\n本轮完成：{sent_total} 封")
     return 0
