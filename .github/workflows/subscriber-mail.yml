@@ -41,6 +41,12 @@ on:
         description: "预览收件地址：结果发到这里，不改订阅、不写台账、跳过确认"
         required: false
         default: ""
+      stats_only:
+        description: "只统计摘要覆盖率，不发信不写库"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
 
 permissions:
   contents: write
@@ -75,6 +81,8 @@ jobs:
           SITE_SHARECODE: "VSY5O7I52R"
           CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          # 补摘要：Elsevier 的 XML 接口连摘要一起返回，与全文权限无关
+          ELSEVIER_API_KEY: ${{ secrets.ELSEVIER_API_KEY }}
           # PDF 附件中转：本机预生成上传到私有仓库，这里按 DOI 取回附到邮件
           ATTACH_REPO: "a328627215-blip/lit-daily-attachments"
           ATTACH_TOKEN: ${{ secrets.ATTACH_TOKEN }}
@@ -105,6 +113,9 @@ jobs:
           # 预览发送：结果改投到指定地址，不写台账、不改订阅
           if [ -n "${{ github.event.inputs.to }}" ]; then
             EXTRA="$EXTRA --to ${{ github.event.inputs.to }}"
+          fi
+          if [ "${{ github.event.inputs.stats_only }}" = "true" ]; then
+            EXTRA="$EXTRA --stats-only"
           fi
           python tools/subscriber_mail.py $EXTRA
 
