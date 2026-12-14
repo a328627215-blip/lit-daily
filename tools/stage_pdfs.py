@@ -49,9 +49,15 @@ if not TOKEN:
     if _tf.exists():
         TOKEN = _tf.read_text(encoding="utf-8").strip()
 API = "https://api.github.com"
+# Key 允许放本机文件（不进仓库）：有机构授权的 TDM/订阅 Key 才能下到完整全文，
+# 实测换成机构 Key 后 X-ELS-Status 变 OK、官方 PDF 20220581 字节多页可下。
 ELSEVIER_KEY = os.environ.get("ELSEVIER_API_KEY", "").strip()
+if not ELSEVIER_KEY:
+    _ek = Path(os.environ.get("USERPROFILE") or Path.home()) / ".lit-daily" / "elsevier_key"
+    if _ek.exists():
+        ELSEVIER_KEY = _ek.read_text(encoding="utf-8").strip()
 KEEP_DAYS = 7
-MAX_TOTAL_MB = 10.0
+MAX_TOTAL_MB = 15.0
 
 # —— 不许批量下载（2026-12-14 用户明确要求：会封号）——
 # 出版商的全文接口和 CDN 都有抓取风控，一个账号连着拉十几篇 PDF 很容易被判成
@@ -284,7 +290,7 @@ def run(args) -> int:
             print("    失败：%s" % info["error"])
             continue
         size_mb = info["bytes"] / 1048576
-        if size_mb > 6:
+        if size_mb > 8:
             print("    单篇 %.1f MB 过大，跳过" % size_mb)
             continue
         total += size_mb

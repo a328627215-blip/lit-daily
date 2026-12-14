@@ -118,6 +118,8 @@ _FIG_CACHE: dict[str, bytes] = {}
 FIG_MAX_PER_PAPER = 6
 FIG_GAP = 1.5
 API_GAP = 1.0
+# 官方 PDF 的体积闸门（MB）：超过就用 XML 排版，免得附件发不出去
+NATIVE_MAX_MB = 7.0
 _FIG_COUNT = 0
 _LAST_FIG_TS = 0.0
 _LAST_API_TS = 0.0
@@ -367,7 +369,14 @@ def html_to_pdf(html_text: str, out_path: Path, chrome: str) -> bool:
 
 
 def build(doi: str, out_path: Path, api_key: str) -> dict:
-    """优先走官方 PDF（版式原样）；只有 1 页时退到 XML 自排版。"""
+    """优先走官方 PDF（版式原样）；拿不到或体积过大时退到 XML 自排版。
+
+    2026-12-15：换上有机构授权的 Key 后，官方 PDF 真的能下全了（实测 20.2 MB / 多页），
+    但 20 MB 的附件发不进邮箱、也没必要。所以加一道体积闸门：
+        ≤ NATIVE_MAX_MB  → 直接用官方 PDF（最保真）
+        >  NATIVE_MAX_MB  → 丢掉，改走 XML 排版（图已降采样，通常 1–3 MB）
+    闸门之后不再下载第二次 PDF；XML 是另一个接口，与「批量下载」无关（元数据同源）。
+    """
     global _FIG_COUNT
     _FIG_COUNT = 0  # 每篇重新计图，限流按篇算
     res = {"doi": doi, "mode": "", "pages": 0, "bytes": 0, "meta": {}}
@@ -376,11 +385,15 @@ def build(doi: str, out_path: Path, api_key: str) -> dict:
     try:
         blob = fetch_pdf(doi, api_key)
         pages = pdf_pages(blob)
-        if pages >= 2:
+        size_mb = len(blob) / 1048576
+        if pages >= 2 and size_mb <= NATIVE_MAX_MB:
             out_path.parent.mkdir(parents=True, exist_ok=True)
             out_path.write_bytes(blob)
             res.update(mode="official", pages=pages, bytes=len(blob))
             return res
+        if pages >= 2:
+            res["note_pdf"] = "官方 PDF %.1f MB，超过 %.0f MB 上限，改用 XML 排版" % (size_mb, NATIVE_MAX_MB)
+            print("  [info] 官方 PDF %.1f MB 偏大，改走 XML 排版（图已降采样）" % size_mb)
     except Exception as exc:  # noqa: BLE001
         res["note_pdf"] = str(exc)
 
