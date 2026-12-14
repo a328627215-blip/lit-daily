@@ -82,6 +82,77 @@ def pdf_pages(blob: bytes) -> int:
     return len(re.findall(rb"/Type\s*/Page(?![s])", blob))
 
 
+def probe_pdf_len(doi: str, api_key: str, timeout: int = 40) -> int:
+    """只问官方 PDF 有多大（Range: 0-0，收到头就断开），返回字节数；不确定返回 0。
+
+    用途：20 MB 的全文在移动宽带上要拉几分钟，而内容流那种体积压图也救不回来，
+    所以先看 Content-Length，超 SKIP_NATIVE_MB 直接不下载、走 XML。
+    """
+    url = PDF_API % urllib.parse.quote(doi, safe="/")
+    req = urllib.request.Request(url, headers={
+        "X-ELS-APIKey": api_key, "Accept": "application/pdf",
+        "Range": "bytes=0-0", "User-Agent": "lit-digest/1.0"})
+    try:
+        with _OPENER.open(req, timeout=timeout) as res:
+            n = int(res.headers.get("Content-Length") or 0)
+            res.close()
+            return n
+    except urllib.error.HTTPError as exc:
+        try:
+            return int(exc.headers.get("Content-Length") or 0)
+        except Exception:  # noqa: BLE001
+            return 0
+    except Exception:  # noqa: BLE001
+        return 0
+
+
+def shrink_pdf(blob: bytes, max_w: int | None = None, quality: int | None = None) -> bytes:
+    """把官方 PDF 里的位图重压成 JPEG 并降宽，返回新 PDF；失败返回 b""。
+
+    只动图片：正文、公式、表格线都是矢量，仍可选中复制，版式一页不改。
+    2026-12-15 实测 10.1016/j.dt.2026.11.011：7.93 MB → 2.48 MB，40 页 22 图不变。
+    """
+    max_w = max_w or SHRINK_MAX_W
+    quality = quality or SHRINK_QUALITY
+    try:
+        import pymupdf  # noqa: PLC0415
+    except Exception:  # noqa: BLE001
+        return b""
+    try:
+        doc = pymupdf.open(stream=blob, filetype="pdf")
+        try:
+            doc.subset_fonts()
+        except Exception:  # noqa: BLE001
+            pass
+        done: dict[int, bytes | None] = {}
+        for page in doc:
+            for img in page.get_images(full=True):
+                xref = img[0]
+                if xref not in done:
+                    try:
+                        pix = pymupdf.Pixmap(doc, xref)
+                        if pix.alpha:  # 带透明的图换成 JPEG 会变黑底，宁可不动
+                            done[xref] = None
+                        else:
+                            if pix.n != 3:
+                                pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+                            while pix.width > max_w:
+                                pix.shrink(1)
+                            done[xref] = pix.tobytes("jpeg", jpg_quality=quality)
+                    except Exception:  # noqa: BLE001
+                        done[xref] = None
+                if done.get(xref):
+                    try:
+                        page.replace_image(xref, stream=done[xref])
+                    except Exception:  # noqa: BLE001
+                        pass
+        out = doc.tobytes(garbage=4, deflate=True, clean=True)
+        doc.close()
+        return out if out and len(out) < len(blob) else b""
+    except Exception:  # noqa: BLE001
+        return b""
+
+
 CE = "{http://www.elsevier.com/xml/common/dtd}"
 SVAPI = "{http://www.elsevier.com/xml/svapi/article/dtd}"
 
@@ -118,8 +189,14 @@ _FIG_CACHE: dict[str, bytes] = {}
 FIG_MAX_PER_PAPER = 6
 FIG_GAP = 1.5
 API_GAP = 1.0
-# 官方 PDF 的体积闸门（MB）：超过就用 XML 排版，免得附件发不出去
+# 官方 PDF 的体积闸门（MB）：超过先尝试压图（文字矢量不动），仍超就用 XML 排版
 NATIVE_MAX_MB = 7.0
+# 官方 PDF 超过这个体积就不下载了（内容流占大头，压图也救不回来），直接走 XML，
+# 免得为了一篇 20 MB 的文件白拉一遍（移动宽带下要几分钟）。
+SKIP_NATIVE_MB = 12.0
+# 压图参数：正文双栏里的图 1300 px 宽足够，JPEG q70 肉眼看不出差别
+SHRINK_MAX_W = 1300
+SHRINK_QUALITY = 70
 _FIG_COUNT = 0
 _LAST_FIG_TS = 0.0
 _LAST_API_TS = 0.0
@@ -369,21 +446,33 @@ def html_to_pdf(html_text: str, out_path: Path, chrome: str) -> bool:
 
 
 def build(doi: str, out_path: Path, api_key: str) -> dict:
-    """优先走官方 PDF（版式原样）；拿不到或体积过大时退到 XML 自排版。
+    """优先走官方 PDF（版式原样）；拿不到、太小或体积过大时退到 XML 自排版。
 
-    2026-12-15：换上有机构授权的 Key 后，官方 PDF 真的能下全了（实测 20.2 MB / 多页），
-    但 20 MB 的附件发不进邮箱、也没必要。所以加一道体积闸门：
-        ≤ NATIVE_MAX_MB  → 直接用官方 PDF（最保真）
-        >  NATIVE_MAX_MB  → 丢掉，改走 XML 排版（图已降采样，通常 1–3 MB）
-    闸门之后不再下载第二次 PDF；XML 是另一个接口，与「批量下载」无关（元数据同源）。
+    2026-12-15 实测结论：官方 PDF 能不能下，取决于**学报级订阅**（同一条 Key 下 j.apm 给
+    20 MB 全文、j.compstruct 只给 1 页）。能下时按这条路走：
+        先探体积（Range 0-0）→ > SKIP_NATIVE_MB 直接不下载，省流量走 XML；
+        ≤ NATIVE_MAX_MB          → 官方 PDF 原样用
+        >  NATIVE_MAX_MB          → 压图（只换位图，文字矢量不动）→ 仍超则退 XML
     """
     global _FIG_COUNT
     _FIG_COUNT = 0  # 每篇重新计图，限流按篇算
     res = {"doi": doi, "mode": "", "pages": 0, "bytes": 0, "meta": {}}
     chrome = find_chrome()
 
+    size_hint = 0
     try:
-        blob = fetch_pdf(doi, api_key)
+        size_hint = probe_pdf_len(doi, api_key)
+    except Exception:  # noqa: BLE001
+        pass
+
+    try:
+        blob = b""
+        if size_hint > SKIP_NATIVE_MB * 1048576:
+            res["note_pdf"] = ("官方 PDF 约 %.1f MB，超过 %.0f MB 不下载，改用 XML 排版"
+                               % (size_hint / 1048576, SKIP_NATIVE_MB))
+            print("  [info] 官方 PDF 约 %.1f MB，跳过下载，走 XML 排版" % (size_hint / 1048576))
+        else:
+            blob = fetch_pdf(doi, api_key)
         pages = pdf_pages(blob)
         size_mb = len(blob) / 1048576
         if pages >= 2 and size_mb <= NATIVE_MAX_MB:
@@ -392,9 +481,21 @@ def build(doi: str, out_path: Path, api_key: str) -> dict:
             res.update(mode="official", pages=pages, bytes=len(blob))
             return res
         if pages >= 2:
-            res["note_pdf"] = "官方 PDF %.1f MB，超过 %.0f MB 上限，改用 XML 排版" % (size_mb, NATIVE_MAX_MB)
-            print("  [info] 官方 PDF %.1f MB 偏大，改走 XML 排版（图已降采样）" % size_mb)
-        else:
+            # 超闸门先压图：正文、公式、表格线都是矢量，压完仍是出版社原版式
+            small = shrink_pdf(blob)
+            if small and len(small) <= NATIVE_MAX_MB * 1048576:
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_bytes(small)
+                res.update(mode="official-shrunk", pages=pages, bytes=len(small))
+                res["note_pdf"] = ("官方 PDF %.1f MB → 压图后 %.1f MB（文字矢量未动）"
+                                   % (size_mb, len(small) / 1048576))
+                print("  [info] 官方 PDF %.1f MB，压图后 %.1f MB，采用"
+                      % (size_mb, len(small) / 1048576))
+                return res
+            res["note_pdf"] = ("官方 PDF %.1f MB，压图后仍超 %.0f MB，改用 XML 排版"
+                               % (size_mb, NATIVE_MAX_MB))
+            print("  [info] 官方 PDF %.1f MB，压图救不回来，改走 XML 排版" % size_mb)
+        elif blob:
             # 2026-12-15 实测：同一条 Key 下，Applied Mathematical Modelling 能拿 20 MB 全文，
             # Composite Structures 却只回 1 页（X-ELS-Status: not entitled to resource）
             # ⇒ 权限是「按刊」授权，不是全局开关。这里必须留痕，否则看起来像代码没走对。
