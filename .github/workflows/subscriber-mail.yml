@@ -31,6 +31,12 @@ on:
         default: "false"
         type: choice
         options: ["false", "true"]
+      force:
+        description: "忽略发送时刻与当天已发限制，立刻发一次（手动补发用）"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
 
 permissions:
   contents: write
@@ -87,6 +93,10 @@ jobs:
           fi
           if [ -n "${{ github.event.inputs.only }}" ]; then
             EXTRA="$EXTRA --only ${{ github.event.inputs.only }}"
+          fi
+          # 手动指定 force=true 时跳过「按 send_time 判断」和「当天已发」两道限制
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            EXTRA="$EXTRA --force"
           fi
           python tools/subscriber_mail.py $EXTRA
 
