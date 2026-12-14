@@ -3,10 +3,15 @@
 为什么只能在本机跑：Elsevier 按请求来源网络判权，数据中心 IP 会被 403，
 住宅宽带正常。所以这个脚本必须在你自己的电脑（或学校网络内）执行。
 
+**不许批量下载**：出版商会把连续拉十几篇全文判成抓取，封的是账号/API Key，
+不是单次请求。所以硬性三道锁（见文件头常量）：
+    单次最多 2 篇、本机每天累计 3 篇、篇间隔 12 秒；篇内取图单篇限 6 张、图间隔 1.5 秒。
+到上限会直接拒绝并返回退出码 3，不是警告——要更多就隔天再来。
+
 用法：
-    python tools/stage_pdfs.py                # 按库里订阅的关键词选题并出 PDF
-    python tools/stage_pdfs.py --dois a,b     # 直接指定 DOI
-    python tools/stage_pdfs.py --top 5        # 每个订阅最多几篇（默认 3）
+    python tools/stage_pdfs.py                # 按库里订阅的关键词选题并出 PDF（默认 1 篇）
+    python tools/stage_pdfs.py --dois a,b     # 直接指定 DOI（同样受单次/当日上限约束）
+    python tools/stage_pdfs.py --top 2        # 最多 2 篇（超 2 会被压回 2）
     python tools/stage_pdfs.py --dry-run      # 只打印计划，不生成不上传
 
 环境变量：
@@ -47,6 +52,42 @@ API = "https://api.github.com"
 ELSEVIER_KEY = os.environ.get("ELSEVIER_API_KEY", "").strip()
 KEEP_DAYS = 7
 MAX_TOTAL_MB = 10.0
+
+# —— 不许批量下载（2026-12-14 用户明确要求：会封号）——
+# 出版商的全文接口和 CDN 都有抓取风控，一个账号连着拉十几篇 PDF 很容易被判成
+# 批量下载，轻则限权、重则封 Key，连摘要接口一起没了。所以这里三道锁：
+#   1) 单次运行最多 MAX_PER_RUN 篇（--top 再大也压到这个数）；
+#   2) 本机每天累计最多 DAILY_CAP 篇，跨多次运行累计，记录在 ~/.lit-daily/pdf_quota.json；
+#   3) 每篇之间停 PAPER_WAIT 秒，篇内取图也限流（见 els_pdf.FIG_MAX_PER_PAPER）。
+# 想多要几篇，就隔一天再来，而不是一次跑完。
+MAX_PER_RUN = 2
+DAILY_CAP = 3
+PAPER_WAIT = 12.0
+QUOTA_FILE = Path(os.environ.get("USERPROFILE") or Path.home()) / ".lit-daily" / "pdf_quota.json"
+
+
+def quota_today() -> dict:
+    """今天的用量：{"date": "YYYY-MM-DD", "count": n}。跨天自动归零。"""
+    day = date.today().isoformat()
+    try:
+        data = json.loads(QUOTA_FILE.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        data = {}
+    if data.get("date") != day:
+        data = {"date": day, "count": 0}
+    return {"date": day, "count": int(data.get("count") or 0)}
+
+
+def quota_bump(n: int = 1) -> int:
+    q = quota_today()
+    q["count"] += n
+    try:
+        QUOTA_FILE.parent.mkdir(parents=True, exist_ok=True)
+        QUOTA_FILE.write_text(json.dumps(q), encoding="utf-8")
+    except Exception as exc:  # noqa: BLE001
+        print("  [warn] 用量计数写不进去：%s" % exc)
+    return q["count"]
+
 
 _OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
@@ -182,6 +223,21 @@ def run(args) -> int:
 
     # PDF 只给前几篇（邮箱体积），摘要尽量全给（几十 KB 而已）
     targets = [t for t in sel if t["doi"].startswith("10.1016/") or args.include_non_elsevier][:args.top]
+
+    # 三道锁里的前两道：单次上限 + 当日总量
+    q = quota_today()
+    left_today = max(0, DAILY_CAP - q["count"])
+    want = min(max(1, args.top), MAX_PER_RUN)
+    allow = min(want, left_today)
+    print("\n限流：本次申请 %d 篇 → 单次上限 %d、今日已用 %d/%d → 实际最多 %d 篇"
+          % (len(targets), MAX_PER_RUN, q["count"], DAILY_CAP, allow))
+    if allow <= 0:
+        print("今天已经生成过 %d 篇，达到每日上限 %d 篇，停手（明天再来，或直接用 DOI 链接）。"
+              % (q["count"], DAILY_CAP))
+        print("这是为了防止出版社判定批量下载而封号；确有急用可改 ~/.lit-daily/pdf_quota.json 的 count。")
+        return 3
+    targets = targets[:allow]
+
     print("\n待生成 %d 篇（Elsevier）｜摘要目标 %d 篇" % (len(targets), len(sel)))
     if args.dry_run:
         for t in targets:
@@ -196,9 +252,13 @@ def run(args) -> int:
     manifest = {"date": today, "generated_at": datetime.now(timezone.utc).isoformat(),
                 "release_tag": today, "items": {}}
     total = 0.0
-    for t in targets:
+    built = 0
+    for idx, t in enumerate(targets):
         doi = t["doi"]
         name = asset_name(doi)
+        if idx and built:
+            print("  …等 %.0f 秒再取下一篇（限流）" % PAPER_WAIT, flush=True)
+            time.sleep(PAPER_WAIT)
         if total >= MAX_TOTAL_MB:
             print("  已达附件总量上限 %.0f MB，跳过 %s" % (MAX_TOTAL_MB, doi))
             continue
@@ -216,6 +276,10 @@ def run(args) -> int:
             print("    复用本地缓存 %.1f MB" % (info["bytes"] / 1048576))
         else:
             info = EP.build(doi, pdf, ELSEVIER_KEY)
+            if not info.get("error"):
+                built += 1
+                used = quota_bump(1)
+                print("    今日已生成 %d/%d 篇（限流计数）" % (used, DAILY_CAP))
         if info.get("error"):
             print("    失败：%s" % info["error"])
             continue
@@ -281,7 +345,8 @@ def run(args) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="本机预生成订阅 PDF 附件并上传中转仓库")
     ap.add_argument("--dois", default="", help="逗号分隔的 DOI，指定则不从订阅选题")
-    ap.add_argument("--top", type=int, default=3, help="生成 PDF 的篇数（默认 3）")
+    ap.add_argument("--top", type=int, default=1,
+                    help="本次生成 PDF 的篇数（默认 1；硬上限 %d，今天累计上限 %d）" % (MAX_PER_RUN, DAILY_CAP))
     ap.add_argument("--abs-top", type=int, default=20, help="补摘要的选题篇数（默认 20，与邮件条数对齐）")
     ap.add_argument("--dry-run", action="store_true", help="只打印计划")
     ap.add_argument("--include-non-elsevier", action="store_true", help="非 Elsevier DOI 也尝试（一般无效）")

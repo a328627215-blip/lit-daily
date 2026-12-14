@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -49,8 +50,10 @@ _OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
 def _get(url: str, api_key: str, accept: str, timeout: int, tries: int = 3) -> bytes:
+    global _LAST_API_TS
     last: Exception | None = None
     for i in range(tries):
+        _LAST_API_TS = _throttle(_LAST_API_TS, API_GAP)
         req = urllib.request.Request(
             url, headers={"X-ELS-APIKey": api_key, "User-Agent": "lit-digest/1.0", "Accept": accept}
         )
@@ -108,16 +111,45 @@ FIG_MAX_W = 1180
 FIG_QUALITY = 82
 _FIG_CACHE: dict[str, bytes] = {}
 
+# —— 反封号节流（2026-12-14 用户要求：不许批量下载，会触发出版社风控封账号/IP）——
+# 一篇论文的图常二三十张，按原样逐张拉就是一次小型爬站。这里：单篇最多 6 张，
+# 相邻两张之间停 FIG_GAP 秒；API 调用之间也停 API_GAP 秒。宁可图少几张，
+# 也不能让账号被限权——账号一封，全文接口和摘要全都没了。
+FIG_MAX_PER_PAPER = 6
+FIG_GAP = 1.5
+API_GAP = 1.0
+_FIG_COUNT = 0
+_LAST_FIG_TS = 0.0
+_LAST_API_TS = 0.0
+
+
+def _throttle(last_ts: float, gap: float) -> float:
+    """离上次请求不足 gap 秒就补足，返回本次请求的时间戳。"""
+    now = time.time()
+    wait = gap - (now - last_ts)
+    if last_ts and wait > 0:
+        time.sleep(wait)
+        now = time.time()
+    return now
+
 
 def _figure_bytes(href: str) -> bytes:
     """href 形如 pii:S0143974X26006413/gr1 → 从 Elsevier CDN 取大图（无需 API Key）。
 
     图注/坐标轴字号小，多用「标准图」会糊，优先 _lrg 并在本机降采样压体积。
+    受 FIG_MAX_PER_PAPER 限制：一篇最多取这么多张，超出直接放弃（不报错），
+    避免「一次几十张图」被 CDN 侧当成抓取。
     """
+    global _FIG_COUNT, _LAST_FIG_TS
     if not href or "/" not in href:
         return b""
     if href in _FIG_CACHE:
         return _FIG_CACHE[href]
+    if _FIG_COUNT >= FIG_MAX_PER_PAPER:
+        print("  [info] 本篇已取 %d 张图，其余跳过（限流保护）" % _FIG_COUNT)
+        return b""
+    _LAST_FIG_TS = _throttle(_LAST_FIG_TS, FIG_GAP)
+    _FIG_COUNT += 1
     pii, loc = href.split("/", 1)
     pii = pii.split(":")[-1].replace("-", "").replace("(", "").replace(")", "")
     url = FIG_CDN % (pii, loc)
@@ -336,6 +368,8 @@ def html_to_pdf(html_text: str, out_path: Path, chrome: str) -> bool:
 
 def build(doi: str, out_path: Path, api_key: str) -> dict:
     """优先走官方 PDF（版式原样）；只有 1 页时退到 XML 自排版。"""
+    global _FIG_COUNT
+    _FIG_COUNT = 0  # 每篇重新计图，限流按篇算
     res = {"doi": doi, "mode": "", "pages": 0, "bytes": 0, "meta": {}}
     chrome = find_chrome()
 
