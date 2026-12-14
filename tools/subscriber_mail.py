@@ -44,6 +44,8 @@ CROSSREF_MAILTO = os.environ.get("CROSSREF_MAILTO", "").strip()
 # 没配也不报错，由 Crossref 兜底，但「数据源」页会显示为限流状态。
 OPENALEX_KEY = os.environ.get("OPENALEX_API_KEY", "").strip()
 PRIVATE_KEY_PEM = os.environ.get("SUBSCRIBER_KEY_PRIVATE", "").strip()
+# 补摘要用：Elsevier 的 XML 接口连摘要一起返回，与有没有全文权限无关
+ELS_KEY = os.environ.get("ELSEVIER_API_KEY", "").strip()
 SMTP_HOST = os.environ.get("SMTP_HOST", "").strip()
 SMTP_PORT = int(os.environ.get("SMTP_PORT", "465") or 465)
 SMTP_USER = os.environ.get("SMTP_USER", "").strip()
@@ -698,6 +700,8 @@ def fill_missing(items: list[dict]) -> None:
                     item["affil"] = _oa_affil(rec)
                 if not item.get("abstract"):
                     item["abstract"] = _strip_tags(_oa_abstract(rec))
+                    if item["abstract"]:
+                        item["abstract_src"] = "openalex"
         except Exception as exc:  # noqa: BLE001
             print(f"  [warn] 补单位/摘要失败（{len(chunk)} 篇）：{exc}")
         time.sleep(0.3)
@@ -727,6 +731,137 @@ def fill_missing(items: list[dict]) -> None:
     infer_affiliations(items)
 
 
+# ---------------------------------------------------------------- 补摘要（只搬运真摘要，不编造）
+ABSTRACT_S2_BATCH = 50   # Semantic Scholar 批量接口一次最多 500，50 稳一点
+ABSTRACT_EPMC_MAX = 6    # Europe PMC 只能逐篇查，限量
+ABSTRACT_ELS_MAX = 10    # Elsevier 逐篇查，限量
+
+
+def _local(tag: str) -> str:
+    """去掉 XML 命名空间前缀：{http://...}description -> description。"""
+    return tag.rsplit("}", 1)[-1].lower() if isinstance(tag, str) else ""
+
+
+def _s2_abstracts(dois: list[str]) -> dict[str, str]:
+    """Semantic Scholar 批量接口，一次问 50 个 DOI。429 就整批放弃，不再重试。"""
+    out: dict[str, str] = {}
+    for chunk in _chunked(dois, ABSTRACT_S2_BATCH):
+        body = json.dumps({"ids": ["DOI:" + d for d in chunk]}).encode()
+        req = urllib.request.Request(
+            "https://api.semanticscholar.org/graph/v1/paper/batch?fields=abstract",
+            data=body, method="POST",
+            headers={"Content-Type": "application/json", "User-Agent": UA},
+        )
+        try:
+            recs = json.loads(urllib.request.urlopen(req, timeout=45).read().decode("utf-8", "replace"))
+        except Exception as exc:  # noqa: BLE001
+            print(f"  [warn] Semantic Scholar 摘要批量失败（{len(chunk)} 篇）：{exc}")
+            break
+        for doi, rec in zip(chunk, recs or []):
+            if isinstance(rec, dict):
+                ab = _strip_tags(rec.get("abstract") or "").strip()
+                if ab:
+                    out[doi] = ab
+        time.sleep(0.4)
+    return out
+
+
+def _els_abstract(doi: str) -> str:
+    """Elsevier：摘要随 text/xml 一起返回（dc:description），不需要全文权限。"""
+    if not ELS_KEY:
+        return ""
+    import xml.etree.ElementTree as ET  # 只有这里用到，局部导入
+
+    url = ("https://api.elsevier.com/content/article/doi/"
+           + urllib.parse.quote(doi, safe="") + "?httpAccept=text/xml")
+    req = urllib.request.Request(url, headers={
+        "X-ELS-APIKey": ELS_KEY, "Accept": "text/xml", "User-Agent": UA})
+    try:
+        raw = urllib.request.urlopen(req, timeout=40).read()
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [warn] Elsevier 取摘要失败 {doi}：{exc}")
+        return ""
+    try:
+        root = ET.fromstring(raw)
+    except Exception:  # noqa: BLE001
+        return ""
+    # 1) coredata 里的 dc:description 就是官方摘要
+    for el in root.iter():
+        if _local(el.tag) == "description":
+            txt = _strip_tags(" ".join("".join(el.itertext()).split())).strip()
+            if len(txt) > 80:
+                return txt
+    # 2) 退回全文里的 ce:abstract（有全文权限时才有）
+    for el in root.iter():
+        if _local(el.tag) == "abstract":
+            parts = []
+            for p in el.iter():
+                if _local(p.tag) in ("para", "simple-para"):
+                    txt = _strip_tags(" ".join("".join(p.itertext()).split())).strip()
+                    if txt:
+                        parts.append(txt)
+            joined = " ".join(parts).strip()
+            if len(joined) > 80:
+                return joined
+    return ""
+
+
+def _epmc_abstracts(dois: list[str]) -> dict[str, str]:
+    """Europe PMC：覆盖生物医学强、工程弱，但免费且不需要密钥。"""
+    out: dict[str, str] = {}
+    for doi in dois[:ABSTRACT_EPMC_MAX]:
+        q = urllib.parse.quote(f'DOI:"{doi}"')
+        url = ("https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+               f"?query={q}&resultType=core&format=json&pageSize=1")
+        try:
+            recs = _get_json(url, timeout=25).get("resultList", {}).get("result", []) or []
+            txt = _strip_tags((recs[0] or {}).get("abstractText") or "").strip()
+            if txt:
+                out[doi.lower()] = txt
+        except Exception:  # noqa: BLE001
+            continue
+        time.sleep(0.2)
+    return out
+
+
+def fill_abstracts(items: list[dict]) -> None:
+    """把「摘要为空」的条目尽量补成真实摘要，三处来源依次尝试。
+
+    顺序有讲究：Semantic Scholar 一次能问 50 个 DOI，最省；Elsevier 的摘要在
+    XML 里就有、准确度最高但只能逐篇；Europe PMC 免费兜底。
+    **补不上的就留空**，绝不交给模型编——编出来的摘要带具体数值，
+    会直接影响「这篇要不要点开」的判断，比空白危险得多。
+    """
+    todo = [it for it in items if not (it.get("abstract") or "").strip()]
+    if not todo:
+        return
+    n0 = len(todo)
+
+    got = _s2_abstracts([it["doi"].lower() for it in todo])
+    for it in todo:
+        ab = got.get(it["doi"].lower())
+        if ab:
+            it["abstract"], it["abstract_src"] = ab, "s2"
+
+    todo = [it for it in todo if not it.get("abstract")]
+    els = [it for it in todo if it["doi"].lower().startswith("10.1016/")][:ABSTRACT_ELS_MAX]
+    for it in els:
+        ab = _els_abstract(it["doi"])
+        if ab:
+            it["abstract"], it["abstract_src"] = ab, "elsevier"
+
+    todo = [it for it in todo if not it.get("abstract")]
+    if todo:
+        got = _epmc_abstracts([it["doi"].lower() for it in todo])
+        for it in todo:
+            ab = got.get(it["doi"].lower())
+            if ab:
+                it["abstract"], it["abstract_src"] = ab, "epmc"
+
+    left = sum(1 for it in items if not (it.get("abstract") or "").strip())
+    print(f"  摘要补齐：原缺 {n0} 篇 → 仍缺 {left} 篇")
+
+
 # ---------------------------------------------------------------- AI 摘要
 SUMMARY_PROMPT = (
     "你是土木/材料/力学方向的科研助理。基于给出的论文标题和英文摘要，写中文解读。"
@@ -742,7 +877,8 @@ def summarize(item: dict, api_key: str, base_url: str, model: str, mock: bool) -
     if mock:
         return "摘要：这是 mock 环境的占位解读，用于验证链路。\n创新点：mock。\n边界：论文未讨论外推条件。"
     if not item.get("abstract"):
-        return "摘要暂缺"
+        # 不编造：宁可写清「未收录」，也不让模型在没读过原文的情况下写成一篇摘要
+        return "摘要未收录：本篇出版方未提供摘要，请点 DOI 到出版页查看。"
     user = (
         f"标题：{item['title']}\n期刊：{item['journal']}\n日期：{item['date']}\n"
         f"英文摘要：{item['abstract'][:2600]}\n"
@@ -1378,6 +1514,8 @@ def main(argv=None) -> int:
                     help="忽略发送时间与「今天已发」判定，立即推送（排障用，可能重复发）")
     ap.add_argument("--to", default="",
                     help="预览发送：把这一轮结果发到该地址，不改订阅、不写台账、跳过确认与时间闸门")
+    ap.add_argument("--stats-only", action="store_true",
+                    help="只统计命中与摘要覆盖率，不发信不写库")
     # ---- 回溯检索（不发信、不写库，只出清单） ----
     ap.add_argument("--query", action="store_true", help="回溯检索模式：给定关键词出清单，不发邮件")
     ap.add_argument("--keywords", default="", help="检索关键词；AND 用 + 连接，如 混凝土 + 冲击")
@@ -1397,7 +1535,7 @@ def main(argv=None) -> int:
     if not DB_KEY:
         print("缺少 WB_DB_KEY（站点 publishableKey）")
         return 2
-    if not args.dry_run and not (SMTP_HOST and SMTP_USER and SMTP_PASS):
+    if not args.dry_run and not args.stats_only and not (SMTP_HOST and SMTP_USER and SMTP_PASS):
         print("缺少 SMTP_HOST/SMTP_USER/SMTP_PASS")
         return 2
     if not args.mock_llm and not PRIVATE_KEY_PEM:
@@ -1547,6 +1685,15 @@ def main(argv=None) -> int:
         items = items[:max_items]
         # 先补单位/英文摘要，再交给 AI 写中文解读（摘要补齐能减少「摘要暂缺」）
         fill_missing(items)
+        # A+B：换个数据源找真摘要（S2 / Elsevier XML / Europe PMC），找不到就留空
+        fill_abstracts(items)
+        if args.stats_only:
+            have = sum(1 for it in items if (it.get("abstract") or "").strip())
+            print(f"  [stats] {len(items)} 篇中 {have} 篇有摘要，缺 {len(items) - have} 篇")
+            for it in items:
+                print(f"    {'有' if (it.get('abstract') or '').strip() else '缺'} "
+                      f"{it.get('abstract_src') or '-':9s} {it['doi']}")
+            continue
 
         summaries = []
         for it in items:
