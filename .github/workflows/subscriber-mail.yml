@@ -37,6 +37,10 @@ on:
         default: "false"
         type: choice
         options: ["false", "true"]
+      to:
+        description: "预览收件地址：结果发到这里，不改订阅、不写台账、跳过确认"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -97,6 +101,10 @@ jobs:
           # 手动指定 force=true 时跳过「按 send_time 判断」和「当天已发」两道限制
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             EXTRA="$EXTRA --force"
+          fi
+          # 预览发送：结果改投到指定地址，不写台账、不改订阅
+          if [ -n "${{ github.event.inputs.to }}" ]; then
+            EXTRA="$EXTRA --to ${{ github.event.inputs.to }}"
           fi
           python tools/subscriber_mail.py $EXTRA
 
