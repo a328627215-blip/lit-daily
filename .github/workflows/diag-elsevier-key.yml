@@ -1,0 +1,30 @@
+name: 诊断-Elsevier Key
+# 只做一件事：用仓库里的 ELSEVIER_API_KEY 请求 1 篇（只读头部，不下载全文），
+# 把 X-ELS-Status 打到日志里，用来判断 Secret 里的 Key 当前是否有效。
+# 不改数据、不发信、不落盘。
+on:
+  workflow_dispatch:
+    inputs:
+      doi:
+        description: "要探测的 DOI"
+        required: false
+        default: "10.1016/j.dt.2026.11.011"
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 探测 1 次
+        env:
+          ELS: ${{ secrets.ELSEVIER_API_KEY }}
+          DOI: ${{ inputs.doi }}
+        run: |
+          echo "key_len=${#ELS}"
+          echo "key_tail=...${ELS: -6}"
+          for ACC in text/xml application/pdf; do
+            echo "--- Accept: $ACC"
+            curl -sS -m 60 -H "X-ELS-APIKey: $ELS" -H "Accept: $ACC" \
+                 -H "Range: bytes=0-0" -o /dev/null -D - \
+                 "https://api.elsevier.com/content/article/doi/${DOI}?httpAccept=${ACC}" \
+              | grep -iE "^(HTTP/|x-els-status|content-length)" | tr -d '\r'
+            sleep 2
+          done
