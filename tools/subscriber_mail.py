@@ -25,7 +25,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time as dtime, timedelta, timezone
 from email.header import Header
 from email.mime.application import MIMEApplication
 from email.mime.multipart import MIMEMultipart
@@ -61,6 +61,50 @@ TZ_CN = timezone(timedelta(hours=8))
 
 def biz_today() -> date:
     return datetime.now(TZ_CN).date()
+
+
+SEND_TIME_DEFAULT = "08:45"
+
+
+def parse_send_time(raw) -> dtime:
+    """订阅里的 'HH:MM'（北京时间）→ time；非法或空一律退回 08:45。"""
+    m = re.match(r"^\s*(\d{1,2}):(\d{2})\s*$", str(raw or ""))
+    if m:
+        h, mi = int(m.group(1)), int(m.group(2))
+        if 0 <= h <= 23 and 0 <= mi <= 59:
+            return dtime(h, mi)
+    return dtime(8, 45)
+
+
+def schedule_state(sub: dict, now: datetime | None = None) -> tuple[bool, str]:
+    """这一轮该不该给这条订阅发信：返回（是否到点, 说明）。
+
+    两道闸门：
+    1) 当天已发过（按北京时间比 last_sent_at 的日期）→ 一天最多一封；
+    2) 还没到订阅设定的时刻 → 等下一轮（cron 每 15 分钟一轮）。
+    到点后不设上限：GitHub 的定时任务会排队（实测曾迟 2 小时），晚到也补发。
+    """
+    now = now or datetime.now(TZ_CN)
+    slot = parse_send_time(sub.get("send_time"))
+    stamp = sub.get("last_sent_at")
+    if stamp:
+        try:
+            sent = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+            if sent.tzinfo is None:
+                sent = sent.replace(tzinfo=TZ_CN)
+            sent = sent.astimezone(TZ_CN)
+            if sent.date() == now.date():
+                return False, f"今天 {sent.strftime('%H:%M')} 已推送过，等明天"
+        except ValueError:
+            pass
+    sched = now.replace(hour=slot.hour, minute=slot.minute, second=0, microsecond=0)
+    if now < sched:
+        return False, f"未到发送时间（设定 {slot.strftime('%H:%M')}，现在 {now.strftime('%H:%M')}）"
+    late = int((now - sched).total_seconds() // 60)
+    tail = f" · 已延迟 {late} 分钟，补发" if late >= 30 else ""
+    return True, f"发送时间 {slot.strftime('%H:%M')}{tail}"
+
+
 def site_url(path: str, **params) -> str:
     """拼托管站链接：带上分享码，再附业务参数。"""
     query = []
@@ -1329,6 +1373,8 @@ def main(argv=None) -> int:
     ap.add_argument("--only", default="", help="只处理指定订阅 id")
     ap.add_argument("--max-subs", type=int, default=MAX_SUBS)
     ap.add_argument("--confirm-only", action="store_true", help="只发确认信，不做内容推送")
+    ap.add_argument("--force", action="store_true",
+                    help="忽略发送时间与「今天已发」判定，立即推送（排障用，可能重复发）")
     # ---- 回溯检索（不发信、不写库，只出清单） ----
     ap.add_argument("--query", action="store_true", help="回溯检索模式：给定关键词出清单，不发邮件")
     ap.add_argument("--keywords", default="", help="检索关键词；AND 用 + 连接，如 混凝土 + 冲击")
@@ -1414,6 +1460,12 @@ def main(argv=None) -> int:
 
         if sub.get("frequency") == "weekly" and today.weekday() != 0:
             print("  每周一推送，今天不是周一，跳过")
+            continue
+
+        # 按订阅自己的发送时刻发信（cron 每 15 分钟一轮，这里决定这轮是否轮到它）
+        due, why = schedule_state(sub)
+        print(f"  {why}")
+        if not due and not args.force:
             continue
 
         if not sub.get("llm_key_enc"):
