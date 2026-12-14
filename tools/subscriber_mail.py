@@ -73,7 +73,11 @@ def site_url(path: str, **params) -> str:
 UA = f"lit-subscriber-mail/1.0 (mailto:{CROSSREF_MAILTO or 'noreply@example.com'})"
 
 LEDGER_DIR = Path("subscribers/ledger")
-LOOKBACK_DAYS = 3
+# 回看天数。原来取 3 天，实测太紧：出版商是按批次登记 DOI 的（尤其 in-press 稿件），
+# 2026-12-14 这天用「机器学习」在 90 刊里查 3 天窗口得到 0 篇，而 7 天窗口有 18 篇
+# 未推送过的文章——于是当天静默不发信，用户只会觉得"坏了"。
+# 放宽到 7 天不会重复推送：台账按 DOI 去重，推过的不可能再来一次。
+LOOKBACK_DAYS = 7
 PER_KEYWORD = 20
 MAX_SUBS = 25
 # 期刊 ISSN 白名单一轮只读一次，别每个订阅都打一遍云库
@@ -798,6 +802,29 @@ def render_confirm(sub: dict) -> str:
     )
 
 
+def render_empty(sub: dict, since: date) -> str:
+    """空结果也要发一封：它是"链路还活着"的信号灯，否则用户无法区分没新论文和坏了。"""
+    kws = sub.get("keywords") or []
+    scope = "仅限你接入的期刊" if sub.get("restrict_journals") else "全部文献库"
+    unsub = site_url("unsubscribe.html", id=sub["id"], t=sub.get("unsubscribe_token") or "")
+    return (
+        '<div style="font-family:-apple-system,\'Segoe UI\',\'PingFang SC\',sans-serif;'
+        'max-width:560px;margin:0 auto;padding:24px 20px;color:#1f2937">'
+        '<h2 style="margin:0 0 12px;font-size:18px">今天没有新论文</h2>'
+        f'<p style="font-size:14px;line-height:1.85;color:#374151">关键词「{html.escape("、".join(kws) or "（空）")}」'
+        f'在 {since.isoformat()} 起的 {LOOKBACK_DAYS} 天窗口、{scope}范围内，'
+        '没有找到还没推送过的文章。</p>'
+        '<p style="font-size:13px;line-height:1.85;color:#6b7280">'
+        '这封空信是故意发的：收到它就说明检索链路正常，只是当天确实没有新的 DOI 登记。'
+        '出版商按批次登记，遇到期刊集中上线的前后几天，出现空窗是正常的——'
+        '换到 7 天窗口后这种空信会明显变少。</p>'
+        '<div style="margin-top:22px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:11.5px;color:#9ca3af">'
+        f'不想再收：<a href="{html.escape(unsub)}" style="color:#9ca3af">一键退订</a>'
+        f'　·　更多文献：<a href="{html.escape(site_url("index.html"))}" style="color:#9ca3af">文献在线</a></div>'
+        '</div>'
+    )
+
+
 # ---------------------------------------------------------------- SMTP
 def send_mail(to: str, subject: str, html_body: str,
               attachments: list[tuple[str, bytes]] | None = None) -> None:
@@ -1437,8 +1464,19 @@ def main(argv=None) -> int:
         if skipped:
             print(f"  无法检索的关键词（词典外且翻译失败）：{', '.join(skipped)}")
         if not items:
-            if not args.dry_run:
-                note = "今日无新论文" + (f"；跳过词典外关键词 {len(skipped)} 个" if skipped else "")
+            note = "今日无新论文" + (f"；跳过词典外关键词 {len(skipped)} 个" if skipped else "")
+            print(f"  {note}")
+            if args.dry_run:
+                continue
+            # 空结果也发一封：用户需要区分「今天确实没有」和「服务挂了」
+            try:
+                send_mail(email, f"关键词速递 · {today.isoformat()} · 今日无新论文",
+                          render_empty(dict(sub, keywords=kws), since))
+                patch_sub(sid, {"last_sent_at": datetime.now(timezone.utc).isoformat(),
+                                "last_status": note + "（已发空信）"})
+                print("  已发空结果通知")
+            except Exception as exc:  # noqa: BLE001
+                print(f"  空结果通知发送失败：{exc}")
                 patch_sub(sid, {"last_status": note})
             continue
         items = items[:max_items]
