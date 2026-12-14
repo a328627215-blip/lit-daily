@@ -1147,6 +1147,10 @@ def collect_attachments(items: list[dict], limit: int = 3,
         safe = re.sub(r"[^A-Za-z0-9.]+", "_", it["doi"]) + ".pdf"
         out.append((f"{i:02d}_{safe}", blob))
         total += size_mb
+    # 静默为空最难查：清单有货却一篇都对不上，多半是附件包按旧关键词生成的（改词后没重跑本机预热）。
+    if not out:
+        print(f"  [warn] 附件清单有 {len(idx)} 篇，但都不在本轮 {len(items)} 篇里"
+              f"（多半是附件包按旧关键词生成，需在本机重跑 stage_pdfs）")
     return out
 
 
