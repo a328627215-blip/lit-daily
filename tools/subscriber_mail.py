@@ -66,6 +66,8 @@ def biz_today() -> date:
 
 
 SEND_TIME_DEFAULT = "08:45"
+# 「现在发一封」的请求有效期：超过这个时长的 ping_at 视为过期，不再触发（免得旧请求半夜把信发了）
+PING_TTL_HOURS = 12
 
 
 def parse_send_time(raw) -> dtime:
@@ -81,13 +83,16 @@ def parse_send_time(raw) -> dtime:
 def schedule_state(sub: dict, now: datetime | None = None) -> tuple[bool, str]:
     """这一轮该不该给这条订阅发信：返回（是否到点, 说明）。
 
-    两道闸门：
+    三道路径，按优先级：
+    0) 用户在站点点了「现在发一封」（ping_at）→ 立刻发，不受时刻与「今天已发」限制，
+       但只认 12 小时内的请求，且必须在最后一次发送之后（防止旧请求反复重发）；
     1) 当天已发过（按北京时间比 last_sent_at 的日期）→ 一天最多一封；
     2) 还没到订阅设定的时刻 → 等下一轮（cron 每 15 分钟一轮）。
     到点后不设上限：GitHub 的定时任务会排队（实测曾迟 2 小时），晚到也补发。
     """
     now = now or datetime.now(TZ_CN)
     slot = parse_send_time(sub.get("send_time"))
+    sent: datetime | None = None
     stamp = sub.get("last_sent_at")
     if stamp:
         try:
@@ -95,10 +100,23 @@ def schedule_state(sub: dict, now: datetime | None = None) -> tuple[bool, str]:
             if sent.tzinfo is None:
                 sent = sent.replace(tzinfo=TZ_CN)
             sent = sent.astimezone(TZ_CN)
-            if sent.date() == now.date():
-                return False, f"今天 {sent.strftime('%H:%M')} 已推送过，等明天"
+        except ValueError:
+            sent = None
+
+    ping = sub.get("ping_at")
+    if ping:
+        try:
+            pt = datetime.fromisoformat(str(ping).replace("Z", "+00:00"))
+            if pt.tzinfo is None:
+                pt = pt.replace(tzinfo=timezone.utc)
+            fresh = datetime.now(timezone.utc) - pt.astimezone(timezone.utc) < timedelta(hours=PING_TTL_HOURS)
+            if fresh and (sent is None or pt > sent):
+                return True, "你点了「现在发一封」，本轮发出"
         except ValueError:
             pass
+
+    if sent and sent.date() == now.date():
+        return False, f"今天 {sent.strftime('%H:%M')} 已推送过，等明天"
     sched = now.replace(hour=slot.hour, minute=slot.minute, second=0, microsecond=0)
     if now < sched:
         return False, f"未到发送时间（设定 {slot.strftime('%H:%M')}，现在 {now.strftime('%H:%M')}）"
@@ -939,6 +957,71 @@ def summarize(item: dict, api_key: str, base_url: str, model: str, mock: bool) -
 
 
 # ---------------------------------------------------------------- 渲染
+# ---------------------------------------------------------------- 期刊评价（IF / 分区）
+# 中国读者判断「这篇值不值得点开」第一眼看的就是分区和影响因子，所以随每篇一起给。
+# 数据不联网取：tools/journal_metrics_refresh.py 按 ISSN 预生成 journal_metrics.json，
+# 分区取中科院 2025 升级版大类，IF 取 JCR 2025；表不存在时静默降级（不显示，不影响发信）。
+METRICS_PATH = Path(__file__).with_name("journal_metrics.json")
+_METRICS: dict | None = None
+_METRICS_BY_NAME: dict | None = None
+# 分区配色：1 区红、2 区橙、3 区蓝、4 区灰——和国内科研界习惯一致
+_ZONE_STYLE = {1: ("#b91c1c", "#fee2e2"), 2: ("#b45309", "#fef3c7"),
+               3: ("#1d4ed8", "#dbeafe"), 4: ("#4b5563", "#f3f4f6")}
+
+
+def _metrics_index() -> tuple[dict, dict]:
+    global _METRICS, _METRICS_BY_NAME
+    if _METRICS is None:
+        try:
+            raw = json.loads(METRICS_PATH.read_text("utf-8")).get("journals", {})
+        except Exception as exc:  # noqa: BLE001
+            print(f"  [warn] 期刊指标表读取失败（邮件不带分区与 IF）：{exc}")
+            raw = {}
+        _METRICS = {normalize_issn(k): v for k, v in raw.items()}
+        _METRICS_BY_NAME = {}
+        for issn, rec in _METRICS.items():
+            key = re.sub(r"[^a-z0-9]+", "", (rec.get("name") or "").lower())
+            if key:
+                _METRICS_BY_NAME.setdefault(key, issn)
+    return _METRICS, _METRICS_BY_NAME
+
+
+def journal_metrics(item: dict) -> dict | None:
+    """先按 ISSN 精确匹配（Crossref 原样给），再按刊名归一化兜底。"""
+    by_issn, by_name = _metrics_index()
+    for raw in item.get("issns") or []:
+        rec = by_issn.get(normalize_issn(raw))
+        if rec:
+            return rec
+    key = re.sub(r"[^a-z0-9]+", "", (item.get("journal") or "").lower())
+    issn = by_name.get(key) if by_name else None
+    return by_issn.get(issn) if issn else None
+
+
+def metric_pills(item: dict) -> str:
+    """「中科院 1 区 Top」「IF 14.4 · Q1」两枚小标签；查不到刊就返回空串。"""
+    m = journal_metrics(item)
+    if not m:
+        return ""
+    out: list[str] = []
+    zone = m.get("cas_zone")
+    if zone:
+        fg, bg = _ZONE_STYLE.get(zone, _ZONE_STYLE[4])
+        top = " Top" if m.get("cas_top") else ""
+        out.append(
+            f'<span style="display:inline-block;margin-left:6px;padding:0 5px;border-radius:3px;'
+            f'background:{bg};color:{fg};font-size:10px;font-weight:600">中科院 {zone} 区{top}</span>'
+        )
+    iff = m.get("if")
+    if iff:
+        q = f' · {m.get("jcr_q")}' if m.get("jcr_q") else ""
+        out.append(
+            f'<span style="display:inline-block;margin-left:4px;padding:0 5px;border-radius:3px;'
+            f'background:#eef2ff;color:#3730a3;font-size:10px;font-weight:600">IF {iff:g}{q}</span>'
+        )
+    return "".join(out)
+
+
 def render_html(sub: dict, items: list[dict], summaries: list[str],
                 attach_dois: set[str] | None = None) -> str:
     attach_dois = attach_dois or set()
@@ -975,7 +1058,7 @@ def render_html(sub: dict, items: list[dict], summaries: list[str],
             f'<tr><td style="padding:0 0 6px">'
             f'<div style="font-size:15px;font-weight:600;color:#111827;line-height:1.55">{i}. {html.escape(it["title"])}{badge}</div>'
             f'<div style="font-size:11.5px;color:#6b7280;margin-top:4px">'
-            f'{html.escape(it["journal"])} ｜ {html.escape(it["date"]) or "日期未知"} ｜ '
+            f'{html.escape(it["journal"])}{metric_pills(it)} ｜ {html.escape(it["date"]) or "日期未知"} ｜ '
             f'<a href="{html.escape(it["url"])}" style="color:#2563eb;text-decoration:none">DOI {html.escape(it["doi"])}</a>'
             f'{" ｜ " + html.escape(authors) if authors else ""}</div>'
             f'{affil_html}</td></tr>'
@@ -996,6 +1079,7 @@ def render_html(sub: dict, items: list[dict], summaries: list[str],
         '<h2 style="margin:6px 0 4px;font-size:20px;color:#111827">今日命中 ' + str(len(items)) + ' 篇新论文</h2>'
         '<div style="font-size:12px;color:#6b7280;margin-bottom:18px">'
         '单位取自 OpenAlex / Crossref；标 ≈ 的是按同组作者其他论文推断，非本文明注。'
+        '分区取中科院 2025 大类分区，IF 取 JCR 2025，均按 ISSN 匹配本刊。'
         '全文 PDF 请点 DOI 到出版页查看。本信由你自己的 AI 额度生成中文解读。</div>'
         + "".join(rows) +
         '<div style="margin-top:22px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:11.5px;color:#9ca3af">'
@@ -1037,6 +1121,15 @@ def render_empty(sub: dict, since: date) -> str:
         '这封空信是故意发的：收到它就说明检索链路正常，只是当天确实没有新的 DOI 登记。'
         '出版商按批次登记，遇到期刊集中上线的前后几天，出现空窗是正常的——'
         '换到 7 天窗口后这种空信会明显变少。</p>'
+        '<div style="margin:16px 0 0;padding:12px 14px;background:#f8fafc;'
+        'border-left:3px solid #c7d2fe;font-size:13px;line-height:1.9;color:#374151">'
+        '<b>想让命中变多，按这个顺序试：</b><br>'
+        '① <b>缺同义词</b>：多条关键词之间是「并集去重」，把 UHPC、ultra-high performance concrete '
+        '各加一条，比写成一条更稳；<br>'
+        '② <b>AND 太狠</b>：用 + 连接的两个概念要求同时出现在标题或摘要里，去掉一个通常立刻有结果；<br>'
+        '③ <b>范围太窄</b>：如果勾了「只在我接入的期刊里搜」，先取消，确认是不是期刊范围的问题；<br>'
+        '④ <b>中文词没翻出来</b>：词典外的中文词会调用你的 AI 额度翻译，失败就整条跳过——'
+        '换英文或更常见的说法。</div>'
         '<div style="margin-top:22px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:11.5px;color:#9ca3af">'
         f'不想再收：<a href="{html.escape(unsub)}" style="color:#9ca3af">一键退订</a>'
         f'　·　更多文献：<a href="{html.escape(site_url("index.html"))}" style="color:#9ca3af">文献在线</a></div>'
@@ -1663,13 +1756,13 @@ def main(argv=None) -> int:
         if not sub.get("llm_key_enc"):
             print("  未配置 AI 额度，跳过")
             if not args.dry_run:
-                _save({"last_status": "未配置 AI 额度，未发送"})
+                _save({"last_status": "未配置 AI 额度，未发送", "ping_at": None})
             continue
 
         if not kws:
             print("  无关键词，跳过")
             if not args.dry_run:
-                _save({"last_status": "无关键词，未发送"})
+                _save({"last_status": "无关键词，未发送", "ping_at": None})
             continue
 
         if args.mock_llm:
@@ -1718,11 +1811,11 @@ def main(argv=None) -> int:
                 send_mail(target, f"{'[预览] ' if test_to else ''}关键词速递 · {today.isoformat()} · 今日无新论文",
                           render_empty(dict(sub, keywords=kws), since))
                 _save({"last_sent_at": datetime.now(timezone.utc).isoformat(),
-                       "last_status": note + "（已发空信）"})
+                       "last_status": note + "（已发空信）", "ping_at": None})
                 print(f"  已发空结果通知 → {target}")
             except Exception as exc:  # noqa: BLE001
                 print(f"  空结果通知发送失败：{exc}")
-                _save({"last_status": note})
+                _save({"last_status": note, "ping_at": None})
             continue
         items = items[:max_items]
         # 先补单位/英文摘要，再交给 AI 写中文解读（摘要补齐能减少「摘要暂缺」）
@@ -1766,7 +1859,7 @@ def main(argv=None) -> int:
                       attachments)
         except Exception as exc:  # noqa: BLE001
             print(f"  发送失败：{exc}")
-            _save({"last_status": f"发送失败：{type(exc).__name__}"})
+            _save({"last_status": f"发送失败：{type(exc).__name__}", "ping_at": None})
             continue
 
         if test_to:
@@ -1777,7 +1870,8 @@ def main(argv=None) -> int:
         seen.update(it["doi"].lower() for it in items)
         save_ledger(sid, seen)
         _save({"last_sent_at": datetime.now(timezone.utc).isoformat(),
-               "last_status": f"已发送 {len(items)} 条" + (f"，附 PDF {len(attachments)} 个" if attachments else "")})
+               "last_status": f"已发送 {len(items)} 条" + (f"，附 PDF {len(attachments)} 个" if attachments else ""),
+               "ping_at": None})
         sent_total += 1
         print(f"  已发送 {len(items)} 条 → {target}" + (f"（含 {len(attachments)} 个 PDF）" if attachments else ""))
 

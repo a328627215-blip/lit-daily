@@ -40,6 +40,40 @@ const state = {
   busy: false
 };
 
+// 关键词样例：不是随便举的例子，每一条都是「同义词另加一条 + 用 + 收窄」的示范。
+// 新人最常见的两个坑就在这里——只写一个大词（命中几百篇没法看），
+// 或者把同义词塞进一条里（引擎按 + 切概念，塞进去反而搜不到）。
+const KW_SAMPLES = [
+  { kw: "3D printed concrete + anisotropy", tip: "3D 打印混凝土：打印方向导致的各向异性" },
+  { kw: "UHPC + spalling", tip: "超高性能混凝土：高温爆裂（同义词 UHPC 与 ultra-high performance concrete 各加一条更全）" },
+  { kw: "geopolymer + elevated temperature", tip: "地聚物：高温后的力学性能" },
+  { kw: "钢-混凝土组合 + 剪力墙", tip: "中文关键词会自动翻成英文；这类中文固定搭配翻得比英文直译准" },
+  { kw: "CFRP + fatigue", tip: "碳纤维增强复合材料：疲劳损伤" },
+  { kw: "machine learning + damage detection", tip: "机器学习做结构损伤识别" },
+  { kw: "metamaterial + band gap", tip: "超材料：带隙与波动控制" },
+  { kw: "shear wall + cyclic loading", tip: "剪力墙：低周往复加载" },
+  { kw: "blast loading + RC slab", tip: "爆炸荷载下的钢筋混凝土板" },
+  { kw: "strain rate + dynamic increase factor", tip: "应变率效应与 DIF" }
+];
+
+/** 关键词质量提示：只在真的有风险时说话，不制造焦虑。 */
+function kwAdviceHtml(kws) {
+  const n = kws.length;
+  if (!n) {
+    return '<b style="color:#b91c1c">还没有关键词——这个订阅不会收到任何论文。</b>至少填 1 个，建议 2–4 个概念。';
+  }
+  const hasAnd = kws.some(k => /[+＋]/.test(k.keyword || ""));
+  const shortSingle = n === 1 && !hasAnd && (kws[0].keyword || "").trim().length <= 22;
+  if (shortSingle) {
+    return '<b style="color:#b45309">只有 1 个宽词</b>，7 天窗口里常会命中上百篇，噪声大。' +
+      '建议用 + 加一个限定概念，例如把「concrete」写成「concrete + impact」。';
+  }
+  if (n > 6) {
+    return '关键词较多（' + n + ' 个），命中过少时先精简到 3–5 个核心概念。';
+  }
+  return '当前 ' + n + ' 个关键词，结果按 DOI 去重后合并；同义词另加一条比塞进同一条更全。';
+}
+
 /* ------------------------------------------------------------ 基础工具 */
 function $(id) {
   return document.getElementById(id);
@@ -256,7 +290,9 @@ function renderSubs() {
       s.enabled ? '<span class="badge A">启用中</span>' : '<span class="badge paywalled">已停用</span>',
       s.llm_key_enc ? '<span class="badge B">已配 AI 额度</span>' : '<span class="badge C">缺 AI 额度</span>',
       s.restrict_journals ? '<span class="badge evidence">限定期刊</span>' : "",
-      s.id === state.profileKey ? '<span class="badge evidence">主订阅</span>' : ""
+      s.id === state.profileKey ? '<span class="badge evidence">主订阅</span>' : "",
+      (s.ping_at && Date.now() - new Date(s.ping_at).getTime() < 12 * 3600 * 1000)
+        ? '<span class="badge C">已请求立即发送</span>' : ""
     ].join("");
     const freq = s.frequency === "weekly" ? "weekly" : "daily";
     return '' +
@@ -290,7 +326,17 @@ function renderSubs() {
               '<input type="text" maxlength="80" placeholder="如 超高温陶瓷，或 机器学习 + 断裂（+ 表示同时命中）" data-field="newkw">' +
               '<button type="button" class="btn small" data-act="kw-add" data-sid="' + esc(s.id) + '">添加</button>' +
             '</div>' +
-            '<span class="kw-empty">用 + 连接两个概念 = 必须同时命中，如 machine learning + fracture（中文也行：机器学习 + 断裂）。</span>' +
+            '<span class="kw-empty">' + kwAdviceHtml(kws) + '</span>' +
+            '<span class="kw-empty">语法：用 + 连接两个概念 = 标题或摘要里必须同时出现（machine learning + fracture、' +
+              '机器学习 + 断裂）。多条关键词之间是并集去重，所以同义词请另加一条，别硬塞进同一条。</span>' +
+            '<details class="kw-samples"><summary>关键词样例（工程 / 材料，点一下填进输入框再改）</summary>' +
+              '<div class="kw-sample-list">' +
+                KW_SAMPLES.map(x =>
+                  '<button type="button" class="btn small" data-act="kw-fill" data-sid="' + esc(s.id) +
+                  '" data-kw="' + esc(x.kw) + '" title="' + esc(x.tip) + '">' + esc(x.kw) + '</button>'
+                ).join("") +
+              '</div>' +
+            '</details>' +
           '</div>' +
           '<div class="field wide"><span>检索范围</span>' +
             '<label class="switch-field"><input type="checkbox" data-field="restrict_journals"' +
@@ -306,11 +352,12 @@ function renderSubs() {
         '</div>' +
         '<div class="sub-card-actions">' +
           '<button type="button" class="btn primary small" data-act="save" data-sid="' + esc(s.id) + '"' + dis + '>保存改动</button>' +
+          '<button type="button" class="btn small" data-act="ping" data-sid="' + esc(s.id) + '"' + dis + '>现在发一封给我</button>' +
           '<button type="button" class="btn small" data-act="toggle" data-sid="' + esc(s.id) + '"' + dis + '>' +
             (s.enabled ? "停用" : "启用") + '</button>' +
           '<button type="button" class="btn small" data-act="resend" data-sid="' + esc(s.id) + '"' + dis + '>重发确认信</button>' +
           '<button type="button" class="btn small danger" data-act="del" data-sid="' + esc(s.id) + '"' + dis + '>删除订阅</button>' +
-          '<span class="hint">检索源：' + esc(src.join(" + ")) + ' · 确认信由流水线每 3 小时补发一次</span>' +
+          '<span class="hint">检索源：' + esc(src.join(" + ")) + ' · 流水线每 15 分钟检查一次；「现在发一封」会在下一轮发出</span>' +
         '</div>' +
       '</div>';
   }).join("");
@@ -570,6 +617,50 @@ async function toggleSub(sid) {
   }
 }
 
+/** 「现在发一封」：只往云库写一个 ping_at，流水线下一轮（≤15 分钟）看到就发。
+ *  不在浏览器里直接调 GitHub，是因为那需要把写权限的 token 放进公开页面。
+ *  语义上它「占用今天这一次名额」：发出后 last_sent_at 记为今天，定时那封当天不再补。 */
+async function pingSub(sid) {
+  const sub = findSub(sid);
+  if (!sub) return;
+  if (!sub.confirmed) {
+    showToast("还没确认订阅：先去邮箱点确认链接", true);
+    return;
+  }
+  if (!sub.enabled) {
+    showToast("订阅已停用，先点「启用」再发", true);
+    return;
+  }
+  if (!sub.llm_key_enc) {
+    showToast("没配 AI 额度，流水线会跳过这封：先在卡片里填 API Key", true);
+    return;
+  }
+  if (!keywordsOf(sid).length) {
+    showToast("还没有关键词，发出去只会是一封空信", true);
+    return;
+  }
+  try {
+    await write(cloud.database.from("email_subscriptions").update({
+      ping_at: new Date().toISOString(),
+      updated_at: new Date().toISOString()
+    }).eq("id", sid));
+    showToast("已排入队列：最多 15 分钟发到 " + (sub.email || "你的邮箱") + "，会占用今天这一次名额");
+    await loadAll();
+  } catch (err) {
+    showToast("请求失败：" + (err && err.message ? err.message : err), true);
+  }
+}
+
+function fillKeywordSample(sid, kw) {
+  const card = document.querySelector('.sub-card[data-sid="' + sid + '"]');
+  if (!card) return;
+  const input = card.querySelector('[data-field="newkw"]');
+  if (!input) return;
+  input.value = kw || "";
+  input.focus();
+  showToast("已填入输入框，改完再点「添加」");
+}
+
 async function resendConfirm(sid) {
   const sub = findSub(sid);
   if (!sub) return;
@@ -811,6 +902,8 @@ function bindEvents() {
     if (!btn) return;
     const act = btn.dataset.act;
     if (act === "save") saveSub(btn.dataset.sid);
+    else if (act === "ping") pingSub(btn.dataset.sid);
+    else if (act === "kw-fill") fillKeywordSample(btn.dataset.sid, btn.dataset.kw);
     else if (act === "toggle") toggleSub(btn.dataset.sid);
     else if (act === "resend") resendConfirm(btn.dataset.sid);
     else if (act === "del") deleteSub(btn.dataset.sid);

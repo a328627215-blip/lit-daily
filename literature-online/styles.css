@@ -666,6 +666,19 @@ code { background: #f0f2f5; padding: 1px 5px; border-radius: 4px; font-size: 11p
 .kw-empty { font-size: 11px; color: var(--muted); }
 .kw-add { display: flex; gap: 6px; }
 .kw-add input { flex: 1 1 auto; }
+/* 关键词样例：默认收起，避免把卡片撑高；展开后按 chips 排列 */
+.kw-samples { margin-top: 8px; }
+.kw-samples > summary {
+  cursor: pointer;
+  font-size: 11.5px;
+  color: var(--accent, #2f6fed);
+  list-style: none;
+}
+.kw-samples > summary::-webkit-details-marker { display: none; }
+.kw-samples > summary::before { content: "▸ "; }
+.kw-samples[open] > summary::before { content: "▾ "; }
+.kw-samples[open] > summary { margin-bottom: 8px; }
+.kw-sample-list { display: flex; flex-wrap: wrap; gap: 6px; }
 
 /* 期刊列表 */
 .j-add {
