@@ -255,6 +255,7 @@ function renderSubs() {
       s.confirmed ? '<span class="badge local">已确认</span>' : '<span class="badge C">待确认</span>',
       s.enabled ? '<span class="badge A">启用中</span>' : '<span class="badge paywalled">已停用</span>',
       s.llm_key_enc ? '<span class="badge B">已配 AI 额度</span>' : '<span class="badge C">缺 AI 额度</span>',
+      s.restrict_journals ? '<span class="badge evidence">限定期刊</span>' : "",
       s.id === state.profileKey ? '<span class="badge evidence">主订阅</span>' : ""
     ].join("");
     const freq = s.frequency === "weekly" ? "weekly" : "daily";
@@ -264,7 +265,8 @@ function renderSubs() {
           '<div class="badges">' + badges + '</div>' +
           '<div class="sub-card-title">' + esc(s.email || "（未填邮箱）") + '</div>' +
           '<div class="sub-card-meta">' +
-            "上次发送：" + (s.last_sent_at ? fmtTime(s.last_sent_at) : "从未") +
+            (freq === "weekly" ? "每周一 " : "每天 ") + esc(sendTimeOf(s)) + " 发送 · 上次：" +
+            (s.last_sent_at ? fmtTime(s.last_sent_at) : "从未") +
             (s.last_status ? " · " + esc(s.last_status) : "") +
           '</div>' +
         '</div>' +
@@ -277,12 +279,24 @@ function renderSubs() {
           '<label class="field"><span>每期条数</span><select class="select" data-field="max_items">' +
             [5, 8, 12, 20].map(n => '<option value="' + n + '"' + ((s.max_items || 8) === n ? " selected" : "") + '>' + n + ' 条</option>').join("") +
           '</select></label>' +
+          '<label class="field wide"><span>发送时间（北京时间）</span>' +
+            '<input type="time" step="300" data-field="send_time" value="' + esc(sendTimeOf(s)) + '" style="max-width:160px"' + dis + '>' +
+            '<span class="kw-empty">流水线每 15 分钟检查一次，到点的那一轮发出；GitHub 排队时可能晚几分钟到半小时，晚到当天也会补发。' +
+            '选 08:45 之前的话，当天 PDF 附件通常还没生成，只有 DOI 链接。</span>' +
+          '</label>' +
           '<div class="field wide sub-kw"><span>关键词</span>' +
             '<div class="kw-row">' + chips + '</div>' +
             '<div class="kw-add">' +
-              '<input type="text" maxlength="40" placeholder="加一个关键词，如 超高温陶瓷" data-field="newkw">' +
+              '<input type="text" maxlength="80" placeholder="如 超高温陶瓷，或 机器学习 + 断裂（+ 表示同时命中）" data-field="newkw">' +
               '<button type="button" class="btn small" data-act="kw-add" data-sid="' + esc(s.id) + '">添加</button>' +
             '</div>' +
+            '<span class="kw-empty">用 + 连接两个概念 = 必须同时命中，如 machine learning + fracture（中文也行：机器学习 + 断裂）。</span>' +
+          '</div>' +
+          '<div class="field wide"><span>检索范围</span>' +
+            '<label class="switch-field"><input type="checkbox" data-field="restrict_journals"' +
+              (s.restrict_journals ? " checked" : "") + dis + '><span>只在我接入的期刊里搜（' +
+              state.journals.filter(j => j.enabled).length + ' 本）</span></label>' +
+            '<span class="kw-empty">不勾就是全库检索：没领域限定的词（如「机器学习」）会漂到医学、农学去。</span>' +
           '</div>' +
           '<label class="field wide"><span>AI 额度（API Key 只存密文，永不回显）</span>' +
             '<input type="password" maxlength="200" autocomplete="off" data-field="llmkey" ' +
@@ -486,6 +500,12 @@ function findSub(sid) {
   return state.subs.find(s => s.id === sid);
 }
 
+/** 订阅的发送时刻（北京时间 HH:MM）；空值或脏数据都退回默认 08:45。 */
+function sendTimeOf(sub) {
+  const v = String((sub && sub.send_time) || "").trim();
+  return /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : "08:45";
+}
+
 async function saveSub(sid) {
   const card = document.querySelector('.sub-card[data-sid="' + sid + '"]');
   const sub = findSub(sid);
@@ -493,6 +513,13 @@ async function saveSub(sid) {
   const email = card.querySelector('[data-field="email"]').value.trim();
   const frequency = card.querySelector('[data-field="frequency"]').value === "weekly" ? "weekly" : "daily";
   const maxItems = Number(card.querySelector('[data-field="max_items"]').value) || 8;
+  const timeBox = card.querySelector('[data-field="send_time"]');
+  const sendTime = ((timeBox && timeBox.value) || "08:45").trim();
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(sendTime)) {
+    showToast("发送时间格式应为 HH:MM（24 小时制）", true);
+    return;
+  }
+  const restrictBox = card.querySelector('[data-field="restrict_journals"]');
   const rawKey = (card.querySelector('[data-field="llmkey"]').value || "").trim();
 
   if (!validEmail(email)) {
@@ -503,6 +530,8 @@ async function saveSub(sid) {
     email: email,
     frequency: frequency,
     max_items: maxItems,
+    send_time: sendTime,
+    restrict_journals: restrictBox ? restrictBox.checked : false,
     owner_profile: sub.owner_profile || state.profileKey,
     updated_at: new Date().toISOString()
   };
@@ -585,8 +614,8 @@ async function addKeyword(sid) {
   const input = card.querySelector('[data-field="newkw"]');
   const kw = (input.value || "").trim();
   if (!kw) return;
-  if (kw.length > 40) {
-    showToast("关键词最多 40 字", true);
+  if (kw.length > 80) {
+    showToast("关键词最多 80 字", true);
     return;
   }
   if (keywordsOf(sid).some(k => k.keyword === kw)) {
@@ -628,8 +657,10 @@ async function addSub() {
       email: trimmed,
       frequency: "daily",
       max_items: 8,
+      send_time: "08:45",
       enabled: true,
       confirmed: false,
+      restrict_journals: true,
       confirm_token: randomToken(),
       unsubscribe_token: randomToken(),
       owner_profile: state.profileKey,
