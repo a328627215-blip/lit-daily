@@ -824,31 +824,69 @@ def _epmc_abstracts(dois: list[str]) -> dict[str, str]:
     return out
 
 
-def fill_abstracts(items: list[dict]) -> None:
-    """把「摘要为空」的条目尽量补成真实摘要，三处来源依次尝试。
+def _local_abstracts() -> dict[str, str]:
+    """读本机预生成的 abstracts.json（今天那份 release 里）。
 
-    顺序有讲究：Semantic Scholar 一次能问 50 个 DOI，最省；Elsevier 的摘要在
-    XML 里就有、准确度最高但只能逐篇；Europe PMC 免费兜底。
-    **补不上的就留空**，绝不交给模型编——编出来的摘要带具体数值，
-    会直接影响「这篇要不要点开」的判断，比空白危险得多。
+    为什么要有这一层：Elsevier 的全文/摘要按**请求来源网络**判权，云端 runner 一律 403，
+    Semantic Scholar 对机房 IP 动不动 429。本机（住宅网）这两个都通，所以摘要在本机取、
+    随附件包一起上云，云端只负责拼进邮件。
+    """
+    if not (ATTACH_TOKEN and ATTACH_REPO):
+        return {}
+    try:
+        tag = biz_today().isoformat()
+        rel = _gh_json(f"https://api.github.com/repos/{ATTACH_REPO}/releases/tags/{tag}")
+        assets = {a["name"]: a for a in rel.get("assets") or []}
+        obj = assets.get("abstracts.json")
+        if not obj:
+            return {}
+        data = json.loads(_gh_download(obj["url"]).decode("utf-8", "replace") or "{}")
+        got = {k.lower(): v for k, v in (data.get("items") or {}).items() if isinstance(v, str) and v.strip()}
+        print(f"  本机摘要包：{len(got)} 篇")
+        return got
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [warn] 读本机摘要包失败：{exc}")
+        return {}
+
+
+def fill_abstracts(items: list[dict], els_cap: int = ABSTRACT_ELS_MAX) -> None:
+    """把「摘要为空」的条目尽量补成真实摘要，四处来源依次尝试。
+
+    顺序按可靠性/成本排：本机摘要包（最准，免费）→ Semantic Scholar 批量（一次 50 个）
+    → Elsevier XML（准但逐篇、且云端常 403）→ Europe PMC（免费兜底）。
+    **补不上的就留空**，绝不交给模型编——编出来的摘要会带具体数值，
+    直接影响「这篇要不要点开」的判断，比空白危险得多。
     """
     todo = [it for it in items if not (it.get("abstract") or "").strip()]
     if not todo:
         return
     n0 = len(todo)
 
-    got = _s2_abstracts([it["doi"].lower() for it in todo])
+    got = _local_abstracts()
     for it in todo:
         ab = got.get(it["doi"].lower())
         if ab:
-            it["abstract"], it["abstract_src"] = ab, "s2"
+            it["abstract"], it["abstract_src"] = ab, "local"
 
     todo = [it for it in todo if not it.get("abstract")]
-    els = [it for it in todo if it["doi"].lower().startswith("10.1016/")][:ABSTRACT_ELS_MAX]
-    for it in els:
+    if todo:
+        got = _s2_abstracts([it["doi"].lower() for it in todo])
+        for it in todo:
+            ab = got.get(it["doi"].lower())
+            if ab:
+                it["abstract"], it["abstract_src"] = ab, "s2"
+
+    todo = [it for it in todo if not it.get("abstract")]
+    els = [it for it in todo if it["doi"].lower().startswith("10.1016/")][:max(0, els_cap)]
+    for i, it in enumerate(els):
         ab = _els_abstract(it["doi"])
         if ab:
             it["abstract"], it["abstract_src"] = ab, "elsevier"
+            continue
+        # 第一篇就失败通常不是网络抖动，而是整个来源被拒（云端 403），后面的别再打
+        if i == 0 and not ab:
+            print("  [info] Elsevier 摘要不可用，本轮跳过该来源")
+            break
 
     todo = [it for it in todo if not it.get("abstract")]
     if todo:
