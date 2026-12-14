@@ -83,9 +83,12 @@ def parse_send_time(raw) -> dtime:
 def schedule_state(sub: dict, now: datetime | None = None) -> tuple[bool, str]:
     """这一轮该不该给这条订阅发信：返回（是否到点, 说明）。
 
-    三道路径，按优先级：
+    四道路径，按优先级：
     0) 用户在站点点了「现在发一封」（ping_at）→ 立刻发，不受时刻与「今天已发」限制，
        但只认 12 小时内的请求，且必须在最后一次发送之后（防止旧请求反复重发）；
+    0.5) auto_send = false（站点上「自动推送」关着）→ 本轮不发。库里默认就是 false，
+       即新的/未表态的订阅一律只手动发；要每日自动推，必须在站点上把开关打开。
+       这条闸门刻意放在 ping 之后：关掉自动推送不影响「现在发一封」。
     1) 当天已发过（按北京时间比 last_sent_at 的日期）→ 一天最多一封；
     2) 还没到订阅设定的时刻 → 等下一轮（cron 每 15 分钟一轮）。
     到点后不设上限：GitHub 的定时任务会排队（实测曾迟 2 小时），晚到也补发。
@@ -114,6 +117,11 @@ def schedule_state(sub: dict, now: datetime | None = None) -> tuple[bool, str]:
                 return True, "你点了「现在发一封」，本轮发出"
         except ValueError:
             pass
+
+    # 自动推送开关：关着就这一轮不发（只认「现在发一封」）。用 is False 而不是 not，
+    # 老数据/缺列时字段是 None，按「没表态 = 开」处理，免得升级后悄悄停掉别人的订阅。
+    if sub.get("auto_send") is False:
+        return False, "自动推送已关闭，只在站点点「现在发一封」时才发"
 
     if sent and sent.date() == now.date():
         return False, f"今天 {sent.strftime('%H:%M')} 已推送过，等明天"

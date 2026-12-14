@@ -288,6 +288,7 @@ function renderSubs() {
     const badges = [
       s.confirmed ? '<span class="badge local">已确认</span>' : '<span class="badge C">待确认</span>',
       s.enabled ? '<span class="badge A">启用中</span>' : '<span class="badge paywalled">已停用</span>',
+      s.auto_send === true ? '<span class="badge local">自动推送</span>' : '<span class="badge paywalled">仅手动</span>',
       s.llm_key_enc ? '<span class="badge B">已配 AI 额度</span>' : '<span class="badge C">缺 AI 额度</span>',
       s.restrict_journals ? '<span class="badge evidence">限定期刊</span>' : "",
       s.id === state.profileKey ? '<span class="badge evidence">主订阅</span>' : "",
@@ -295,13 +296,16 @@ function renderSubs() {
         ? '<span class="badge C">已请求立即发送</span>' : ""
     ].join("");
     const freq = s.frequency === "weekly" ? "weekly" : "daily";
+    const auto = s.auto_send === true;
+    const schedLine = auto
+      ? (freq === "weekly" ? "每周一 " : "每天 ") + esc(sendTimeOf(s)) + " 自动发送"
+      : "不自动发送，只在点「现在发一封」时发";
     return '' +
       '<div class="sub-card" data-sid="' + esc(s.id) + '">' +
         '<div class="sub-card-head">' +
           '<div class="badges">' + badges + '</div>' +
           '<div class="sub-card-title">' + esc(s.email || "（未填邮箱）") + '</div>' +
-          '<div class="sub-card-meta">' +
-            (freq === "weekly" ? "每周一 " : "每天 ") + esc(sendTimeOf(s)) + " 发送 · 上次：" +
+          '<div class="sub-card-meta">' + schedLine + " · 上次：" +
             (s.last_sent_at ? fmtTime(s.last_sent_at) : "从未") +
             (s.last_status ? " · " + esc(s.last_status) : "") +
           '</div>' +
@@ -316,6 +320,8 @@ function renderSubs() {
             [5, 8, 12, 20].map(n => '<option value="' + n + '"' + ((s.max_items || 8) === n ? " selected" : "") + '>' + n + ' 条</option>').join("") +
           '</select></label>' +
           '<label class="field wide"><span>发送时间（北京时间）</span>' +
+            '<label class="switch-field"><input type="checkbox" data-field="auto_send"' +
+              (auto ? " checked" : "") + dis + '><span>按这个时间自动推送（不勾 = 只在你点「现在发一封」时发）</span></label>' +
             '<input type="time" step="300" data-field="send_time" value="' + esc(sendTimeOf(s)) + '" style="max-width:160px"' + dis + '>' +
             '<span class="kw-empty">流水线每 15 分钟检查一次，到点的那一轮发出；GitHub 排队时可能晚几分钟到半小时，晚到当天也会补发。' +
             '选 08:45 之前的话，当天 PDF 附件通常还没生成，只有 DOI 链接。</span>' +
@@ -352,6 +358,8 @@ function renderSubs() {
         '</div>' +
         '<div class="sub-card-actions">' +
           '<button type="button" class="btn primary small" data-act="save" data-sid="' + esc(s.id) + '"' + dis + '>保存改动</button>' +
+          '<button type="button" class="btn small" data-act="auto" data-sid="' + esc(s.id) + '"' + dis + '>' +
+            (auto ? "关掉自动推送" : "开启自动推送") + '</button>' +
           '<button type="button" class="btn small" data-act="ping" data-sid="' + esc(s.id) + '"' + dis + '>现在发一封给我</button>' +
           '<button type="button" class="btn small" data-act="toggle" data-sid="' + esc(s.id) + '"' + dis + '>' +
             (s.enabled ? "停用" : "启用") + '</button>' +
@@ -567,6 +575,7 @@ async function saveSub(sid) {
     return;
   }
   const restrictBox = card.querySelector('[data-field="restrict_journals"]');
+  const autoBox = card.querySelector('[data-field="auto_send"]');
   const rawKey = (card.querySelector('[data-field="llmkey"]').value || "").trim();
 
   if (!validEmail(email)) {
@@ -579,6 +588,7 @@ async function saveSub(sid) {
     max_items: maxItems,
     send_time: sendTime,
     restrict_journals: restrictBox ? restrictBox.checked : false,
+    auto_send: autoBox ? autoBox.checked : false,
     owner_profile: sub.owner_profile || state.profileKey,
     updated_at: new Date().toISOString()
   };
@@ -611,6 +621,21 @@ async function toggleSub(sid) {
     await write(cloud.database.from("email_subscriptions")
       .update({ enabled: !sub.enabled, updated_at: new Date().toISOString() }).eq("id", sid));
     showToast(sub.enabled ? "已停用：不再推送内容（订阅还在）" : "已启用：下一个推送日生效");
+    await loadAll();
+  } catch (err) {
+    showToast("操作失败：" + (err && err.message ? err.message : err), true);
+  }
+}
+
+/** 「自动推送」开关：关掉之后流水线不再按发送时间自动发，只剩「现在发一封」。 */
+async function toggleAuto(sid) {
+  const sub = findSub(sid);
+  if (!sub) return;
+  const next = sub.auto_send !== true;
+  try {
+    await write(cloud.database.from("email_subscriptions")
+      .update({ auto_send: next, updated_at: new Date().toISOString() }).eq("id", sid));
+    showToast(next ? "已开启自动推送：每天到点自动发一封" : "已关闭自动推送：以后只在你要的时候发");
     await loadAll();
   } catch (err) {
     showToast("操作失败：" + (err && err.message ? err.message : err), true);
@@ -905,6 +930,7 @@ function bindEvents() {
     else if (act === "ping") pingSub(btn.dataset.sid);
     else if (act === "kw-fill") fillKeywordSample(btn.dataset.sid, btn.dataset.kw);
     else if (act === "toggle") toggleSub(btn.dataset.sid);
+    else if (act === "auto") toggleAuto(btn.dataset.sid);
     else if (act === "resend") resendConfirm(btn.dataset.sid);
     else if (act === "del") deleteSub(btn.dataset.sid);
     else if (act === "kw-add") addKeyword(btn.dataset.sid);

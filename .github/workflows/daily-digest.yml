@@ -13,11 +13,11 @@ on:
         type: choice
         options: ["false", "true"]
       no_email:
-        description: "只生成归档与 PDF，不发邮件"
+        description: "只生成归档与 PDF，不发邮件（默认就是不发；选 false 才手动发一封）"
         required: false
-        default: "false"
+        default: "true"
         type: choice
-        options: ["false", "true"]
+        options: ["true", "false"]
 
 permissions:
   contents: write
@@ -78,7 +78,13 @@ jobs:
           if [ "${{ github.event.inputs.include_seen }}" = "true" ]; then
             EXTRA="$EXTRA --include-seen"
           fi
-          if [ "${{ github.event.inputs.no_email }}" = "true" ]; then
+          # 邮件一律不发（2026-12-14 用户要求：只在他说发的时候发）。
+          # 定时任务没有 inputs，这里的空值就当不发；只有手动跑且 no_email=false 才发。
+          NO_MAIL="true"
+          if [ "${{ github.event.inputs.no_email }}" = "false" ]; then
+            NO_MAIL="false"
+          fi
+          if [ "$NO_MAIL" = "true" ]; then
             EXTRA="$EXTRA --no-email"
           fi
           python daily-literature-digest/scripts/run_daily.py \
