@@ -2,10 +2,11 @@ name: 订阅者关键词推送
 
 on:
   schedule:
-    # UTC 00:45 = 北京时间 08:45，比主流程晚 15 分钟，错开 SMTP 与 Crossref
-    - cron: "45 0 * * *"
-    # 每 3 小时只补发确认信：新订阅不该等一整天才能确认
-    - cron: "15 */3 * * *"
+    # 每 15 分钟一轮：每条订阅按自己设定的 send_time（北京时间）在对应那一轮发出。
+    # 用 */15 而不是 */30，是为了让默认的 08:45 能准点（:00/:15/:30/:45）。
+    # 未到点的订阅在脚本里直接跳过，不会额外消耗 Crossref/OpenAlex 请求。
+    # 确认信也顺带在 15 分钟内补发，不再需要单独一条 3 小时的 cron。
+    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -80,9 +81,6 @@ jobs:
           fi
           if [ "${{ github.event.inputs.mock_llm }}" = "true" ]; then
             EXTRA="$EXTRA --mock-llm"
-          fi
-          if [ "${{ github.event.schedule }}" = "15 */3 * * *" ]; then
-            EXTRA="$EXTRA --confirm-only"
           fi
           if [ "${{ github.event.inputs.confirm_only }}" = "true" ]; then
             EXTRA="$EXTRA --confirm-only"
