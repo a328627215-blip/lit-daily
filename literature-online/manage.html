@@ -1,1 +1,111 @@
-x
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台账管理 · 文献在线</title>
+  <link rel="stylesheet" href="styles.css?v=20261215a">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>台账管理</h1>
+        <p class="subtitle">我的订阅 · 期刊库 · 数据源</p>
+      </div>
+      <div class="topbar-actions">
+        <span id="cloudInfo" class="sync-info">正在连接云端…</span>
+        <a id="backLink" class="btn" href="./#subscribe">回主站</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="statusBar" class="status-bar hidden"></div>
+
+    <div id="roNotice" class="sub-unavailable hidden">
+      <p class="sub-unavailable-title">这个页面上只能看，不能改</p>
+      <p class="sub-unavailable-text">
+        你现在打开的是 GitHub Pages 的静态镜像。云端数据库按来源域名放行，只接受托管站写入，
+        所以在当前页面点任何「保存」都会失败。
+      </p>
+      <a id="roBtn" class="btn primary small" href="https://literature-online.app.workbuddy.host/manage.html?sharecode=VSY5O7I52R">去托管站管理 →</a>
+    </div>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" type="button" data-tab="subs">我的订阅<span id="tabSubsCount" class="tab-badge">0</span></button>
+      <button class="tab" type="button" data-tab="journals">期刊库<span id="tabJournalsCount" class="tab-badge">0</span></button>
+      <button class="tab" type="button" data-tab="sources">数据源<span id="tabSourcesCount" class="tab-badge">0</span></button>
+    </nav>
+
+    <!-- ============ 我的订阅 ============ -->
+    <section id="panelSubs" class="panel">
+      <div class="section-head">
+        <h2>我的订阅</h2>
+        <span class="hint">每台浏览器一个档案 ID，删除后无法恢复，需重新确认邮箱</span>
+      </div>
+      <div id="subList" class="sub-list"></div>
+      <div class="manage-foot">
+        <button id="addSubBtn" class="btn primary small" type="button">＋ 再订阅一个邮箱</button>
+        <span class="hint">同一档案可绑多个收件邮箱，各自独立的关键词、频率和 AI 额度</span>
+      </div>
+    </section>
+
+    <!-- ============ 期刊库 ============ -->
+    <section id="panelJournals" class="panel hidden">
+      <div class="section-head">
+        <h2>期刊库</h2>
+        <span id="journalSummary" class="hint"></span>
+      </div>
+      <div class="j-add">
+        <input id="jIssn" class="search" type="text" maxlength="20" placeholder="输入 ISSN 添加期刊，如 0958-9465 或 09589465">
+        <select id="jPriority" class="select" title="入库规则">
+          <option value="P1">P1 · 关键词命中才收</option>
+          <option value="P2" selected>P2 · 题名命中才收</option>
+          <option value="P0">P0 · 全部收（谨慎）</option>
+        </select>
+        <button id="jAddBtn" class="btn primary small" type="button">查询并添加</button>
+        <span id="jAddHint" class="hint"></span>
+      </div>
+      <div class="j-toolbar">
+        <input id="jSearch" class="search" type="search" placeholder="搜索刊名、ISSN、出版社">
+        <select id="jFilter" class="select">
+          <option value="">全部期刊</option>
+          <option value="on">只看已启用</option>
+          <option value="off">只看已停用</option>
+          <option value="custom">只看我添加的</option>
+        </select>
+        <select id="jSort" class="select">
+          <option value="articles">按入库量</option>
+          <option value="title">按刊名</option>
+          <option value="recent">按最近入库</option>
+        </select>
+      </div>
+      <div id="journalList" class="j-list"></div>
+    </section>
+
+    <!-- ============ 数据源 ============ -->
+    <section id="panelSources" class="panel hidden">
+      <div class="section-head">
+        <h2>数据源</h2>
+        <span class="hint">这里的状态来自云端流水线的真实配置，不是写死的说明</span>
+      </div>
+      <div id="sourceList" class="src-grid"></div>
+      <div class="manage-note">
+        <strong>为什么不能在这里「新增一个数据库」？</strong>
+        接入一个新源要有三样东西：公开可查的 API（支持 ISSN 或关键词检索）、一套字段映射到现有
+        <code>data.json</code> 结构、以及流水线里的一段调用代码。前者可能免费，后两样必须改代码，
+        网页上点一下做不到。想接新源（Scopus、Web of Science、PubMed、Semantic Scholar…），
+        把源的名称和 API 文档发我，我加进去——这也顺便保证了不会因为乱填地址把抓取端变成
+        任意地址请求器。
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="site-config.js?v=20261213k"></script>
+  <script src="vendor/workbuddy-cloud-sdk.js"></script>
+  <script src="manage.js?v=20261215b"></script>
+</body>
+</html>
