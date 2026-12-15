@@ -786,7 +786,7 @@ function renderSubscription() {
   if (!s) {
     cancelBtn.classList.add("hidden");
     statusEl.textContent = state.keywords.length
-      ? "尚未设置订阅。填好邮箱后点「保存订阅」，每天 08:30 自动发送。"
+      ? "尚未设置订阅。填好邮箱和发送时间后点「保存订阅」，到点自动发送。"
       : "尚未设置订阅。先在上方添加兴趣关键词，邮件才知道要推什么。";
     return;
   }
@@ -796,6 +796,11 @@ function renderSubscription() {
   document.getElementById("subFreq").value = s.frequency === "weekly" ? "weekly" : "daily";
   document.getElementById("subMax").value = String(s.max_items || 8);
   document.getElementById("subEnabled").checked = Boolean(s.enabled);
+  const subTimeEl = document.getElementById("subTime");
+  if (subTimeEl && document.activeElement !== subTimeEl) {
+    const st = String(s.send_time || "").trim();
+    subTimeEl.value = /^([01]\d|2[0-3]):[0-5]\d$/.test(st) ? st : "08:45";
+  }
   const llmBase = s.llm_base_url || "";
   const llmModel = s.llm_model || "";
   const provEl = document.getElementById("subLlmProvider");
@@ -816,7 +821,11 @@ function renderSubscription() {
   }
   cancelBtn.classList.remove("hidden");
 
-  const freq = s.frequency === "weekly" ? "每周一 08:45" : "每天 08:45";
+  const freqTime = (function () {
+    const st = String(s.send_time || "").trim();
+    return /^([01]\d|2[0-3]):[0-5]\d$/.test(st) ? st : "08:45";
+  })();
+  const freq = (s.frequency === "weekly" ? "每周一 " : "每天 ") + freqTime;
   const kwText = state.keywords.length ? "关键词 " + state.keywords.length + " 个" : "尚未设置关键词，暂时收不到内容";
   const last = s.last_sent_at ? " · 上次发送 " + formatTime(s.last_sent_at) : "";
   const lastStatus = s.last_status ? " · 状态：" + s.last_status : "";
@@ -922,6 +931,9 @@ async function saveSubscription() {
   const frequency = document.getElementById("subFreq").value === "weekly" ? "weekly" : "daily";
   const maxItems = Number(document.getElementById("subMax").value) || 8;
   const enabled = document.getElementById("subEnabled").checked;
+  // 每天发送时间（北京时间 HH:MM）；空值/脏值都退回 08:45。后端 schedule_state 每 15 分钟轮询一次。
+  const rawTime = (document.getElementById("subTime").value || "").trim();
+  const sendTime = /^([01]\d|2[0-3]):[0-5]\d$/.test(rawTime) ? rawTime : "08:45";
   const provider = document.getElementById("subLlmProvider").value;
   const preset = LLM_PRESETS[provider] || { base: "", model: "" };
   const baseUrl = (document.getElementById("subLlmBase").value || "").trim() || preset.base;
@@ -935,6 +947,7 @@ async function saveSubscription() {
     email: email,
     frequency: frequency,
     max_items: maxItems,
+    send_time: sendTime,
     enabled: enabled,
     updated_at: new Date().toISOString(),
     llm_base_url: baseUrl,
@@ -971,8 +984,10 @@ async function saveSubscription() {
       showToast("订阅已保存，去邮箱点确认链接后才会开始推送", true);
     } else if (!state.keywords.length) {
       showToast("订阅已保存，但还没有关键词，先添加关键词才会收到论文", true);
+    } else if (!state.subscription.auto_send) {
+      showToast("订阅已保存。自动推送默认关闭：在「订阅与期刊管理」里打开「自动推送」后，每天 " + sendTime + " 定时发送");
     } else {
-      showToast("订阅已保存，明早 08:45 起按关键词推送到 " + email);
+      showToast("订阅已保存，每天 " + sendTime + "（北京时间）起按关键词推送到 " + email);
     }
   } catch (err) {
     showToast("保存失败：" + (err && err.message ? err.message : "未知错误"), true);
