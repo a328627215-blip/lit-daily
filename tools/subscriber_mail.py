@@ -875,6 +875,49 @@ def _local_abstracts() -> dict[str, str]:
         return {}
 
 
+def _local_fulltexts() -> dict[str, str]:
+    """读本机预生成的 fulltexts.json（今天那份 release 里）：无摘要论文的全文 XML 节选。
+
+    同样只能本机取：云端 runner 打 Elsevier 全文接口一律 403。本机在出 PDF 时顺带留一份，
+    再给缺摘要的论文补最多几篇（见 stage_pdfs.FULLTEXT_MAX_PER_RUN），云端据此写解读。
+    """
+    if not (ATTACH_TOKEN and ATTACH_REPO):
+        return {}
+    try:
+        tag = biz_today().isoformat()
+        rel = _gh_json(f"https://api.github.com/repos/{ATTACH_REPO}/releases/tags/{tag}")
+        assets = {a["name"]: a for a in rel.get("assets") or []}
+        obj = assets.get("fulltexts.json")
+        if not obj:
+            return {}
+        data = json.loads(_gh_download(obj["url"]).decode("utf-8", "replace") or "{}")
+        got = {k.lower(): v for k, v in (data.get("items") or {}).items() if isinstance(v, str) and v.strip()}
+        print(f"  本机全文节选包：{len(got)} 篇")
+        return got
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [warn] 读本机全文节选包失败：{exc}")
+        return {}
+
+
+def attach_local_fulltexts(items: list[dict]) -> None:
+    """给仍缺摘要的条目挂上本机全文节选（有则用，没有就走标题推测）。"""
+    if not any(not (it.get("abstract") or "").strip() for it in items):
+        return
+    got = _local_fulltexts()
+    if not got:
+        return
+    n = 0
+    for it in items:
+        if (it.get("abstract") or "").strip():
+            continue
+        txt = got.get(it["doi"].lower())
+        if txt:
+            it["fulltext"] = txt
+            it["summary_src"] = "fulltext"
+            n += 1
+    print(f"  全文节选可用：{n} 篇（缺摘要条目将基于原文写解读）")
+
+
 def fill_abstracts(items: list[dict], els_cap: int = ABSTRACT_ELS_MAX) -> None:
     """把「摘要为空」的条目尽量补成真实摘要，四处来源依次尝试。
 
@@ -947,6 +990,17 @@ TITLE_ONLY_PROMPT = (
     "最后单独一行写：〔据标题推测〕"
 )
 
+# 没摘要但有全文节选时：让模型读原文节选写解读，禁止编造节选外内容
+FULLTEXT_PROMPT = (
+    "你是土木/材料/力学方向的科研助理。这篇论文出版方没有提供摘要，"
+    "下面给出论文全文节选，请严格基于节选内容写中文解读，不得编造节选中没有的数值或结论。"
+    "只输出下面这样的纯文本，不要 markdown 标题、不要客套话：\n"
+    "摘要：<问题→方法→发现，发现须带节选中的具体数值或量级；节选没写数值就写清结论>\n"
+    "创新点：<一句话，须能在节选中找到依据>\n"
+    "边界：<一句有节选依据的限定；节选没讨论就写「节选未讨论外推条件」>\n"
+    "总长度不超过 240 字。最后单独一行写：〔据全文节选〕"
+)
+
 
 def summarize(item: dict, api_key: str, base_url: str, model: str, mock: bool) -> str:
     if mock:
@@ -956,6 +1010,13 @@ def summarize(item: dict, api_key: str, base_url: str, model: str, mock: bool) -
         user = (
             f"标题：{item['title']}\n期刊：{item['journal']}\n日期：{item['date']}\n"
             f"英文摘要：{item['abstract'][:2600]}\n"
+        )
+    elif (item.get("fulltext") or "").strip():
+        # 有原文节选：读原文写，事实须来自节选，明确标注〔据全文节选〕
+        system = FULLTEXT_PROMPT
+        user = (
+            f"标题：{item['title']}\n期刊：{item['journal']}\n日期：{item['date']}\n"
+            f"全文节选：\n{item['fulltext'][:9000]}\n"
         )
     else:
         # 用户要求：没摘要的也让 AI 生成一个；但只据标题推测，并强制打标、禁止编造结果
@@ -1847,6 +1908,8 @@ def main(argv=None) -> int:
         fill_missing(items)
         # A+B：换个数据源找真摘要（S2 / Elsevier XML / Europe PMC），找不到就留空
         fill_abstracts(items)
+        # 还是没摘要的，看本机有没有传全文节选（有则读原文写，没有则标题推测）
+        attach_local_fulltexts(items)
         if args.stats_only:
             have = sum(1 for it in items if (it.get("abstract") or "").strip())
             print(f"  [stats] {len(items)} 篇中 {have} 篇有摘要，缺 {len(items) - have} 篇")
