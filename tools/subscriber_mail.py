@@ -1929,12 +1929,18 @@ def main(argv=None) -> int:
         subject = f"{'[预览] ' if test_to else ''}关键词速递 · {today.isoformat()} · {len(items)} 篇"
         attachments: list[tuple[str, bytes]] = []
         try:
-            attachments = collect_attachments(items, limit=3, max_mb=10.0)
+            # 用户要求「每篇原文 PDF 都带上」（2026-12-16）：不再只挑前 3 篇。
+            # 163 普通附件上限约 50MB，Base64 膨胀 ~37%，原始体积压到 32MB 内才稳。
+            attachments = collect_attachments(items, limit=20, max_mb=32.0)
         except Exception as exc:  # noqa: BLE001
             print(f"  [warn] 附件汇总失败：{exc}")
         if attachments:
             print(f"  附 PDF {len(attachments)} 个：" + ", ".join(n for n, _ in attachments))
-        attach_dois = {it["doi"].lower() for it in items[:3]} if attachments else set()
+        attach_dois = set()
+        for _n, _blob in attachments:
+            _p = _n.split("_", 1)[0]
+            if _p.isdigit() and 1 <= int(_p) <= len(items):
+                attach_dois.add(items[int(_p) - 1]["doi"].lower())
         if args.dry_run:
             print(f"  [dry] 会发送 {len(items)} 篇到 {target}")
             for it in items:
