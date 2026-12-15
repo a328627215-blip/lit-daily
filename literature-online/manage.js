@@ -215,6 +215,12 @@ async function loadAll() {
       state.subs = (subs || []).filter(
         s => s.id === state.profileKey || s.owner_profile === state.profileKey
       );
+      // 固定卡片顺序：云库不带 ORDER BY，每次 PATCH 后行顺序会变，
+      // 「保存/切换」完重新拉取时两张订阅卡可能互换位置，下一次点「现在发一封」就会点到另一条。
+      state.subs.sort((a, b) =>
+        String(a.created_at || "").localeCompare(String(b.created_at || "")) ||
+        String(a.id).localeCompare(String(b.id))
+      );
       state.kwRows = kwRows || [];
     } catch (err) {
       setStatus("云端读取失败：" + (err && err.message ? err.message : err), true);
@@ -664,6 +670,8 @@ async function pingSub(sid) {
     showToast("还没有关键词，发出去只会是一封空信", true);
     return;
   }
+  // 多条订阅并排时先把收件地址念出来，避免点错卡片/卡片互换后发到另一个邮箱
+  if (!window.confirm("确认现在发一封邮件到 " + (sub.email || "该邮箱") + "？")) return;
   try {
     await write(cloud.database.from("email_subscriptions").update({
       ping_at: new Date().toISOString(),
