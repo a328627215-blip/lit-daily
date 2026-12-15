@@ -69,6 +69,11 @@ MAX_TOTAL_MB = 15.0
 MAX_PER_RUN = 2
 DAILY_CAP = 3
 PAPER_WAIT = 12.0
+# 无摘要论文「读原文写解读」：本机多取几篇全文 XML 节选随包上云（云端 Elsevier 403）。
+# 同样限流：每次最多 3 篇、篇间隔 30 秒；取到第一篇就失败（403/429）立即停手整轮跳过。
+FULLTEXT_MAX_PER_RUN = 3
+FULLTEXT_GAP = 30.0
+FULLTEXT_CHARS = 9000
 QUOTA_FILE = Path(os.environ.get("USERPROFILE") or Path.home()) / ".lit-daily" / "pdf_quota.json"
 
 
@@ -257,6 +262,7 @@ def run(args) -> int:
 
     manifest = {"date": today, "generated_at": datetime.now(timezone.utc).isoformat(),
                 "release_tag": today, "items": {}}
+    built_texts: dict[str, str] = {}   # 出 PDF 时顺带拿到的全文节选，不重复请求
     total = 0.0
     built = 0
     for idx, t in enumerate(targets):
@@ -289,6 +295,8 @@ def run(args) -> int:
         if info.get("error"):
             print("    失败：%s" % info["error"])
             continue
+        if info.get("fulltext"):
+            built_texts[doi.lower()] = info["fulltext"]
         size_mb = info["bytes"] / 1048576
         if size_mb > 8:
             print("    单篇 %.1f MB 过大，跳过" % size_mb)
@@ -307,8 +315,8 @@ def run(args) -> int:
 
     # 摘要随包上云：云端对 Elsevier 一律 403、对 Semantic Scholar 常 429，
     # 本机（住宅网）这两个源都通，所以摘要在本机取，云端只负责拼进邮件。
+    abs_items = [{"doi": t["doi"], "abstract": ""} for t in sel]
     try:
-        abs_items = [{"doi": t["doi"], "abstract": ""} for t in sel]
         print("\n补摘要（本机）…")
         SM.fill_abstracts(abs_items, els_cap=len(abs_items))
         got = {it["doi"]: it["abstract"] for it in abs_items if (it.get("abstract") or "").strip()}
@@ -322,6 +330,38 @@ def run(args) -> int:
         up = fresh["upload_url"].split("{")[0] + "?name=abstracts.json"
         code, _ = gh(up, "POST", raw=apath.read_bytes(), ctype="application/json")
         print("abstracts.json 上传 %s，摘要 %d/%d 篇" % (code, len(got), len(sel)))
+
+        # 无摘要论文：本机取全文 XML 节选，供云端 AI 读原文写解读（限额防全文风控）
+        try:
+            ft = dict(built_texts)
+            todo = [it for it in abs_items
+                    if not (it.get("abstract") or "").strip()
+                    and it["doi"].lower().startswith("10.1016/")
+                    and it["doi"].lower() not in ft][:FULLTEXT_MAX_PER_RUN]
+            for i, it in enumerate(todo):
+                if i:
+                    time.sleep(FULLTEXT_GAP)
+                try:
+                    raw = EP.fetch_xml(it["doi"], ELSEVIER_KEY)
+                    txt = EP.xml_to_text(raw, FULLTEXT_CHARS)
+                    if txt.strip():
+                        ft[it["doi"].lower()] = txt
+                        print("    全文节选 %s：%d 字符" % (it["doi"], len(txt)))
+                except Exception as exc:  # noqa: BLE001
+                    print("    [warn] 取全文节选失败 %s：%s（本轮停止再试）" % (it["doi"], exc))
+                    break
+            fpath = out_dir / "fulltexts.json"
+            fpath.write_text(json.dumps(
+                {"date": today, "generated_at": datetime.now(timezone.utc).isoformat(), "items": ft},
+                ensure_ascii=False, indent=1), encoding="utf-8")
+            fresh = get_release(today) or rel
+            for a in [x for x in (fresh.get("assets") or []) if x["name"] == "fulltexts.json"]:
+                gh("/repos/%s/releases/assets/%s" % (REPO, a["id"]), "DELETE")
+            up = fresh["upload_url"].split("{")[0] + "?name=fulltexts.json"
+            code, _ = gh(up, "POST", raw=fpath.read_bytes(), ctype="application/json")
+            print("fulltexts.json 上传 %s，全文节选 %d 篇" % (code, len(ft)))
+        except Exception as exc:  # noqa: BLE001
+            print("全文节选包生成/上传失败（不影响 PDF 附件）：%s" % exc)
     except Exception as exc:  # noqa: BLE001
         print("摘要包生成/上传失败（不影响 PDF 附件）：%s" % exc)
 
