@@ -880,8 +880,7 @@ def fill_abstracts(items: list[dict], els_cap: int = ABSTRACT_ELS_MAX) -> None:
 
     顺序按可靠性/成本排：本机摘要包（最准，免费）→ Semantic Scholar 批量（一次 50 个）
     → Elsevier XML（准但逐篇、且云端常 403）→ Europe PMC（免费兜底）。
-    **补不上的就留空**，绝不交给模型编——编出来的摘要会带具体数值，
-    直接影响「这篇要不要点开」的判断，比空白危险得多。
+    四处都补不上时，交给 summarize() 用标题做推测性导读并标注〔据标题推测〕。
     """
     todo = [it for it in items if not (it.get("abstract") or "").strip()]
     if not todo:
@@ -933,23 +932,41 @@ SUMMARY_PROMPT = (
     "摘要：<问题→方法→发现，发现里必须带原文的具体数值或量级；原文没有数值就写清结论>\n"
     "创新点：<一句话>\n"
     "边界：<一句有原文依据的限定；原文没讨论就写「论文未讨论外推条件」>\n"
-    "总长度不超过 240 字。摘要缺失时只写「摘要暂缺」四个字。"
+    "总长度不超过 240 字。"
+)
+
+# 没有摘要时：只让模型依据标题做「推测性导读」，明确标注，且禁止编造数值/结论
+TITLE_ONLY_PROMPT = (
+    "你是土木/材料/力学方向的科研助理。这篇论文出版方没有提供摘要，"
+    "只能依据标题、期刊和发表日期做推测性导读。"
+    "严禁编造任何具体数值、实验结论、材料牌号或性能提升，只写标题能看出的研究对象与方法类别。"
+    "只输出下面这样的纯文本，不要 markdown 标题、不要客套话：\n"
+    "摘要：<依据标题推测这篇在研究什么、可能采用哪类方法，60 字以内，不写结果>\n"
+    "创新点：<标题里体现的研究切入点，一句话>\n"
+    "边界：<只写「据标题推测，未见原文，结论以出版页为准」>\n"
+    "最后单独一行写：〔据标题推测〕"
 )
 
 
 def summarize(item: dict, api_key: str, base_url: str, model: str, mock: bool) -> str:
     if mock:
         return "摘要：这是 mock 环境的占位解读，用于验证链路。\n创新点：mock。\n边界：论文未讨论外推条件。"
-    if not item.get("abstract"):
-        # 不编造：宁可写清「未收录」，也不让模型在没读过原文的情况下写成一篇摘要
-        return "摘要未收录：本篇出版方未提供摘要，请点 DOI 到出版页查看。"
-    user = (
-        f"标题：{item['title']}\n期刊：{item['journal']}\n日期：{item['date']}\n"
-        f"英文摘要：{item['abstract'][:2600]}\n"
-    )
+    if item.get("abstract"):
+        system = SUMMARY_PROMPT
+        user = (
+            f"标题：{item['title']}\n期刊：{item['journal']}\n日期：{item['date']}\n"
+            f"英文摘要：{item['abstract'][:2600]}\n"
+        )
+    else:
+        # 用户要求：没摘要的也让 AI 生成一个；但只据标题推测，并强制打标、禁止编造结果
+        system = TITLE_ONLY_PROMPT
+        user = (
+            f"标题：{item['title']}\n期刊：{item['journal']}\n日期：{item['date']}\n"
+            "（原文摘要缺失：以上为全部已知信息，请按要求做推测性导读）\n"
+        )
     body = {
         "model": model,
-        "messages": [{"role": "system", "content": SUMMARY_PROMPT}, {"role": "user", "content": user}],
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "temperature": 0.3,
         "max_tokens": 700,
     }
@@ -1826,7 +1843,7 @@ def main(argv=None) -> int:
                 _save({"last_status": note, "ping_at": None})
             continue
         items = items[:max_items]
-        # 先补单位/英文摘要，再交给 AI 写中文解读（摘要补齐能减少「摘要暂缺」）
+        # 先补单位/英文摘要，再交给 AI 写中文解读（补不到真摘要时由 summarize 据标题推测并标注）
         fill_missing(items)
         # A+B：换个数据源找真摘要（S2 / Elsevier XML / Europe PMC），找不到就留空
         fill_abstracts(items)
@@ -1844,7 +1861,7 @@ def main(argv=None) -> int:
                 summaries.append(summarize(it, api_key, base_url, model, args.mock_llm))
             except Exception as exc:  # noqa: BLE001
                 print(f"  [warn] AI 摘要失败（{it['doi']}）：{exc}")
-                summaries.append("摘要暂缺")
+                summaries.append("摘要暂缺（AI 生成失败，请点 DOI 到出版页查看）")
 
         subject = f"{'[预览] ' if test_to else ''}关键词速递 · {today.isoformat()} · {len(items)} 篇"
         attachments: list[tuple[str, bytes]] = []
