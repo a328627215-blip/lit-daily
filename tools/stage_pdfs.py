@@ -70,11 +70,15 @@ MAX_PER_RUN = 2
 DAILY_CAP = 3
 PAPER_WAIT = 12.0
 # 无摘要论文「读原文写解读」：本机多取几篇全文 XML 节选随包上云（云端 Elsevier 403）。
-# 同样限流：每次最多 3 篇、篇间隔 30 秒；取到第一篇就失败（403/429）立即停手整轮跳过。
-FULLTEXT_MAX_PER_RUN = 3
-FULLTEXT_GAP = 30.0
+# 2026-12-16 用户要求放宽到每天 20 篇：官方 Article Retrieval 额度 50,000 次/7 天，
+# 20 篇/天只占 0.3%；间隔 10 秒（远低于官方 10 次/秒限速），任何一篇 403/429 立即停手。
+# 这是 API 文本挖掘（不是 PDF 批量下载），PDF 的三道锁仍然不变（单次 2 / 每天 3）。
+FULLTEXT_MAX_PER_RUN = 20
+FULLTEXT_DAILY_CAP = 20
+FULLTEXT_GAP = 10.0
 FULLTEXT_CHARS = 9000
 QUOTA_FILE = Path(os.environ.get("USERPROFILE") or Path.home()) / ".lit-daily" / "pdf_quota.json"
+FULLTEXT_QUOTA_FILE = Path(os.environ.get("USERPROFILE") or Path.home()) / ".lit-daily" / "fulltext_quota.json"
 
 
 def quota_today() -> dict:
@@ -97,6 +101,29 @@ def quota_bump(n: int = 1) -> int:
         QUOTA_FILE.write_text(json.dumps(q), encoding="utf-8")
     except Exception as exc:  # noqa: BLE001
         print("  [warn] 用量计数写不进去：%s" % exc)
+    return q["count"]
+
+
+def fulltext_quota_today() -> dict:
+    """今日全文节选专用额度：{"date": "YYYY-MM-DD", "count": n}，跨天归零。"""
+    day = date.today().isoformat()
+    try:
+        data = json.loads(FULLTEXT_QUOTA_FILE.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        data = {}
+    if data.get("date") != day:
+        data = {"date": day, "count": 0}
+    return {"date": day, "count": int(data.get("count") or 0)}
+
+
+def fulltext_quota_bump(n: int = 1) -> int:
+    q = fulltext_quota_today()
+    q["count"] += n
+    try:
+        FULLTEXT_QUOTA_FILE.parent.mkdir(parents=True, exist_ok=True)
+        FULLTEXT_QUOTA_FILE.write_text(json.dumps(q), encoding="utf-8")
+    except Exception as exc:  # noqa: BLE001
+        print("  [warn] 全文计数写不进去：%s" % exc)
     return q["count"]
 
 
@@ -331,13 +358,17 @@ def run(args) -> int:
         code, _ = gh(up, "POST", raw=apath.read_bytes(), ctype="application/json")
         print("abstracts.json 上传 %s，摘要 %d/%d 篇" % (code, len(got), len(sel)))
 
-        # 无摘要论文：本机取全文 XML 节选，供云端 AI 读原文写解读（限额防全文风控）
+        # 无摘要论文：本机取全文 XML 节选，供云端 AI 读原文写解读（受每日 20 篇上限约束）
         try:
             ft = dict(built_texts)
+            q_ft = fulltext_quota_today()
+            left_ft = max(0, FULLTEXT_DAILY_CAP - q_ft["count"])
             todo = [it for it in abs_items
                     if not (it.get("abstract") or "").strip()
                     and it["doi"].lower().startswith("10.1016/")
-                    and it["doi"].lower() not in ft][:FULLTEXT_MAX_PER_RUN]
+                    and it["doi"].lower() not in ft][:min(FULLTEXT_MAX_PER_RUN, left_ft)]
+            if left_ft <= 0:
+                print("    今日全文节选额度已用满 %d/%d 篇，跳过" % (q_ft["count"], FULLTEXT_DAILY_CAP))
             for i, it in enumerate(todo):
                 if i:
                     time.sleep(FULLTEXT_GAP)
@@ -346,7 +377,9 @@ def run(args) -> int:
                     txt = EP.xml_to_text(raw, FULLTEXT_CHARS)
                     if txt.strip():
                         ft[it["doi"].lower()] = txt
-                        print("    全文节选 %s：%d 字符" % (it["doi"], len(txt)))
+                        used_ft = fulltext_quota_bump(1)
+                        print("    全文节选 %s：%d 字符（今日 %d/%d）"
+                              % (it["doi"], len(txt), used_ft, FULLTEXT_DAILY_CAP))
                 except Exception as exc:  # noqa: BLE001
                     print("    [warn] 取全文节选失败 %s：%s（本轮停止再试）" % (it["doi"], exc))
                     break
