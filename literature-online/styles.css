@@ -627,6 +627,31 @@ code { background: #f0f2f5; padding: 1px 5px; border-radius: 4px; font-size: 11p
 .sub-card-grid .field input:focus,
 .sub-card-grid .field select:focus,
 .j-add input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+/* 开关式勾选：上面的 .field input{width:100%} 会把 checkbox 拉满整行，导致勾在选项上方；
+   这里复位成小方框 + 文字同一行 */
+.sub-card-grid .field .switch-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+.sub-card-grid .field .switch-field input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  margin: 0;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 2px;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+.sub-card-grid .field .switch-field input[type="checkbox"]:focus { box-shadow: none; }
+.sub-card-grid .field .switch-field > span {
+  font-size: 12px;
+  color: var(--text);
+  letter-spacing: 0;
+}
 .sub-card-actions {
   display: flex;
   flex-wrap: wrap;
