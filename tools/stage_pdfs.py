@@ -164,6 +164,23 @@ def get_release(tag: str) -> dict | None:
     return d if code == 200 else None
 
 
+def release_json(rel: dict, name: str) -> dict:
+    """下载 release 里已上传的 JSON 资产（同日多次运行时合并用，避免覆盖前一次的包）。"""
+    for a in (rel.get("assets") or []):
+        if a.get("name") == name:
+            req = urllib.request.Request(a["url"], headers={
+                "Authorization": "Bearer " + TOKEN,
+                "Accept": "application/octet-stream",
+                "User-Agent": "lit-stage/1.0",
+            })
+            try:
+                with _OPENER.open(req, timeout=60) as r:
+                    return json.loads(r.read().decode("utf-8"))
+            except Exception as exc:  # noqa: BLE001
+                print("  [warn] 读旧 %s 失败：%s" % (name, exc))
+    return {}
+
+
 def ensure_release(tag: str) -> dict:
     rel = get_release(tag)
     if rel:
@@ -346,16 +363,19 @@ def run(args) -> int:
         print("\n补摘要（本机）…")
         SM.fill_abstracts(abs_items, els_cap=len(abs_items))
         got = {it["doi"]: it["abstract"] for it in abs_items if (it.get("abstract") or "").strip()}
+        fresh = get_release(today) or rel
+        old_abs = (release_json(fresh, "abstracts.json").get("items") or {})
+        merged_abs = {**old_abs, **got}
         apath = out_dir / "abstracts.json"
         apath.write_text(json.dumps(
-            {"date": today, "generated_at": datetime.now(timezone.utc).isoformat(), "items": got},
+            {"date": today, "generated_at": datetime.now(timezone.utc).isoformat(), "items": merged_abs},
             ensure_ascii=False, indent=1), encoding="utf-8")
-        fresh = get_release(today) or rel
         for a in [x for x in (fresh.get("assets") or []) if x["name"] == "abstracts.json"]:
             gh("/repos/%s/releases/assets/%s" % (REPO, a["id"]), "DELETE")
         up = fresh["upload_url"].split("{")[0] + "?name=abstracts.json"
         code, _ = gh(up, "POST", raw=apath.read_bytes(), ctype="application/json")
-        print("abstracts.json 上传 %s，摘要 %d/%d 篇" % (code, len(got), len(sel)))
+        print("abstracts.json 上传 %s，本轮摘要 %d/%d 篇（包内共 %d 篇）"
+              % (code, len(got), len(sel), len(merged_abs)))
 
         # 无摘要论文：本机取全文 XML 节选，供云端 AI 读原文写解读（受每日 20 篇上限约束）
         try:
@@ -382,16 +402,18 @@ def run(args) -> int:
                 except Exception as exc:  # noqa: BLE001
                     print("    [warn] 取全文节选失败 %s：%s（本轮停止再试）" % (it["doi"], exc))
                     break
+            fresh = get_release(today) or rel
+            old_ft = (release_json(fresh, "fulltexts.json").get("items") or {})
+            merged_ft = {**old_ft, **ft}
             fpath = out_dir / "fulltexts.json"
             fpath.write_text(json.dumps(
-                {"date": today, "generated_at": datetime.now(timezone.utc).isoformat(), "items": ft},
+                {"date": today, "generated_at": datetime.now(timezone.utc).isoformat(), "items": merged_ft},
                 ensure_ascii=False, indent=1), encoding="utf-8")
-            fresh = get_release(today) or rel
             for a in [x for x in (fresh.get("assets") or []) if x["name"] == "fulltexts.json"]:
                 gh("/repos/%s/releases/assets/%s" % (REPO, a["id"]), "DELETE")
             up = fresh["upload_url"].split("{")[0] + "?name=fulltexts.json"
             code, _ = gh(up, "POST", raw=fpath.read_bytes(), ctype="application/json")
-            print("fulltexts.json 上传 %s，全文节选 %d 篇" % (code, len(ft)))
+            print("fulltexts.json 上传 %s，本轮全文节选 %d 篇（包内共 %d 篇）" % (code, len(ft), len(merged_ft)))
         except Exception as exc:  # noqa: BLE001
             print("全文节选包生成/上传失败（不影响 PDF 附件）：%s" % exc)
     except Exception as exc:  # noqa: BLE001
@@ -399,14 +421,22 @@ def run(args) -> int:
 
     if manifest["items"]:
         mpath = out_dir / "manifest.json"
-        mpath.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
         try:
             fresh = get_release(today) or rel
+            old_items = (release_json(fresh, "manifest.json").get("items") or {})
+        except Exception as exc:  # noqa: BLE001
+            print("  [warn] 读旧 manifest 失败：%s" % exc)
+            fresh, old_items = rel, {}
+        merged_items = {**old_items, **manifest["items"]}
+        manifest["items"] = merged_items
+        mpath.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+        try:
             for a in [x for x in (fresh.get("assets") or []) if x["name"] == "manifest.json"]:
                 gh("/repos/%s/releases/assets/%s" % (REPO, a["id"]), "DELETE")
             up = fresh["upload_url"].split("{")[0] + "?name=manifest.json"
             code, _ = gh(up, "POST", raw=mpath.read_bytes(), ctype="application/json")
-            print("\nmanifest 上传 %s，附件 %d 个，合计 %.1f MB" % (code, len(manifest["items"]), total))
+            print("\nmanifest 上传 %s，包内附件 %d 个（本轮 %d 个 %.1f MB）"
+                  % (code, len(merged_items), len(manifest["items"]) - len(old_items), total))
             if code not in (200, 201):
                 return 1
         except Exception as exc:  # noqa: BLE001
