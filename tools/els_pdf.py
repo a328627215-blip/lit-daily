@@ -428,6 +428,56 @@ p {{ margin: 0 0 7px; text-align: justify; }}
     return doc, meta
 
 
+def xml_to_text(raw: bytes, max_chars: int = 9000) -> str:
+    """从 Elsevier 全文 XML 抽纯文本（标题/摘要/章节正文），给云端 AI「读原文」写解读。
+
+    不取图注、表格与参考文献；按 max_chars 截断到段落边界。取不到正文时返回空串。
+    """
+    import xml.etree.ElementTree as ET
+
+    try:
+        root = ET.fromstring(raw)
+    except Exception:  # noqa: BLE001
+        return ""
+    core = next((e for e in root if _local(e) == "coredata"), None)
+
+    def pick(tag: str) -> str:
+        if core is None:
+            return ""
+        el = _child(core, tag)
+        return _flat(el) if el is not None else ""
+
+    parts: list[str] = []
+    title, journal, abstract = pick("title"), pick("publicationName"), pick("description")
+    if title:
+        parts.append(title)
+    if journal:
+        parts.append("期刊：%s" % journal)
+    if abstract:
+        parts.append("摘要：%s" % abstract)
+    for sec in root.iter(CE + "section"):
+        head_el = _child(sec, "section-title")
+        head = _flat(head_el) if head_el is not None else ""
+        paras = [t for k, t, _h in _walk_blocks(sec) if k == "p" and t.strip()]
+        if not paras and not head:
+            continue
+        if head:
+            parts.append("## %s" % head)
+        parts.extend(paras)
+    seen: set[str] = set()
+    lines: list[str] = []
+    for p in parts:
+        s = p.strip()
+        if s and s not in seen:
+            seen.add(s)
+            lines.append(s)
+    txt = "\n".join(lines)
+    if len(txt) > max_chars:
+        cut = txt.rfind("\n", 0, max_chars)
+        txt = txt[:cut if cut > max_chars * 0.6 else max_chars]
+    return txt
+
+
 def html_to_pdf(html_text: str, out_path: Path, chrome: str) -> bool:
     with tempfile.TemporaryDirectory() as td:
         src = Path(td) / "doc.html"
@@ -512,6 +562,7 @@ def build(doi: str, out_path: Path, api_key: str) -> dict:
 
     html_text, meta = xml_to_html(raw)
     res["meta"] = meta
+    res["fulltext"] = xml_to_text(raw)  # 顺手留给全文节选包，避免为无摘要论文重复请求
     if not chrome:
         res["error"] = "找不到 Chrome，无法打印 PDF"
         return res
