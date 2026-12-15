@@ -57,22 +57,21 @@ if not ELSEVIER_KEY:
     if _ek.exists():
         ELSEVIER_KEY = _ek.read_text(encoding="utf-8").strip()
 KEEP_DAYS = 7
-MAX_TOTAL_MB = 15.0
+MAX_TOTAL_MB = 160.0   # 20 篇 × 单篇≤8MB 的上限，邮件侧另有 3 篇/10MB 的附件闸门
 
-# —— 不许批量下载（2026-12-14 用户明确要求：会封号）——
-# 出版商的全文接口和 CDN 都有抓取风控，一个账号连着拉十几篇 PDF 很容易被判成
-# 批量下载，轻则限权、重则封 Key，连摘要接口一起没了。所以这里三道锁：
+# —— PDF 生成配额（2026-12-16 用户要求放宽到 20 篇/天）——
+# 三道锁保留，只把数量上限从 2/3 提到 20/20：
 #   1) 单次运行最多 MAX_PER_RUN 篇（--top 再大也压到这个数）；
 #   2) 本机每天累计最多 DAILY_CAP 篇，跨多次运行累计，记录在 ~/.lit-daily/pdf_quota.json；
 #   3) 每篇之间停 PAPER_WAIT 秒，篇内取图也限流（见 els_pdf.FIG_MAX_PER_PAPER）。
-# 想多要几篇，就隔一天再来，而不是一次跑完。
-MAX_PER_RUN = 2
-DAILY_CAP = 3
+# 注意：出版社对连续大批量拉 PDF 有风控，篇间隔仍保留 12 秒，遇错即停不要重试轰炸。
+MAX_PER_RUN = 20
+DAILY_CAP = 20
 PAPER_WAIT = 12.0
 # 无摘要论文「读原文写解读」：本机多取几篇全文 XML 节选随包上云（云端 Elsevier 403）。
 # 2026-12-16 用户要求放宽到每天 20 篇：官方 Article Retrieval 额度 50,000 次/7 天，
 # 20 篇/天只占 0.3%；间隔 10 秒（远低于官方 10 次/秒限速），任何一篇 403/429 立即停手。
-# 这是 API 文本挖掘（不是 PDF 批量下载），PDF 的三道锁仍然不变（单次 2 / 每天 3）。
+# 这是 API 文本挖掘（不是 PDF 批量下载）；PDF 配额也已放宽到单次 20 / 每天 20（见上）。
 FULLTEXT_MAX_PER_RUN = 20
 FULLTEXT_DAILY_CAP = 20
 FULLTEXT_GAP = 10.0
