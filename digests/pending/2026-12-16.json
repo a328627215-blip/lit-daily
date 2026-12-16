@@ -1,0 +1,1346 @@
+{
+  "date": "2026-12-16",
+  "count": 81,
+  "papers": [
+    {
+      "doi": "10.1016/j.ijmecsci.2026.112379",
+      "title": "Mechanically-Modulating Experiments and Mechanism analysis on performance of ZnO/Si Heterojunctions",
+      "journal": "International Journal of Mechanical Sciences",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Haozhen Yang; Jinwei Hu; Wanli Yang; Jinxi Liu; Yuantai Hu",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.ijmecsci.2026.112379",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.ijplas.2026.104890",
+      "title": "Predicting the effects of chemical composition and retained austenite on martensitic steels: A CPFEM numerical study",
+      "journal": "International Journal of Plasticity",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Adnan Bader; Christos Argyrakis; Andrew Seymour; Enrique Galindo-Nava",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.ijplas.2026.104890",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.ijsolstr.2026.114508",
+      "title": "Performance maps for wear failure mode transition in hard coatings",
+      "journal": "International Journal of Solids and Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Audrey Favache; Corinne Nouvellon; Marie-Stéphane Colla; Alisson Tromont; Thomas Pardoen",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.ijsolstr.2026.114508",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.tws.2026.116157",
+      "title": "Enhanced compressive behaviour of 3D-printed dual-material re-entrant structures via interlayer hybridisation and hot pressing",
+      "journal": "Thin-Walled Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Hang Dong; Juan Pablo Escobedo-Diaz; Paul J. Hazell; Kaushik Raj Pyla; Hongxu Wang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.tws.2026.116157",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.tws.2026.116148",
+      "title": "Effect of Friction-Drilling Dwell on the Forming Quality, Microstructure and Mechanical Performance of Flow Drill Screw Joints between AZ31B Magnesium Alloy and 6061-T6 Aluminum Alloy",
+      "journal": "Thin-Walled Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Zhihao Liu; Luyao Kong; Chuanyin Li; Sizhe Niu; Yunwu Ma; Yongbing Li; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.tws.2026.116148",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.tws.2026.116132",
+      "title": "Corrigendum to 'Accurate scaled boundary finite element modeling of functionally graded piezoelectric shells' [Thin-Walled Struct. 233 (2027) 116020]",
+      "journal": "Thin-Walled Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Jianghuai Li; Hanzhe Lu; Guohao Wan; Zihua Zhang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.tws.2026.116132",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.cemconcomp.2026.106935",
+      "title": "Thermoelectric Cement-Based Composites: p-n Junctions, Interface Engineering and Coupled Transport Functions",
+      "journal": "Cement and Concrete Composites",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Enhao Lv; Jian Wei; Yanbin Zhang; Zhuang Miao; Peng Wang; Zongmo Shi; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.cemconcomp.2026.106935",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121206",
+      "title": "In-situ tailoring of interlayer architectures in additively manufactured continuous carbon fibre reinforced dual-polymer composites via co-axial powder-filament feeding",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Yubo Shao; Jiang Wu; Aonan Li; Weixiang Shi; Bin Yang; Wei Li; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121206",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121198",
+      "title": "Isogeometric robust dynamic topology optimization of fiber-reinforced composite structures under harmonic excitation and correlated uncertainties",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Jin Cheng; Qihao Zhu; Deshang Peng; Xu Tan; Zhenyu Liu; Jianrong Tan",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121198",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121202",
+      "title": "Supersonic flutter of composite truncated conical shells with a porous functionally graded coating under prescribed uniform thermal conditions",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Jinan Li; Yang Liu; Hui Li; Bin Wu; Lei Meng; Kai Feng; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121202",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121183",
+      "title": "Multiscale flexural failure mechanics of inter- and intra-ply hemp/glass woven hybrid composites",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Napat Nawawithan; Pathawee Kunakorn-ong; Kitchanon Ruangjirakit; Pattaramon Jongpradist",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121183",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121192",
+      "title": "A multi-filament winding strategy for composite overwrapped pressure vessels: from winding pattern design to burst validation",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Xiaodong Zhao; Jianguo Liang; Jianglin Liu; Yuqin Xue; Jinbo Huang; Qinan Shao",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121192",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121203",
+      "title": "A physics-informed data-driven framework for concurrent multi-scale analysis of textile composites",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Haipeng Ren; Yang Liu; Miaomiao Zhang; Jianming Chen; Xungai Wang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121203",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.dt.2026.11.010",
+      "title": "A review on spray technologies for energetic materials: Tailoring of particle structures and performance enhancement",
+      "journal": "Defence Technology",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Jiaoyang Liu; Yizhuo Cheng; Minxue Zhang; Zhiliang Lei; Yousheng Qiu; Zeyu Wang; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.dt.2026.11.010",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.dt.2026.11.008",
+      "title": "Complex-amplitude manipulation of orthogonal circularly polarized terahertz waves based on near-field interference in all-dielectric metasurface",
+      "journal": "Defence Technology",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Jialuo Ding; Li Luo; Hang Xu; Jiatong Liu; Yuni Zheng; Yuanyuan Lv; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.dt.2026.11.008",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.dt.2026.11.007",
+      "title": "A Preliminary investigation on chemical kinetic modeling of post-detonation energy release from aluminum combustion in aluminized explosives",
+      "journal": "Defence Technology",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Teng Zhang; Danyang Liu; Tuo Yang; Siyi Ma; Jianying Lu; Junying Wu; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.dt.2026.11.007",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.dt.2026.11.006",
+      "title": "Design of an Optically Transparent Multilevel Stealth Structure for Microwave and Infrared Bands",
+      "journal": "Defence Technology",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Yuji Qian; Jiangtao Wang; Cheng Shen; Han Meng",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.dt.2026.11.006",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.dt.2026.11.009",
+      "title": "Dynamic boundary adaptive Gauss-Arcsinh terminal sliding mode control for high-speed cruise vehicle",
+      "journal": "Defence Technology",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Peng Sui; Changsheng Gao; Qingfeng Du; Wuxing Jing; Jie Sun",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.dt.2026.11.009",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.engfracmech.2026.112899",
+      "title": "Shear anisotropy in soft-hard interbedded rock-like materials: Roles of deformation redistribution and failure path competition",
+      "journal": "Engineering Fracture Mechanics",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Xiao He; Diyuan Li; Xunjian Hu; Jiaming Yang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.engfracmech.2026.112899",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.engfailanal.2026.111786",
+      "title": "Influence of post-deposition aging on mechanical properties and fracture resistance of DED-arc 15-5 PH stainless steel",
+      "journal": "Engineering Failure Analysis",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-01",
+      "authors": "Damjan Klobčar; Aljaž Ščetinec; Aleš Nagode; Matija Busić; Marek Polański; Drago Bračun; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.engfailanal.2026.111786",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.engfailanal.2026.111781",
+      "title": "Failure pathways in structural–electromagnetic textile composites: architecture–damage coupling and retention-based validation",
+      "journal": "Engineering Failure Analysis",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-01",
+      "authors": "Chong Zhou; Zhixi Liu",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.engfailanal.2026.111781",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.jeurceramsoc.2026.119140",
+      "title": "Near-zero bulk thermal expansion and anisotropic lattice response in multi-cation Wadsley–Roth oxide ceramics",
+      "journal": "Journal of the European Ceramic Society",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-01",
+      "authors": "Pengfei Jiang; Xiaochun Wen; Ziyang Yang; Zongpeng Wang; Hengzhong Fan; Hongxiang Chen",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.jeurceramsoc.2026.119140",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.matdes.2026.117760",
+      "title": "Evaluating the impact of robot posture and structural compliance on weld quality in continuous ultrasonic welding of CFRPs: An experimental investigation",
+      "journal": "Materials & Design",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-01",
+      "authors": "Maximilian Janek; Michael Vistein; Gabriel Côté; Bruno Monsarrat; Julien-Mathieu Audet; Lars Larsen; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.matdes.2026.117760",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.matdes.2026.117759",
+      "title": "Controllable design and physiological signal detection of multifunctional bioinspired sodium alginate-dopamine gel",
+      "journal": "Materials & Design",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-01",
+      "authors": "Zixuan Meng; Yanmao Gao; Linyan Wu; Xiankai Li; Xin Xia; Kangming Tian; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.matdes.2026.117759",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.matdes.2026.117750",
+      "title": "Controlled architectural randomness in additively manufactured lattice structures for improved crush force efficiency under dynamic loading",
+      "journal": "Materials & Design",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-01",
+      "authors": "Nara Almeida; Michael Constantine; Cory R. Otto; Noorbakhsh Amiri Golilarz; Ali Beheshti; Keivan Davami",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.matdes.2026.117750",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.mechmat.2026.105951",
+      "title": "Nonlinear viscoelastic-hyperelastic constitutive models and crease defect prediction for flexible OLED display modules",
+      "journal": "Mechanics of Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-01",
+      "authors": "Liting Huang; Dunming Liao; Keyu Chen; Di Wu; Wenqiang Wang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.mechmat.2026.105951",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.tafmec.2026.106174",
+      "title": "Investigation of mixed-mode I/II fracture load prediction in ductile notched materials using machine learning techniques",
+      "journal": "Theoretical and Applied Fracture Mechanics",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-01",
+      "authors": "Ali Khalaji Pirbalouti; Bahador Bahrami; Liviu Marsavina; Majid R. Ayatollahi",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.tafmec.2026.106174",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.tafmec.2026.106176",
+      "title": "Mechanical behavior, acoustic emission, and damage characteristics of double-flawed red sandstone–concrete composites under uniaxial compression: Effects of flaw inclination angle and spacing",
+      "journal": "Theoretical and Applied Fracture Mechanics",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-01",
+      "authors": "Yufan He; Kunpeng Lu; Guotao Ma; Wuzhou Zhang; Yantao Zheng",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.tafmec.2026.106176",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.tafmec.2026.106170",
+      "title": "Dynamic tensile fracture behaviour of pre-flawed synthetic rock brazilian disc specimens: insights from high-speed imaging, digital image correlation, acoustic emission, and numerical simulation",
+      "journal": "Theoretical and Applied Fracture Mechanics",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-01",
+      "authors": "Rabin Kumar Samal; Bipin Kumar Gautam; Sunita Mishra",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.tafmec.2026.106170",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.tafmec.2026.106169",
+      "title": "Experimental and numerical investigation of the mechanical response and crack evolution of 3D-printed rock-like specimens containing random fracture networks",
+      "journal": "Theoretical and Applied Fracture Mechanics",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-01",
+      "authors": "Liu Hanxiang; Yuan Yong; Yin Qian; Li Bo; Xue Bowen",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.tafmec.2026.106169",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1617/s11527-026-03403-y",
+      "title": "Cattle manure and lime for earthen coating mortars stabilization: performance and reusability",
+      "journal": "Materials and Structures",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2027-02-01",
+      "authors": "Raphael N. Pachamama; Paulina Faria; Patrícia M. Moraes; Marco A. P. Rezende",
+      "abstract_en": "Earth mortars have adequate performance to be applied as plasters, indoor coating walls and ceilings. Particularly their high hygroscopicity is extremely important to passively equilibrate indoor moisture when applied as plasters. Another important aspect is their low environmental impact. However, sometimes additional mechanical performance and durability to water are required, to avoid damage when contact with water occurs while cleaning with water or when the plasters are applied close to an open window. In the present study, the effect of adding different contents (0, 5, 10 and 20%) of a traditional, natural and ancestral material, cattle manure (CM), is assessed and discussed in comparison with 10% addition of an air lime. Furthermore, the potential of reusing the earth mortars with both 20% CM and 10% lime for new mortars, without additional materials, is also assessed. Results show that both the vegetal fibers and digestion compounds present in the CM have a positive effect on hygrothermal, durability when in contact with water and mechanical performance, the latter optimized for the 10% content—content that is prejudicial for the lime addition. The CM addition does not jeopardize the reusability of the earth mortar, which is very positive for its end-of-life assessment.",
+      "url": "https://doi.org/10.1617/s11527-026-03403-y",
+      "pdf_url": "",
+      "relevance_score": 4,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率",
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1002/nme.70505",
+      "title": "Comparison of Numerical Fluxes for the Hydrodynamic Simulation of Semiconductor Devices",
+      "journal": "International Journal for Numerical Methods in Engineering",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-30",
+      "authors": "Philippe Peter; Mario Kupresak; Juerg Leuthold; Jasmin Smajic",
+      "abstract_en": "Within the framework of the discontinuous Galerkin finite element method (DG‐FEM), the choice of the numerical flux is central to obtain accurate simulation results. In this work, we perform a detailed comparison of different numerical fluxes for the hydrodynamic model (HDM), a well‐known semiclassical model for the charge transport in semiconductor devices. To this end, we develop a computational DG‐FEM based solver, incorporating several fluxes, adopted from the Euler equations of gas dynamics: the Lax–Friedrichs (LF), local Lax–Friedrichs (LLF), Roe, Harten–Lax–van Leer (HLL) and Harten–Lax–van Leer–Contact (HLLC) fluxes. While these fluxes are well‐established for general fluid problems, the HDM simulation of deep sub‐micron semiconductor devices poses distinct computational challenges, requiring a careful reassessment of numerical flux performance. The analysis is carried out by studying the steady‐state response of a deep submicron silicon n + –n–n + diode with two different doping profiles under the excitation of a DC bias. The results indicate that the investigated fluxes may yield quite different features, particularly in capturing the shockwave associated with a supersonic transport regime, that is predicted by the HDM solver. For the investigated structure, the LF and LLF fluxes are numerically more stable, while the Roe, HLL, and HLLC fluxes demonstrate superior shock‐capturing capabilities. The results of the HDM solver are also compared with those of a commercial drift‐diffusion model simulator, highlighting the impact of the hydrodynamic effects.",
+      "url": "https://doi.org/10.1002/nme.70505",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1002/nme.70496",
+      "title": "Comparative Study of Implicit and Explicit Integration Schemes for Anisotropic Plasticity",
+      "journal": "International Journal for Numerical Methods in Engineering",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-15",
+      "authors": "P. Verbrigghe; N. Antoni; M. Ben Bettaieb; F. Abed‐Meraim",
+      "abstract_en": "This paper compares four stress‐update algorithms for integrating the constitutive equations of an anisotropic plasticity model based on Hill's quadratic yield surface: a fully explicit forward‐Euler scheme, a semi‐implicit scheme, and two fully implicit schemes, namely an improved closest point projection (CPP) algorithm and a generalized radial‐return (GRR) algorithm. All numerical schemes are implemented as user‐defined material (UMAT) subroutines in the commercial finite element (FE) code Abaqus/Standard, and their corresponding consistent tangent operators are derived and supplied to the global solver. Although constitutive integration procedures are widely implemented in commercial FE codes, few studies have systematically compared their accuracy, numerical stability, and overall computational efficiency within a common framework. To address this gap, the four numerical implementations are consistently assessed through complementary numerical benchmarks. Their close agreement with the Abaqus/Standard built‐in procedure is first examined through single‐element tests and two structural benchmarks. The latter consist of a plate under biaxial tension and a tube under torsion, for which the predicted torque–twist response is also directly compared with experimental measurements. Numerical stability is then investigated over a range of prescribed increment sizes, while overall computational efficiency is assessed from the total CPU time of the structural simulations. To complement these implementation‐based comparisons with an exact reference, the intrinsic time‐integration error is assessed separately through a nonproportional benchmark with a known analytical solution. Finally, the implemented consistent tangent operators are verified independently by comparing each operator with a finite‐difference approximation of the derivative of the corresponding stress update with respect to the prescribed strain increment. Regarding the generality of the formulation, the forward‐Euler, semi‐implicit, and CPP strategies can, in principle, be readily adapted to alternative yield criteria or hardening laws, whereas the present GRR formulation is more restrictive. The scalar reduction of the latter relies on the eigenspace representation of the fixed anisotropy tensor associated with Hill's quadratic criterion and therefore requires rederivation for nonquadratic yield criteria or evolving plastic anisotropy.",
+      "url": "https://doi.org/10.1002/nme.70496",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1002/adma.76094",
+      "title": "Entropy‐Mediated Nanocrystal‐Glass Composite Fibers for Broadband Near‐Infrared Miniature Light Source",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-14",
+      "authors": "Yanbin He; Yongsheng Sun; Yuzhen Wang; Guoping Dong; Zhiguo Xia",
+      "abstract_en": "Broadband near‐infrared (NIR)‐emitting nanocrystal‐glass composite (NGC) fiber light sources are highly attractive for multiplexed fluorescence endoscopy, yet their applications remain constrained by substantial optical attenuation stemming from glass crystalline scattering losses. To address this issue, we propose a synergistic design principle by integrating entropy‐mediated nucleation and glass network confinement to construct a high‐crystallinity MgGa 1.52 Al 0.48 O 4 :Cr 3+ , Yb 3+ NGC. Notably, this strategy succeeds in confining the nanocrystals to ∼6 nm, endowing the resulting composites with an enhanced crystallinity of 51%, a transmittance of 86.5%, an external quantum efficiency of 58% and a broad bandwidth from 650 to 1100 nm with a full width at half maximum of 275 nm. This result, in turn, facilitates the fabrication of broadband NIR glass fibers via melt‐in‐tube method with a low propagation loss of 0.12 dB cm −1 among NGC fibers. When incorporated into miniature array light sources, these fibers enable multiplexed fluorescence imaging and deep‐tissue imaging, achieving a penetration depth of 4 mm. This work establishes a robust pathway toward high‐performance NGC fibers, positioning them as a promising candidate for advanced multiplexed fluorescence endoscopy.",
+      "url": "https://doi.org/10.1002/adma.76094",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1002/adma.76072",
+      "title": "CAF‐Secreted Engager Enhances NK Cell Antitumor Activity in Pancreatic Ductal Adenocarcinoma",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-14",
+      "authors": "Shijun Yuan; Jiarui Wang; Yumeng Feng; Xinrui Liu; Xiaoxin Yan; Yuxin Yang; et al.",
+      "abstract_en": "Natural killer (NK) cell‐mediated immunotherapy has emerged as an effective treatment strategy for hematologic malignancies and is currently a major area of immunotherapy innovation. However, the development of NK cell therapies for solid tumors remains challenging in terms of promoting NK cell infiltration and enhancing cytotoxicity in vivo. Here, we used a cancer‐associated fibroblast (CAF)‐secreted NK cell engager (NKCE) to enhance NK cell cytotoxicity in situ. We innovatively developed an engineered bacterial inner membrane vesicle (NKCE/CX@cIMV) to target and reprogram CAFs in pancreatic ductal adenocarcinoma (PDAC) for in situ NKCE secretion. The NKCE/CX@cIMV transformed CAFs into “factories” for the secretion of NKCE and CX3CL1, and activated the STING pathway. Greater infiltration and stronger tumor cytotoxicity of NK cells were observed in an orthotopic murine PDAC model and a human PDAC cell line‐derived xenograft model treated with NKCE/CX@cIMV. The significant tumor inhibition and survival extension indicated the clinical treatment potential and translational prospects of NKCE/CX@cIMV. Our findings underscore the potential of the “CAF‐secreted NKCE in situ” strategy in promoting immune cell infiltration in vivo and activating NK cells for cancer cell elimination, expanding the NK cell‐mediated therapeutic options for PDAC.",
+      "url": "https://doi.org/10.1002/adma.76072",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1177/10996362261517064",
+      "title": "Flexural failure mechanisms of aluminum-foam and plywood-core sandwich structures after saline-hydrothermal conditioning",
+      "journal": "Journal of Sandwich Structures & Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-14",
+      "authors": "Seyed Hamed Hosseini; Mohammad Reza Khedmati; Ahmad Rahbar Ranji",
+      "abstract_en": "Lightweight sandwich panels are used where high stiffness-to-weight and predictable energy absorption are required, and engineered cores such as metal foam are increasingly considered alongside traditional wood-based cores. Their response after exposure to saline, hot water is a practical concern for such applications. However, the comparison between a closed-cell aluminium foam core and a plywood core after saline-hydrothermal conditioning has not been addressed in the same test series. This study compares the quasi-static three-point bending response of sandwich specimens with closed-cell aluminium foam (SS-AFC) and multilayer plywood (SS-PC) cores, tested dry and after saline-hydrothermal conditioning (three cycles of immersion in 10 wt% NaCl at 70°C, each followed by drying at 50°C). Energy absorbed up to a common displacement of 4.9 mm (E4.9) was the comparison metric. Conditioning reduced SS-PC peak load from 11.62 ± 0.14 to 9.36 ± 1.05 kN (−19.4%) and E4.9 from 41.87 to 39.32 kN·mm (−6.1%, within the scatter of n = 3). SS-AFC peak load decreased from 7.83 ± 0.28 to 6.67 ± 0.28 kN (−14.8%), and E4.9 from 26.63 to 21.30 kN·mm (−20.0%). SS-AFC retained load over a wider post-peak displacement range, whereas SS-PC lost load abruptly after its peak. Macroscopic observations suggest different failure modes, but moisture mechanisms were not measured. The results apply to the tested configuration, single-salt medium and n = 3 per group, and should not be extrapolated to in-service performance.",
+      "url": "https://doi.org/10.1177/10996362261517064",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "SAGE Publications"
+    },
+    {
+      "doi": "10.1038/s41467-026-80178-4",
+      "title": "Quantitative expansion microscopy for in situ estimation of endogenous target abundance",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-14",
+      "authors": "Matthew D. Lycas; Juan C. Landoni; Benedetta Noferi; Christian E. Zimmerli; Kyle M. Douglass; Suliana Manley",
+      "abstract_en": "Spatially mapping protein abundance in situ can offer important insights into the physiological functions of protein complexes. This is typically achieved by analyzing super-resolution microscopy images of fluorescently labeled protein locations with statistical estimators, whose accuracy of abundance estimation is strongly impacted by labeling efficiency. We introduce quantitative expansion microscopy (qExM) as a method to estimate endogenous protein abundance from ExM data. Using cryo-fixation followed by ExM, we preserved ultrastructure and enhanced antibody labeling efficiency through molecular decrowding to improve accuracy in abundance estimations. We benchmark qExM by quantifying the stoichiometry of well-characterized nuclear pore complex subunits and find a mean percent error of 9.6%. We further apply qExM to investigate the abundance of mitochondrial respiratory chain complexes in functionally distinct organelle subpopulations, and of mitochondrial respiratory chain supercomplexes in differentially activated human T-cells. qExM provides a robust methodological framework for quantifying endogenous protein abundance in expanded samples in situ.",
+      "url": "https://doi.org/10.1038/s41467-026-80178-4",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1038/s41467-026-79587-2",
+      "title": "Population genomics of four-dimensional cardiac motion reveals non-myocyte regulatory programmes",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-14",
+      "authors": "Soodeh Kalaie; Nirmal Vadgama; Jin Zheng; Lara Curran; Kathryn A. McGurk; Yue Qin; et al.",
+      "abstract_en": "Genome-wide studies of cardiac structure and function have relied on global imaging metrics that fail to capture the full complexity of myocardial behaviour, leaving the genetic and environmental architecture of motion largely unexplored. Here we apply unsupervised deep learning to four-dimensional cardiac imaging from 78,113 adult participants in the UK Biobank to derive latent representations of left-ventricular motion. Genome-wide association analysis of these traits reveals 39 genetic loci, two-thirds undetected by conventional indices, and exposes distinct cell-type-specific regulatory programmes validated across single-cell atlases of the human heart. Conventional traits resolve to cardiomyocyte and conduction-system regulatory elements, while motion-specific variants converge on non-myocyte programmes encompassing autonomic neuronal, endocardial, fibroblast, and endothelial compartments. All of Us, FinnGen and GPMap data provided locus-level corroboration. Motion models also allowed mapping of how rare variants and environmental exposures associate with complex patterns of spatio-temporal function in the left ventricle.",
+      "url": "https://doi.org/10.1038/s41467-026-79587-2",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1002/eqe.70339",
+      "title": "Calibration of Cyclic Backbone Parameters for Numerical Modelling and Hysteretic Energy Capacity of Ductile Reinforced Concrete Members",
+      "journal": "Earthquake Engineering & Structural Dynamics",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-12",
+      "authors": "Serkan Hasanoğlu; Gerard J. O'Reilly",
+      "abstract_en": "Analytical seismic fragility assessment of reinforced concrete (RC) frame buildings relies on non‐linear models whose accuracy depends on the empirical parameters that describe the cyclic response of individual members. These models commonly used have been calibrated on experimental datasets spanning a broad range of mechanical properties and failure modes, which limits their internal consistency when applied to specific typologies. This study presents a consistent set of empirical models for the concentrated plasticity modelling of ductile RC beam–column elements, calibrated on a homogeneous set of 115 flexure‐dominated reversed‐cyclic column tests compiled from an augmented version of ACI 369 Rectangular Column Database. Predictive equations are proposed for the six parameters defining a four‐segment cyclic backbone curve, together with the correlation structure of their residuals, which enables correlated sampling of these parameters in probabilistic applications. An additional model is calibrated for the hysteretic energy capacity of RC sections, expressed through the cyclic backbone parameters, providing a physically consistent reference for quantifying flexural damage and capacity. The cyclic degradation parameters of the HystereticSM material model in OpenSeesPy are also calibrated, and recommended constant sets are provided for beam and column elements. Together, these models and parameters provide a ready‐to‐use modelling basis for the seismic and energy‐based assessment of ductile RC frame buildings.",
+      "url": "https://doi.org/10.1002/eqe.70339",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1038/s41467-026-79774-1",
+      "title": "Structural insights into late-stage photosystem II assembly by Psb32",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-12",
+      "authors": "Stefan Bohn; Yat Kei Lo; Jan Lambertz; Gyana Prakash Mahapatra; Jakob Meier-Credo; Torben Fürtges; et al.",
+      "abstract_en": "Photosystem II (PSII) assembly is a stepwise process in which intermediate complexes with auxiliary proteins are transiently formed to allow efficient de novo biogenesis or repair of damaged PSII. In particular, the role of extrinsic PSII subunits (PsbO, PsbU, PsbV) and auxiliary proteins such as Psb27 for the formation and photoactivation of the Mn 4 O 5 Ca cluster, which catalyzes the unique water splitting reaction in mature PSII, remains unclear. In this work, we have determined the cryo-EM structure of two late-stage PSII assembly intermediates from Thermosynechococcus vestitus BP-1. In contrast to previous studies, the resulting monomeric PSII complexes contain both PsbJ and Psb27 and exhibit a fully mature acceptor side, while the oxygen evolving complex (OEC) is still in an immature state. The second complex additionally associates with the late-acting assembly factor Psb32 and the extrinsic subunit PsbV. While Psb32 has received little attention, its proposed role in the complex challenges the previous assumption that all extrinsic subunits associate spontaneously, as well as the notion that PsbO initiates binding and solely drives OEC formation. Our structures of the Psb27-PSII and Psb32-PSII intermediates provide novel insights into how structural changes of C-termini of the D1 and D2 core proteins regulate maturation of the OEC and how the catalytic side is prepared for binding of the Mn 4 O 5 Ca cluster. The Psb32-PSII complex potentially represents the final PSII assembly intermediate that precedes the incorporation and photoactivation of the Mn 4 O 5 Ca cluster, allowing us to explain the final steps in the PSII biogenesis and assembly pipeline in great detail, as only the two extrinsic subunits PsbO and PsbU are missing.",
+      "url": "https://doi.org/10.1038/s41467-026-79774-1",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1038/s41467-026-80047-0",
+      "title": "Private forest owners prefer public involvement in financing biodiversity conservation",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-11",
+      "authors": "Jesper Svensson; Thomas Lundhede; Nils Droste",
+      "abstract_en": "Halting biodiversity loss requires substantial additional financing, yet fiscal pressures and competing priorities constrain public spending. We examine whether financing sources influence private forest owners’ willingness to supply conservation, using a discrete choice experiment with 1,674 Swedish forest owners. We test preferences for contract design, conservation measures, and financing sources in a high-productivity land-use setting where conservation entails substantial opportunity costs. Financing with public involvement is preferred to purely private financing. Depending on model specification, private schemes must offer USD30.5–77.3 more per hectare per year to match the acceptability of public financing. Preferences for public-only and blended financing do not differ significantly. In open-ended responses, owners associate public funders with trust and reliability. These findings suggest that public funds could be targeted toward costly, high-impact conservation practices, such as forest rewetting and enhancing bird diversity. Blended financing and government de-risking may also help scale conservation efforts.",
+      "url": "https://doi.org/10.1038/s41467-026-80047-0",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1038/s41467-026-80115-5",
+      "title": "Reclassifying assay-intrinsic HLA reactivity expands donor availability without increased short-term allograft risk",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-11",
+      "authors": "A. Mallone; Y. Tian; F. Rössler; K. Hübel; D. Harmacek; S. Schaub; et al.",
+      "abstract_en": "Accurate interpretation of HLA antibody reactivity is essential for virtual crossmatching and organ allocation, particularly for sensitized kidney transplant candidates. Single-antigen bead (SAB) assays based on Luminex technology are widely used for this purpose but are susceptible to assay-intrinsic reactivity that can inflate calculated panel reactive antibody (cPRA) and restrict donor availability. Here, we assess the impact of orthogonal SAB testing in candidates undergoing routine One Lambda SAB testing followed by confirmation using the Lifecodes Immucor assay. We identify reproducible bead-specific intrinsic reactivity affecting distinct HLA class I and class II specificities in a large reference cohort of non-immunized males. Orthogonal testing reclassifies a substantial fraction of One Lambda–positive unacceptable antigens as assay-intrinsic reactivity, resulting in marked reductions in cPRA and increased donor compatibility across sensitized candidates. Furthermore, we show that transplantation following orthogonal refinement is not associated with increased de novo donor-specific antibodies, impaired graft function or elevated biomarkers associated with graft injury. Importantly, longitudinal post-transplant follow-up demonstrates rapid attenuation or disappearance of antibodies to reclassified antigens. Lasty, we present a predictive model to identify bead specificities prone to assay-driven overcalling, with strong discriminative performance. Together, these results demonstrate that orthogonal SAB testing corrects systematic overestimation of HLA sensitization and may provide a framework for improving virtual crossmatch-based donor allocation.",
+      "url": "https://doi.org/10.1038/s41467-026-80115-5",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1038/s41467-026-79728-7",
+      "title": "An optimisation model of the economic burden and countermeasure investments for two Mexican cartels",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-11",
+      "authors": "Rafael Prieto-Curiel; Dieter Grass; Stefan Wrzaczek; Gian Maria Campedelli; Gernot Tragler; Gustav Feichtinger",
+      "abstract_en": "Organized crime in Mexico threatens societal stability and public safety, driving pervasive violence and economic disruption. Despite security investments and social programs (designed in part to reduce involvement in crime), cartel power and violence continue to persist. This study analyzes cartel dynamics and evaluates existing policies using optimal control theory. Specifically, by modeling resource allocation between security measures and social programs, we identify optimal strategies to mitigate the impacts of cartels. Findings reveal that Mexico’s largest cartel imposes an annual economic burden exceeding US$ 19 billion (2.5 times the government’s investment in science and technology). We further demonstrate that current budget allocations between social and security programs are nearly optimal (meaning that reallocating funds between them yields only small gains) but insufficient to reduce cartel violence. The model is limited in a number of ways, for example, in its focus on only two cartels and its reliance on many simplifying assumptions. Yet, the core message is that achieving meaningful harm reduction would require a larger budget and take over a decade, even with increased funding.",
+      "url": "https://doi.org/10.1038/s41467-026-79728-7",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1126/sciadv.aeh6231",
+      "title": "The gluconeogenic enzyme PCK1 promotes tumor growth by suppressing oxidative stress through Nrf2 up-regulation",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-11",
+      "authors": "Juanjuan Liu; Qingqing Zhao; Dai Zhang; Hong Zhao; Ying Meng; Jun Li; et al.",
+      "abstract_en": "Metabolic enzymes fuel tumor growth, which inevitably leads to tumor hypoxia. However, whether they promote tumor progression through direct regulation of the antioxidant response remains unclear. Here, we demonstrate that the gluconeogenic enzyme phosphoenolpyruvate carboxykinase 1 (PCK1) suppresses oxidative stress in glioblastoma via Nrf2 stabilization. EGF signaling triggers an ERK/CK2 cascade that phosphorylates PCK1 at S49. Phospho-PCK1 then binds and phosphorylates phosphoglycerate dehydrogenase (PHGDH) at Y495, promoting PHGDH-Keap1 association. This disrupts the Keap1-Nrf2 complex, thereby stabilizing Nrf2 and driving the expression of antioxidant response genes. In mice, PCK1 S49A or PHGDH Y495F expression inhibited tumor growth. Clinically, elevated PCK1 S49 and PHGDH Y495 phosphorylation correlates with Nrf2 expression in glioblastoma and poor patient survival. These findings reveal an oncogenic signaling–driven moonlighting function of PCK1 that promotes tumor progression by activating the Nrf2-mediated antioxidant program.",
+      "url": "https://doi.org/10.1126/sciadv.aeh6231",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1126/sciadv.aeg7799",
+      "title": "Intensified intramonthly-scale thermal volatility in lakes",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-11",
+      "authors": "Haoran Shi; Lei Huang; Zeli Tan; Yan Tong; Weijia Wang; D. A. Barry; et al.",
+      "abstract_en": "Multiple physical and ecological processes in lakes respond to thermal volatility at intramonthly timescales, motivating a closer examination of its characteristics, drivers and future changes. Using global lake simulations, we project increasing temperature variability at timescales of days to weeks in approximately three-quarters of lakes worldwide during the 21st century. A stochastic model attributes this increase primarily to changes in lake stratification phenology that reduce lake thermal inertia. Increases in thermal volatility are correlated with the intensification of a previously overlooked class of extreme events, characterized by large temperature swings between consecutive weeks. We show that the occurrence and event counts of these extremes increase in 67 to 72% and 83 to 88% of the studied lakes, respectively. These findings highlight the risk of climate change amplifying lake thermal volatility, underscoring the need to account for extreme temperature swings alongside long-term warming when assessing climate impacts on lacustrine ecosystems.",
+      "url": "https://doi.org/10.1126/sciadv.aeg7799",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1126/sciadv.aei8773",
+      "title": "NINJ1 mediates lysis of Mycobacterium tuberculosis –infected human macrophages",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-11",
+      "authors": "Ragnhild S.R. Sætra; Mathilde Hansen; Shirin Kappelhoff; Marit Bugge; Alberto Díez-Sánchez; Anne Marstad; et al.",
+      "abstract_en": "Lytic cell death contributes to tissue damage and dissemination during Mycobacterium tuberculosis (Mtb) infection, yet the mechanisms governing plasma membrane rupture (PMR) remain incompletely defined. Here, we identify Ninjurin-1 (NINJ1) as a central effector of macrophage lysis. Mtb infection induced NINJ1 oligomerization, and genetic deletion or pharmacological inhibition of NINJ1 markedly reduced LDH release. NINJ1 deletion also reduced mycobacterial spread, while cytokine secretion remained largely intact. Unexpectedly, inhibiting pyroptosis, apoptosis, necroptosis, and ferroptosis—individually or in combination—did not prevent NINJ1 activation or PMR, indicating that Mtb-induced membrane rupture proceeds independently of canonical regulated cell death pathways. However, NINJ1 oligomerization and PMR required the Mtb ESX-1 secretion system, identifying a bacterial virulence determinant as an upstream trigger. Osmoprotective PEG partially reduced LDH release, although NINJ1-dependent PMR was independent of calcium signaling and cell swelling. Together, these findings establish NINJ1 as a key executioner of Mtb-induced lytic cell death dependent on ESX-1 but uncoupled from canonical host cell death programs.",
+      "url": "https://doi.org/10.1126/sciadv.aei8773",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1126/sciadv.aei7802",
+      "title": "In vitro dormancy models improve ability to predict treatment response in severe marmoset tuberculosis lesions",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-11",
+      "authors": "Joshua J. Whiteley; Talia Greenstein; Mariana Pereira Moraes; Maral Budak; Danielle M. Weiner; Ayan Abdi; et al.",
+      "abstract_en": "Tuberculosis lesions are structurally and physiologically heterogeneous, creating microenvironments that restrict antibiotic penetration and alter bacterial susceptibility. This heterogeneity remains a major impediment to shortening tuberculosis treatment, as it is difficult to predict which regimens will sterilize bacteria in these hard-to-treat lesion niches. Many in vitro systems and commonly used animal models fail to recapitulate the necrotic, caseous lesion pathology associated with treatment failure and relapse. Here, we show that resource-efficient in vitro assays engineered to mimic key lesion microenvironments, including those with lipid-rich, caseum-like matrices with controlled oxygenation and pH, generate drug-response metrics that predict lesion-level treatment responses in a nonhuman primate model. We stratified individual marmoset lesions by baseline 2-deoxy-2-[ 18 F]fluoro- d -glucose ([ 18 F]FDG) positron emission tomography/computed tomography (PET/CT) features and then quantified drug potency and interactions across three lipid-induced dormancy (LID) conditions under both equipotent and lesion pharmacokinetic-informed dosing schemes. LID-based and pharmacokinetic-informed measurements aligned more closely with treatment responses in severe lesions than conventional in vitro data and recapitulated interaction patterns consistent with known regimen performance. Integrating imaging-derived and in vitro features in multivariate, sequential computational models improved predictive accuracy over baseline imaging alone and identified a subset of informative in vitro metrics. Together, these results establish a scalable framework linking lesion-mimicking assays to lesion-specific outcomes, enabling earlier, more cost-effective prioritization of preclinical regimens aimed at sterilizing hard-to-treat tuberculosis lesions and shortening therapy.",
+      "url": "https://doi.org/10.1126/sciadv.aei7802",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1126/sciadv.aek3971",
+      "title": "Spatial liquid-metal programming in single fibers for junction-free electronic textiles",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-11",
+      "authors": "Xiangyang Qu; Ruozhang Li; Jiale Song; Changhong Linghu; Shiyan Chen; Huaping Wang; et al.",
+      "abstract_en": "Electronic textiles require functional regions and compliant interconnects under body motion, yet these are typically fabricated separately and joined through mechanically vulnerable interfaces. Here, we report spatial liquid-metal programming in single composite fibers for junction-free electronic textiles. The fibers contain gallium-based liquid-metal droplets embedded in a polyurethane core and enclosed by an insulating polyurethane shell. Localized prestrain ruptures selected droplet oxide skins and drives coalescence, converting stiff, electromechanically responsive regions into compliant conductors to create functional and interconnect segments within one continuous filament. Resistivity measurements, electron microscopy and in situ micro–computed tomography reveal the transition from isolated droplets to connected liquid-metal domains. Sequential solid-to-fluid simulations link oxide fracture and liquid-core coalescence to macroscopic mechanical-state evolution. Surface-energy theory explains the resulting switch from reinforcement to softening, yielding up to a 9.23-fold modulus contrast. Embroidered textiles demonstrate anti-interference tactile sensing, region-selective heating, and motion-tolerant near-field communication, validating mechanically reliable integration of functional and interconnect regions.",
+      "url": "https://doi.org/10.1126/sciadv.aek3971",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1126/sciadv.aeh1594",
+      "title": "Enhanced light-matter coupling and nonlinearities of moiré excitons from a bound state in the continuum",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-11",
+      "authors": "Jiaxin Zhao; Qiuyu Shang; Simone Zanotti; Zhe Wang; Xiaodan Lyu; Kevin Dini; et al.",
+      "abstract_en": "Nonlinear optical phenomena are crucial to both quantum science and emerging photonic and polaritonic technologies, especially when nonlinear responses can be accessed at the level of individual or a few quanta. However, realizing strong optical interactions in solid-state systems at low excitation densities remains a major challenge. Moiré excitons offer a promising route forward, benefiting from their spatially localized and engineerable trap potential. In these Van der Waals heterostructures, the twist angle or lattice mismatch between layers introduces an additional degree of freedom that reshapes the exciton band structure into an equivalent lattice of quantum dots. In parallel, recent nanotechnology advances have established bound state in the continuum (BIC) photonic modes, with exceptionally large quality factors, as robust photonic building blocks for polaritons. Here, by combining moiré heterostructure excitons with BIC photonic modes, we observe the achievement therein of the strong light-matter coupling regime. Under resonant excitation, we observe pronounced and reversible density-dependent energy shifts larger than that on a monolayer, illustrating unambiguously higher nonlinearities. This hybrid lithographically defined architecture is compact and compatible with integrated photonics, providing a practical route to low-power switches, modulators, and nonlinear polaritonic circuits. Our results establish BIC-enabled moiré polaritons as a general strategy for boosting light-matter interactions and advancing polariton-based information processing.",
+      "url": "https://doi.org/10.1126/sciadv.aeh1594",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1126/sciadv.aef1933",
+      "title": "Chemical diversity promotes ecosystem function in freshwater ecosystems",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-11",
+      "authors": "Jeremy A. Fonvielle; Sarah R. Sandor; Thorsten Dittmar; Andrew J. Tanentzap",
+      "abstract_en": "Nature benefits people in many ways that rely on how microorganisms and abiotic processes interact with organic matter to influence ecosystem function (EF). Despite many studies evaluating how biodiversity affects EF, most variation in EF remains unexplained. Here, we tested how the variety of organic compounds in the environment, termed chemodiversity, influences EF. Using laboratory experiments and a 101-lake survey spanning Europe, we found that chemodiversity consistently explained variation in multiple functions related to carbon cycling and ecosystem metabolism. Biodiversity was comparatively as important as chemodiversity but only when considering the functional diversity of species, highlighting the importance of trait-based metrics for EF. We attributed positive chemodiversity-ecosystem multifunctionality relationships to the accumulation of compounds that could be biochemically transformed in more diverse ways at higher chemodiversity. These findings position chemodiversity as complementary to our biodiversity-centric understanding of EF and suggest that chemodiversity can help sustain the benefits that nature delivers to people.",
+      "url": "https://doi.org/10.1126/sciadv.aef1933",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1002/adma.76131",
+      "title": "Mechanical Bond Enhanced Entropy Change for Healable and Recyclable High‐Temperature Polymer Dielectrics",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-10",
+      "authors": "Baoquan Wan; Yu‐Xiao Liu; Lei Huang; Xiaodi Dong; Li‐Juan Yin; Jun‐Wei Zha; et al.",
+      "abstract_en": "Polymer materials can be reused after damage and reprocessed after decommissioning to meet the global low‐carbon environmental protection policy. The healing and recycling of low glass transition temperature ( T g ) materials achieved through molecular design is now a mature technology. However, the reuse of high T g polymer is very difficult in extreme environments above 200°C because of the intrinsic contradiction between rigidity and flexibility of macromolecular chains. Herein, we propose a dynamic crosslinking molecule design with mechanical bonds to enhance entropy change, overcoming this obstacle by threading cyclic polyethers onto the axles of oligomer chains followed by dynamic crosslinking. The special degrees of freedom and entropy compensation of molecular chains enable high‐temperature polymers to healing at 150°C (75°C below T g = 225°C) and polymer–monomer recycling at room temperature. The damping effect of cyclic polyethers enhances the tensile strength of the polymer with mechanical bonds from ∼80 MPa to ∼130 MPa. Moreover, the leakage current density of the polymer decreased by 5 orders of magnitude at 200°C. The discovery of mechanical bond self‐assembly has opened new paths for realizing healing and polymer–monomer recycling of high‐temperature polymer dielectrics.",
+      "url": "https://doi.org/10.1002/adma.76131",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1002/adma.76046",
+      "title": "3D Printing of Metal–Organic Polyhedra: From Porous Molecules to Spatially Programmed Porous Architectures",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-10",
+      "authors": "Sergio Royuela; Ayana Miyata; Shuhei Furukawa; Félix Zamora; Javier Troyano",
+      "abstract_en": "Additive manufacturing of microporous materials remains challenging due to the intrinsic processing limitations of extended porous frameworks, which often require binders or complex inks. Herein, we report the first 3D printing of metal–organic polyhedra (MOPs). Our approach exploits the ability of MOP solutions to self‐gelate in response to chemical stimuli, forming gels composed exclusively of porous molecular units. These gels can be processed via direct ink writing (DIW) to produce dimensionally stable, hierarchically porous 3D architectures with preserved porosity and, in some cases, increased accessible surface area relative to the pristine solids. Building on this, the simplicity of our strategy enables dual‐MOP printing, combining complementary chemical functionalities in a single object while maintaining structural integrity and hierarchical porosity. We also demonstrate spatially controlled multi‐material printing through sequential deposition of different MOP‐based inks, enabling Janus structures and multilayered aerogels. This work establishes MOPs as processable porous building blocks for additive manufacturing, providing a versatile platform for producing multifunctional porous materials with programmable architecture and 3D‐resolved composition.",
+      "url": "https://doi.org/10.1002/adma.76046",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1002/adma.76076",
+      "title": "Electrophilic Zinc‐Based Metal–Organic Framework for Onco‐Cardiology via Reprogramming the Subcellular Fate of Doxorubicin",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-09",
+      "authors": "Yanli Li; Daojing Yuan; Lingfei Chen; Yulian Zeng; Han Wang; Zitong Zou; et al.",
+      "abstract_en": "Doxorubicin (DOX) is widely used in clinical cancer therapy, but its application is severely limited by multidrug resistance (MDR) and lethal cardiotoxicity. The challenge lies in achieving DOX enrichment in tumor cells while minimizing its uptake by cardiomyocytes. In this study, we propose a regulation strategy for the subcellular fate of DOX based on a tumor cell‐membrane‐cloaked metal–organic framework (MOF) platform (DZC). Leveraging homologous targeting and ATP responsiveness, DZC delivers DOX and 2‐nitroimidazole (MOF precursors) to MDR tumor cells. The reduction of bioavailable ATP blocks MDR protein‐mediated drug efflux, leading to nuclei DOX retention and DNA damage. The released 2‐nitroimidazole further potentiates this damage to enhance chemotherapy through glutathione depletion under hypoxia. In cardiomyocytes, the released Zn 2+ modulates the equilibrium of DOX‐cardiolipin association in the mitochondrial microenvironment, thus inhibiting DOX‐cardiolipin interaction, diminishing cardiac mitochondrial DOX accumulation, and alleviating cardiotoxicity. By exploiting the distinct subcellular fate of DOX action in the heart and tumor, DZC reconciles the goals of maximizing therapeutic efficacy and minimizing toxicity. Collectively, this study presents a promising paradigm for the application of MOF‐based therapeutic platforms in onco‐cardiology.",
+      "url": "https://doi.org/10.1002/adma.76076",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1002/adma.76029",
+      "title": "High‐Entropy Environments Promote ROS‐Mediated Photocatalytic Uranium Extraction From Real Mining Wastewater",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-09",
+      "authors": "Yaoxuan Wang; Zhimin Dong; Chang Liu; Xingyi Long; Yaxin Zheng; Youqun Wang; et al.",
+      "abstract_en": "Photocatalytic uranium extraction remains constrained by the entrenched adsorption–reduction paradigm, which requires uranyl anchoring onto catalyst surfaces, limiting capacity, selectivity, and stability. Here, we report a seven‐metal high‐entropy sulfide (CrMnFeCoNiCuZnS) that enables highly efficient and selective uranium extraction through a radical‐mediated chain reaction entirely without U(VI) adsorption. Combining operando illuminated EPR with density functional theory calculations, we dynamically track and decouple the evolution of photogenerated electrons and superoxide radicals in the presence of UO 2 2+ , revealing that light‐driven oxygen reduction generates H 2 O 2 (>1300 µM in 60 min) for precipitating uranium as studtite (UO 2 O 2 ·2H 2 O). The entropy‐stabilized disordered lattice creates a gradient electronic structure that lowers the oxygen‐reduction barrier (Δ G = 0.58 eV) while rendering representative metal–sulfur sites energetically unfavorable for uranyl adsorption ( E ads = +0.42 to +0.84 eV). This design delivers 94% U(VI) extraction within 15 min with zero dark uptake, selectivity against competing cations across pH = 2–8, an average extraction rate of ∼7 g·g −1 ·h −1 in a fed‐batch test, and >70% extraction retained across five cycles in real mining wastewater, and exhibits high stability under prolonged irradiation. This work establishes a new mechanistic framework for adsorption‐independent photocatalytic U(VI) conversion and positions high‐entropy sulfides as platforms for ROS‐mediated remediation.",
+      "url": "https://doi.org/10.1002/adma.76029",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1002/adma.76077",
+      "title": "Mechanically Activated Triplet State Energy Transfer for Persistent Optical Recording",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-09",
+      "authors": "Yachuan Liang; Pengliang Zhang; Qing Cao; Yuhao Shao; Wentian Li; Yong Wang; et al.",
+      "abstract_en": "Mechanical stimuli provide an effective means to modulate intermolecular interactions, yet translating such structural perturbations into controllable triplet energy transfer remains largely unexplored. Here we report a mechanically activated triplet‐to‐singlet Förster resonance energy transfer (TS‐FRET) strategy by integrating room‐temperature phosphorescent carbon nanodots (CNDs) with rhodamine acceptors. In the initial state, weak intermolecular interactions preserve the intrinsic phosphorescence of CNDs owing to the large donor–acceptor separation. Mechanical compression decreases intermolecular distance and strengthens donor–acceptor coupling, enabling energy transfer from the triplet state of CNDs to the singlet state of rhodamine. This mechanically induced energy‐transfer pathway reconstructs the emissive spectrum and produces tunable phosphorescence behavior. Spectroscopic and excited‐state analyses reveal that the mechanically responsive emission originate from mechanically regulated donor–acceptor proximity and the resulting distance‐dependent TS‐FRET. By converting mechanical perturbations into distinct optical afterglow signals, this strategy further enables proof‐of‐concept mechanical‐impact recording and phosphorescence‐based information encoding. This work establishes mechanical activation of triplet energy transfer as a novel strategy for converting transient mechanical events into optical signals.",
+      "url": "https://doi.org/10.1002/adma.76077",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1002/adma.76063",
+      "title": "High‐Spin‐State‐Driven Activation of Oxygen Vacancies for Durable Acidic Oxygen Evolution",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-08",
+      "authors": "Ming Gong; Qiwen Su; Dewen Wang; Tianyi Gao; Lei Zhang; Xiaoxin Zou; et al.",
+      "abstract_en": "Resolving the inherent activity‐stability trade‐off in iridium (Ir)‐based catalysts is a pivotal challenge for advancing practical proton exchange membrane water electrolyzers (PEMWEs). Here, we report a high‐spin (HS) engineering strategy to activate oxygen vacancies (O V s) in MoO x ‐supported Ir nanoparticles. HS metal dopants strengthen Mo‐O orbital hybridization, and lower the oxygen vacancy formation energy, therefore promoting lattice oxygen participation while maintaining long‐term stability. Multimodal analysis combining in situ characterizations and density functional theory calculations reveals that the activated O V s facilitate *OH adsorption and lattice oxygen replenishment, enabling a dynamic lattice oxygen equilibrium that accelerates O‐O coupling and suppresses Ir leaching. Compared with commercial IrO 2 , Ir/Ni‐MoO x achieves an overpotential of 250.0 mV at 10 mA cm −2 , much lower than that of IrO 2 of 351.2 mV, 7.5‐fold higher Ir‐site TOF, and a 179.3‐fold higher mass activity. In a PEMWE, Pt/C||Ir/Ni‐MoO x reaches 3 A cm −2 at 1.80 V with a low Ir loading of 0.33 mg cm −2 and operates stably for over 1200 h, meeting the Department of Energy (DOE) 2026 target. This work overcomes the activity‐stability trade‐off in Ir‐based catalysts by activating O V s through HS engineering, providing a promising strategy for the industrial development of PEMWEs.",
+      "url": "https://doi.org/10.1002/adma.76063",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1016/j.istruc.2026.113796",
+      "title": "Impact load behavior of corroded shear deficient RC beams strengthened with textile reinforced mortar strip",
+      "journal": "Structures",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2027-01-01",
+      "authors": "Özgür Anil; Tolga Yılmaz; Ahmet Muhammed Uludoğan; Hakan Erol; H. Selim Şengel; Mustafa Koçer; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.istruc.2026.113796",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.istruc.2026.113703",
+      "title": "Flexural fatigue of SFCB-reinforced concrete beams: Failure mechanisms and life prediction",
+      "journal": "Structures",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2027-01-01",
+      "authors": "Yong-Jian Cai; Yu Wang; Gai Chen; Shu-Hua Xiao; Hong-Shu Pan; Zhan-Biao Chen; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.istruc.2026.113703",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.istruc.2026.113696",
+      "title": "Dynamic response and residual bearing capacity of axially loaded RC columns subjected to near-field blasts",
+      "journal": "Structures",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2027-01-01",
+      "authors": "Zhi-Jun Hu; Zhan-Chuan Yu; Ran Ma",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.istruc.2026.113696",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.istruc.2026.113823",
+      "title": "Cross-sectional shape effects on seismic behavior of UHPC hollow bridge piers: Experimental testing, FE parametric study, and hysteretic model development",
+      "journal": "Structures",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2027-01-01",
+      "authors": "Yu Chen; Wenyuan Kong; Zhiquan Xing; Xiaoyong Zhang; Liang Zhou; Shozo Nakamura; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.istruc.2026.113823",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "混凝土·水泥基"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.istruc.2026.113818",
+      "title": "Study on axial compression performance and acoustic emission damage evolution of MWCNTs-OH concrete under seawater dry-wet cycle and load pre-damage",
+      "journal": "Structures",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2027-01-01",
+      "authors": "Chuanlei Zheng; Zhouhong Zong; Hongzhe Yue",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.istruc.2026.113818",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.istruc.2026.113756",
+      "title": "Seismic fragility-based estimation of the separation distance to mitigate structural pounding damage level, considering different RC building heights",
+      "journal": "Structures",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2027-01-01",
+      "authors": "Maria J. Favvata; Effrosyni G. Tsiaga; Maria G. Flenga",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.istruc.2026.113756",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.istruc.2026.113815",
+      "title": "Shaking table tests of earthquake-damaged masonry structures retrofitted with mortar injection, steel-bar-mesh-reinforced cement mortar overlays, and steel angles",
+      "journal": "Structures",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2027-01-01",
+      "authors": "Liangyi Zhang; Tiegang Zhou",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.istruc.2026.113815",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.istruc.2026.113713",
+      "title": "Effects of cross-sectional geometry on the axial compressive and impact behaviour of pultruded fibre reinforced composites",
+      "journal": "Structures",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2027-01-01",
+      "authors": "Kiritharan Mahalingasivam; Allan Manalo; Hamid Ahmadi; Hannah Seligmann; Ali Mohammed; Shanika Kiriella",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.istruc.2026.113713",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.istruc.2026.113799",
+      "title": "An assessment framework for fatigue crack repair at diaphragm cutouts using stop-holes and adhesively bonded steel or CFRP patches",
+      "journal": "Structures",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2027-01-01",
+      "authors": "Xudong Wang; Davide Leonetti; Fei Xu; Liming Zhou; Changqing Miao",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.istruc.2026.113799",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.istruc.2026.113708",
+      "title": "A hybrid time-distributed VGG16-LSTM framework for vibration-based structural damage identification using time-frequency images",
+      "journal": "Structures",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2027-01-01",
+      "authors": "Hessam Amanollah; Sajad Momeni; Mohammadreza Mashayekhi",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.istruc.2026.113708",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.istruc.2026.113795",
+      "title": "Load-transfer mechanisms in corrosion-damaged RC beams strengthened with CFRP fabric, fan-type anchors, and repair mortar under four-point bending",
+      "journal": "Structures",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2027-01-01",
+      "authors": "Mustafa Koçer",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.istruc.2026.113795",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1103/d6qk-lxyc",
+      "title": "Fermi surface change and d -wave superconductivity in the square lattice Kondo-Heisenberg model",
+      "journal": "Physical Review Letters",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2026-12-15",
+      "authors": "Alexander Nikolaenko; Riccardo Rende; Luciano Loris Viteritti; Subir Sachdev; Ya-Hui Zhang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1103/d6qk-lxyc",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "American Physical Society (APS)"
+    },
+    {
+      "doi": "10.1007/s00603-026-06192-6",
+      "title": "The mining-induced progressive damage effect to surrounding rock during fault reactivation in a gold mine in Shandong, China: Insights from analogue physical modelling",
+      "journal": "Rock Mechanics and Rock Engineering",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2026-12-14",
+      "authors": "Hongxu Shi; Jianpo Liu; Fengtian Li; Yufu Sun; Xiaonan Wang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1007/s00603-026-06192-6",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1007/s10338-026-00865-z",
+      "title": "On the Calibration of the Penalty Coefficient in Stabilized Non-ordinary State-Based Peridynamics for Brittle Fracture",
+      "journal": "Acta Mechanica Solida Sinica",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2026-12-11",
+      "authors": "Zhibin Li; Fei Han",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1007/s10338-026-00865-z",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1103/bl7w-z411",
+      "title": "Spontaneously formed excitonic density wave with vortex-antivortex lattice in twisted semiconductor bilayers",
+      "journal": "Physical Review Letters",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2026-12-10",
+      "authors": "Deguang Wu; Yi-Ran Xue; Baigeng Wang; Rui Wang; D. Y. Xing",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1103/bl7w-z411",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "American Physical Society (APS)"
+    },
+    {
+      "doi": "10.1007/s00603-026-06185-5",
+      "title": "Gas-Thermal-Mechanical-Damage Coupled Analysis of Non-linear Damage Responses in Composite Lined Rock Tunnels for Compressed Air Energy Storage Under Thermo-Pressure Cycling",
+      "journal": "Rock Mechanics and Rock Engineering",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2026-12-10",
+      "authors": "Hongyu Huang; Chuan He; Guowen Xu; Qingguo Zhou; Xiaogang Liu; Xiaoxian Wang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1007/s00603-026-06185-5",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1007/s00603-026-06180-w",
+      "title": "Rock Stress Threshold Identification Method Based on Damage Model",
+      "journal": "Rock Mechanics and Rock Engineering",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2026-12-09",
+      "authors": "Bowen Li; Zhongjie Yu; Zuhao Lyu; Maiyong Jiang; Guan Rong",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1007/s00603-026-06180-w",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1007/s00603-026-06183-7",
+      "title": "Influence Mechanism of Mining Width on Blasting Fragmentation of Narrow Veins Without Cutting Free-Faces",
+      "journal": "Rock Mechanics and Rock Engineering",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2026-12-09",
+      "authors": "Zhen Liu; Renshu Yang; Jinjing Zuo; Guoliang Yang; Yong Zhao; Chenxi Ding; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1007/s00603-026-06183-7",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1016/j.apm.2026.117492",
+      "title": "Multi-material topology optimization of tunable multifunctional microstructures with nonlinear magnetic and thermal fields",
+      "journal": "Applied Mathematical Modelling",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2026-12-01",
+      "authors": "Doyun Jeong; Seungjae Min",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.apm.2026.117492",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.euromechsol.2026.106532",
+      "title": "A computational–experimental framework for the design of additively manufactured tensegrity-inspired metamaterials with graded mechanical properties",
+      "journal": "European Journal of Mechanics - A/Solids",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2026-12-01",
+      "authors": "Anna Al Sabouni-Zawadzka; Wojciech Gilewski; Kamila Martyniuk-Sienkiewicz; Maciej Kołodziejczak; Adam Zawadzki",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.euromechsol.2026.106532",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.jrmge.2026.12.003",
+      "title": "Effects of macroscopic interface inclination on damage evolution and localization of serrated sandstone-shotcrete composites under multi-stage cyclic loading",
+      "journal": "Journal of Rock Mechanics and Geotechnical Engineering",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2026-12-01",
+      "authors": "Shuo Gao; Jianfeng Liu; Fei Wu; Renbo Gao; Cunbao Li; Jie Chen",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.jrmge.2026.12.003",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.jrmge.2026.11.011",
+      "title": "Structure-dependent impact responses of undisturbed saturated soil",
+      "journal": "Journal of Rock Mechanics and Geotechnical Engineering",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2026-12-01",
+      "authors": "Yuchen Su; Wei Wang; Xinpeng Wang; Linjian Ma; Yaru Lv; Clarence Edward Choi; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.jrmge.2026.11.011",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.jrmge.2026.09.030",
+      "title": "Blast-induced seismicity and geodynamic hazard zonation in deep iron ore mines",
+      "journal": "Journal of Rock Mechanics and Geotechnical Engineering",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2026-12-01",
+      "authors": "Andrey Andreevich Eremenko; Anton Igorevich Konurin",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.jrmge.2026.09.030",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.jrmge.2026.10.014",
+      "title": "Dynamic tensile behavior and constitutive modeling of a novel high-strength and high-ductility steel for dynamic disaster mitigation in underground caverns",
+      "journal": "Journal of Rock Mechanics and Geotechnical Engineering",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2026-12-01",
+      "authors": "Yingming Xiao; Hongru Li; Songze Li; Yafei Qiao; Zhigang Tao; Xiaoli Liu; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.jrmge.2026.10.014",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.jsv.2026.120310",
+      "title": "Tuning wave propagation in hexagonal lattice through Bézier curve-based design",
+      "journal": "Journal of Sound and Vibration",
+      "journal_priority": "P2",
+      "stage_rule": "title",
+      "published_date": "2026-12-01",
+      "authors": "Akash Verma; Shuvajit Mukherjee",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.jsv.2026.120310",
+      "pdf_url": "",
+      "relevance_score": 3,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "Elsevier BV"
+    }
+  ]
+}
