@@ -1,0 +1,752 @@
+{
+  "date": "2026-12-20",
+  "count": 46,
+  "papers": [
+    {
+      "doi": "10.1016/j.compstruct.2026.121227",
+      "title": "Evolution of mechanical degradation of CFRP: An experimental study under full-ocean-depth hydrostatic pressure",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Huiming Ding; Jian Wang; Peng Ruan; Shiyang Zhu; Fang Tang; Jianghui Xie; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121227",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121205",
+      "title": "Manufacturing-constrained buckling optimisation and experimental validation of 3D-printed continuous carbon fibre reinforced PETG variable-angle-tow composites",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "João V.B. Netto; Bruno G. Christoff; Marcelo L. Ribeiro; José Humberto S. Almeida",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121205",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121208",
+      "title": "Vibration performance and stress distribution of composite material wing box structure embedded with high-damping shape memory alloys under thermal environment",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Ze-Yu Chai; Jin-Tong Han; Zhen Zhang; Xu-Yuan Song; Ye-Wei Zhang; Li-Qun Chen",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121208",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.compstruct.2026.121161",
+      "title": "Numerical model for the characterization of 3D printed composites",
+      "journal": "Composite Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Montserrat Dolz Ripolles; Francesc Turon Pujol; Xavier Martinez Garcia",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.compstruct.2026.121161",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.dt.2026.11.018",
+      "title": "Inherent Attitude Deviation Mechanism and Adaptive Attitude-Thrust Compensation Strategy for Biomimetic Maneuvering Water Entry of a Vector Coaxial Aerial-Aquatic Vehicle",
+      "journal": "Defence Technology",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Yi Sun; Youzhi Xu; Ping Zhang; Andong Jiang; Jilei Fan; Gu Yi; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.dt.2026.11.018",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.dt.2026.11.014",
+      "title": "Bio-inspired intelligent guidance method mimicking hawk predation via Soft Actor-Critic reinforcement learning",
+      "journal": "Defence Technology",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Peijie Yang; Chengye Yang; Zhenyu Jiang; Hao Yang; Xibin Bai",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.dt.2026.11.014",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.dt.2026.12.002",
+      "title": "Detonation front propagation and interface pressure response in millimeter-scale pressed CL-20 charges",
+      "journal": "Defence Technology",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Yishuo Wang; Haiqing Liu; Qin Gong; Haofang Yuan; Chuan Xiao; Ruiqi Shen; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.dt.2026.12.002",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.dt.2026.11.017",
+      "title": "Research Progress and Prospects of UAV-Borne Munition Technology",
+      "journal": "Defence Technology",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Kedi Luan; Yuxin Xu; Zhuoyue Yang; Yansong Shi; Haifeng Zhang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.dt.2026.11.017",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.dt.2026.11.016",
+      "title": "Investigation of rotating-detonation-induced back pressure using a rapid evaluation method based on a nonreactive equivalent surrogate wave",
+      "journal": "Defence Technology",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Chenglong Yan; Haonan Yang; Weijie Fan; Yuting Chen; Chengchuan Du; Xirui Zhang; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.dt.2026.11.016",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.dt.2026.11.013",
+      "title": "From Catalytic Chemistry to Fieldable Protection: Zirconium Metal-Organic Frameworks for Self-Detoxifying Chemical Protective Clothing",
+      "journal": "Defence Technology",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Ku Kang; Min-Kun Kim; Sungbong Kim; Sin Hye Kim; Jin Yoo; Hanyeol Nam; et al.",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.dt.2026.11.013",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.engfracmech.2026.112912",
+      "title": "Experimental investigation of anomalous roughness-related shear responses at porous coral reef limestone-concrete interfaces",
+      "journal": "Engineering Fracture Mechanics",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Qilin Wang; Haifeng Liu; Chengchao Guo; Changqi Zhu; Jiaxin Chen; Tao Hu",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.engfracmech.2026.112912",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.engfracmech.2026.112903",
+      "title": "Numerical study of delamination behavior of impregnated REBCO tape under cyclic loads",
+      "journal": "Engineering Fracture Mechanics",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Tingrui Zhang; Wanbo Wei; Zihang Zhang; Donghui Liu; Huadong Yong",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.engfracmech.2026.112903",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.engfracmech.2026.112917",
+      "title": "Interfacial decohesion during high temperature deformation of SiC/Al alloy composites: an in-situ characterization and multiscale modeling approach",
+      "journal": "Engineering Fracture Mechanics",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Yuan Gao; Xin Yan; Yutong Liu; Yong Li",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.engfracmech.2026.112917",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.eml.2026.102558",
+      "title": "On the configurational force associated with blocked slip bands at grain boundaries in α-Ti",
+      "journal": "Extreme Mechanics Letters",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Abdalrhaman Koko",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.eml.2026.102558",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.eml.2026.102557",
+      "title": "Capillarity-toughened (CAT) hybrid structures: Stiffness and toughness by design",
+      "journal": "Extreme Mechanics Letters",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Wen Luo",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.eml.2026.102557",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.ijimpeng.2026.106017",
+      "title": "Damping disk reuse increases work done on the specimen in dual-mass stab-resistant body armour testing",
+      "journal": "International Journal of Impact Engineering",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "S. Jenkin; B. Cazzolato; C.F. Jones; D. Thompson",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.ijimpeng.2026.106017",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.ijmecsci.2026.112367",
+      "title": "Service-life assessment of geared pitch transmissions for wind turbines",
+      "journal": "International Journal of Mechanical Sciences",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Maite García-Pérez; Ander Zarketa-Astigarraga; Markel Peñalba; Mikel Escalero; Mireia Olave; Alfonso Fernández-del-Rincón",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.ijmecsci.2026.112367",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.ijplas.2026.104900",
+      "title": "Pore-Grain Coupled Plasticity in Sintered Cu Nanoparticle Interconnects Revealed by Nano-CT-Informed Crystal Plasticity Modeling",
+      "journal": "International Journal of Plasticity",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Xuyang Yan; Yutai Su; Dongjin Kim; Zezhan Li; Chuantong Chen; Jiajie Fan",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.ijplas.2026.104900",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1038/s41467-026-80281-6",
+      "title": "CRF1 couples light perception to DNA repair and ABA response during Arabidopsis thaliana seed germination",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-19",
+      "authors": "Cuixia Tan; Ying Duan; Yuhang Ma; Yufan Duan; Jiakuan Wang; Chuang Ma; et al.",
+      "abstract_en": "Seed germination is a crucial developmental transition that requires the integration of phytochrome-mediated light signaling, abscisic acid (ABA) responses, and maintenance of genomic integrity. Here, we show that light-dependent germination is impaired in mutants lacking the AP2/ERF transcription factor CRF1, whose expression is induced by phyA and phyB under far-red and red light, respectively. CRF1 directly activates PHYA and PHYB transcription, thereby reinforcing light signal output. This amplification is constrained by PIF1 through direct transcriptional repression of CRF1 and inhibition of its DNA-binding activity. ABA suppresses CRF1 expression by promoting ABI5 binding to the CRF1 promoter, whereas CRF1 activates AHG1 , which attenuates ABA signaling. Moreover, we reveal a direct link between light perception and genome maintenance, by showing that CRF1 directly activates the DNA ligase gene LIG6 to facilitate the completion of germination. Consistently, the loss of CRF1 , PHYA , or PHYB leads to elevated DNA damage accumulation. Our findings identify CRF1 as an integrator of light signal amplification, hormonal crosstalk, and genome stability during seed germination.",
+      "url": "https://doi.org/10.1038/s41467-026-80281-6",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1038/s41467-026-80459-y",
+      "title": "Massively parallel reporter assays for CYP3A4 enhancer variants alongside their native promoter",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-19",
+      "authors": "Yelena Guttman; Beniamin Krupkin; Nadav Ahituv",
+      "abstract_en": "Massively parallel reporter assays (MPRAs) enable high-throughput functional testing of thousands of cis -regulatory elements (CREs). Conventional MPRAs commonly use short CRE fragments paired with minimal promoters, an efficient design for large-scale regulatory screening, but one that does not preserve native enhancer-promoter context. Here, we present a complementary MPRA framework for locus-focused studies that assays full-length CREs together with an established target promoter. We apply this approach to CYP3A4 , a major pharmacogene with extensive interindividual expression variability. The limited ability to translate CYP3A4 genetic variation into drug prescription guidance underscores the need for systematic functional characterization of its regulatory variants. We assayed 1,214 variants across six CYP3A4 regulatory regions, integrating variants from global populations, cancer genomes, and archaic humans. Most variants exerted modest to no effects on regulatory activity, consistent with strong functional constraint at the CYP3A4 locus. However, we identified a subset of variants with notable regulatory impact, including variants that could be associated with altered drug response and cancer severity. Together, these results provide a comprehensive functional map of CYP3A4 regulatory variation and establish a generalizable MPRA strategy for studying enhancer-promoter interactions.",
+      "url": "https://doi.org/10.1038/s41467-026-80459-y",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1038/s41467-026-81217-w",
+      "title": "A DNA-based autoinhibitory switch enables conditional receptor agonism",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-19",
+      "authors": "Meixia Wang; Fang He; Yangbing Li; Pengfei Liu; Jun Zhu; Yao Hong; et al.",
+      "abstract_en": "Natural signaling systems use autoinhibition–derepression mechanisms to couple molecular inputs to protein activity, yet extending this logic to extracellular receptor agonists remains challenging. Here we show a DNA-enabled Allosteric Receptor-targeting Switch (DARS) that gates receptor activity at the cell surface using the principle. A DNA aptamer agonist is held inactive by a regulator strand, and sequence-specific strand displacement by a nucleic-acid input restores receptor-binding activity. Tuning hybridization energetics at the Effector–Regulator and Sensor–Input interfaces enables predictable control over activation thresholds, kinetics, and dynamic range. Using cellular mesenchymal–epithelial transition factor (c-Met) and fibroblast growth factor receptor 1 (FGFR1) as model receptors, we demonstrate input-dependent phosphorylation, orthogonal pathway control, AND-gated logic, and temporal control of signaling in living cells. Reconfigured to sense liver injury-associated microRNA-122, DARS enables liver-predominant c-Met activation and promotes tissue repair in acetaminophen-induced acute liver injury. Our work establishes a modular strategy for biomarker-gated receptor activation.",
+      "url": "https://doi.org/10.1038/s41467-026-81217-w",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1038/s41467-026-80622-5",
+      "title": "Volcanic sulphur forcing of marine phosphorus cycling and redox dynamics during Earth’s middle age",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-18",
+      "authors": "Longfei Sun; Jeroen E. Sonke; Simon W. Poulton; Dongjie Tang; Xiaoying Shi; Xinqiang Wang; et al.",
+      "abstract_en": "Large Igneous Province (LIP) volcanism is commonly considered to have driven ocean deoxygenation and associated mass extinctions during the Phanerozoic. However, the impacts of LIP degassing on marine redox dynamics and phosphorus recycling in the prevailingly low-oxygen Precambrian environment remain poorly understood. Here, we present mercury isotope, iron speciation and phosphorus phase partitioning data for ~1.26 billion-year-old marine sediments in South China, to reconstruct the response of the phosphorus cycle to LIP volcanism. Our data indicate that LIP volcanism triggered enhanced sulphide production in the marine realm, which increased phosphorus recycling and stimulated surface ocean primary production, thereby promoting organic carbon and pyrite burial. This facilitated net marine oxygen accumulation, with repeated volcanic pulses ultimately resulting in more extensive ocean ventilation. We propose that while LIP volcanism may have caused short-term ecological crises, the ensuing redox-nutrient feedbacks promoted surface oxygenation and expanded ecospace for early eukaryotes during Earth’s middle age.",
+      "url": "https://doi.org/10.1038/s41467-026-80622-5",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1038/s41467-026-81198-w",
+      "title": "Local habitat quality and landscape effects on plant-pollinator network functioning and robustness across Europe",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-18",
+      "authors": "Corina Maurer; Anina Knauer; Carolin Biegerl; Riccardo Bommarco; Mark J. F. Brown; Laura Burkle; et al.",
+      "abstract_en": "Understanding what shapes plant-pollinator interaction networks in human-dominated landscapes is key to assess and predict impacts on ecosystem functioning. However, we currently lack a synthesis that assesses how network architecture, functioning and robustness to extinctions are affected by direct and indirect effects of local habitat quality (flower richness), landscape-use intensity and honeybee abundance. Here, we use structural equation modelling on 33 datasets comprising interaction networks between wild bees, hoverflies and their forage plants across 618 European agricultural landscapes to disentangle these pathways. Local flower richness has much stronger effects on network architecture, functioning and robustness than landscape drivers, with landscape intensity only weakly and indirectly affecting networks by promoting common pollinator species and decreasing foraging specialisation of wild pollinators. Network robustness and functional complementarity of pollinators increase with flower species richness directly, and indirectly by increasing abundance and foraging specialisation of pollinators, but these predictors decrease mean pollination service index. However, pollinator richness elevates mean pollination service index and, in turn, reproductive success of tested plant species. Honeybee abundance only weakly affects network architecture and functional complementarity. Thus, across Europe, local habitat quality is crucial to sustain diverse pollinator communities and stable interaction networks ensuring wild plant pollination.",
+      "url": "https://doi.org/10.1038/s41467-026-81198-w",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1038/s41467-026-80474-z",
+      "title": "Targeted delivery of selective BET inhibitors",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-18",
+      "authors": "Rui Traquete; Elizabeth Henderson; Cong Tang; Sarah Picaud; Takao Fujisawa; Ana Guerreiro; et al.",
+      "abstract_en": "Minimizing tissue-specific toxicity while enhancing therapeutic selectivity remains a critical challenge in cancer treatment. Although antibody-assisted delivery of chemotherapeutics aims to address this, leading to several approved therapies, issues such as non-specific payload release and poor solid tumour penetration necessitate alternative strategies. Here we engineer T-RT53, a small-molecule-targeted drug conjugate that harnesses the overexpression of prostate-specific membrane antigen (PSMA) in prostate cancer, for the selective delivery and conditional release of RT53, a highly selective epigenetic inhibitor of bromo and extra-terminal (BET) proteins. RT53 phenocopies the effects of the well-established pan-BET inhibitor I-BET762 in vitro, arresting cellular growth and compromising clonogenic potential while down-regulating solute carriers. Furthermore, RT53 exhibits improved antitumour activity in subcutaneous ectopic prostate cancer mouse models. Importantly, PSMA-targeted delivery and conditional release of RT53 achieves superior efficacy in vivo ameliorating on-target, off-tissue toxicity, establishing proof-of-concept for the targeted delivery of small molecule epigenetic chemotherapeutics.",
+      "url": "https://doi.org/10.1038/s41467-026-80474-z",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1038/s41467-026-80052-3",
+      "title": "Direct capture of the electron cycle in water under extreme proton dose-rates",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-18",
+      "authors": "Alexander Praßelsperger; Jonathan P. Kennedy; Michael Bachhammer; Julia Liese; Anna-Katharina Schmidt; Florian Schweiger; et al.",
+      "abstract_en": "The polar nature of the H 2 O molecule defines the properties of liquid water. Similarly, the nanoscopic action of ionizing species in water seeds a picosecond-scale (10 −12 s) polarization response that drives the radiolytic cascades which eventually lead to, for example, radiation triggered DNA damage. To date, however, the correlation between these multiscale processes remains unclear, especially at ultra-high dose-rates. Here, we directly capture the full life-cycle of hydrated electrons in liquid water irradiated by laser-accelerated protons at dose-rates up to 10 13 Gy s −1 . Our measurements reveal that secondary electron hydration is delayed by up to 173 ± 4 ps, while the lifetime of these electrons collapses, when compared to observations at lower dose-rates, to 21 ± 3 ns. This modified temporal evolution is shown to be driven by inter-track interactions which also feature enhanced recombination. Enabled by high-precision laser-based accelerator mapping on picosecond time-frames, this work reveals a regime of ultra-high dose-rate interaction, dominated by nano-dosimetric picosecond-scale material dynamics. These insights could be crucial for tuning radio-chemical triggers via dose-rate effects with particularly high precision and contribute to transformative advances in the understanding of radiation damage.",
+      "url": "https://doi.org/10.1038/s41467-026-80052-3",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1038/s41467-026-81244-7",
+      "title": "Acoustic cavity engineering of coherent tunable terahertz emission in multiferroic BiFeO₃",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-18",
+      "authors": "Sylvain Massabeau; Amr Abdelsamie; Holger Grisk; Florian Godel; Filip Miljevic; Noela Rezi; et al.",
+      "abstract_en": "Coherent terahertz (THz) emission provides a powerful probe of collective excitations in ferroic materials, yet mechanisms enabling the conversion of ultrafast lattice dynamics into electromagnetic radiation remain poorly understood. Here we report two distinct narrowband THz emission processes in room-temperature multiferroic BiFeO₃ thin films and heterostructures. Bare BiFeO₃ exhibits emission around 2 THz arising from the coherent excitation of an infrared-active polar mode. In contrast, metal/BiFeO₃ heterostructures display tunable THz emission in the 0.3–0.9 THz range. Combining time-resolved birefringence and THz emission spectroscopy measurements, elastodynamic simulations and analytical modeling, we show that femtosecond optical excitation launches coherent longitudinal acoustic phonons confined within the metal film, acting as an acoustic Fabry-Pérot cavity. The cavity resonance, and therefore the strain-wave frequency, is directly controlled by the metal thickness. While similar coherent strain waves are generated in a variety of metal/insulator heterostructures, tunable THz emission is observed exclusively in BiFeO₃. We attribute this behavior to strain-mediated excitation of electromagnons near the crossing of the magnon and acoustic phonon dispersion curves. Our results reveal a mechanism by which ultrafast acoustic excitations can be converted into coherent THz radiation through collective magnetoelectric modes and establish THz emission as a sensitive probe of coupled polarization and spin dynamics in multiferroics.",
+      "url": "https://doi.org/10.1038/s41467-026-81244-7",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1038/s41467-026-81280-3",
+      "title": "Reverse stress testing for supply chain risk and resilience",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-18",
+      "authors": "Madison Smith; Michael Gaiewski; Sam Dulin; Laurel Williams; Jeffrey Keisler; Andrew Jin; et al.",
+      "abstract_en": "Increasing globalization and supply chain complexity have led to unpredictable disruptions and cascading failures. Forward stress testing (FST) evaluates potential threats and their impacts to strengthen supply chains against damaging scenarios. However, it is limited by the vast number of possible threats and its inability to capture residual risk. This paper develops a reverse stress testing (RST) methodology to probabilistically identify supply chain changes most likely to contribute to a specified level of disruption at a particular entity. The methodology is applied to US copper wire imports, a commodity relevant to national security. Results indicate that Canada, Chile, and Zambia have consistently high estimated probabilities of contributing to disruptions across multiple loss levels. The Philippines is more likely to contribute to smaller disruptions, whereas Uzbekistan becomes relevant primarily under catastrophic loss scenarios.",
+      "url": "https://doi.org/10.1038/s41467-026-81280-3",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1038/s41467-026-81115-1",
+      "title": "A context-aware single-cell proteomics analysis pipeline",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-18",
+      "authors": "Carla Salomó Coll; Agata N. Makar; Alejandro J. Brenes; Joseph Inns; Matthias Trost; Neil Rajan; et al.",
+      "abstract_en": "Single-cell proteomics by mass spectrometry can now quantify hundreds to thousands of proteins per cell, but the field lacks standardised analysis pipelines that accommodate the diversity of instruments, sample preparation workflows and biological contexts encountered in practice. Existing workflows, largely adapted from single-cell transcriptomics, do not account for the informative missingness, ambient protein contamination and limited feature numbers of proteomic data, and cell type annotation remains a manual bottleneck that is subjective and hard to reproduce. Here we present Context-Aware Single-Cell Proteomics Analysis (CASPA), an end-to-end pipeline that combines adaptive quality control, entropy-guided iterative batch correction, multi-modality marker discovery and context-aware annotation by large language models. Benchmarking on published datasets from developing human brain and glioblastoma-associated neutrophils revealed systematic annotation failures, which we mitigated with a three-round prompt architecture that derives dataset-specific constraints before marker evidence is presented. In held-out validation on a skin tumour dataset, annotations agreed with fluorescence-activated cell sorting labels for 226 of 249 cells, and in the caerulein-injured pancreas immunohistochemistry supported the annotated macrophage, stellate and immune populations. CASPA delivers annotations that are stratified by confidence, interpretable and fully auditable, supporting expert review rather than replacing it.",
+      "url": "https://doi.org/10.1038/s41467-026-81115-1",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1126/sciadv.aej0977",
+      "title": "MCM8, in complex with MCM9, promotes G-quadruplex DNA resolution to preserve replication integrity and genome stability",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-18",
+      "authors": "Xiaoran Guo; Jun Li; Yiyi Zhou; Hongjun Zheng; Siyu Feng; Yuzhou Peng; et al.",
+      "abstract_en": "The human genome is replete with G-quadruplex (G4)–forming DNA sequences, whose deregulation can impede DNA replication fork progression, induce DNA double-strand breaks (DSBs), and threaten genome stability, thereby contributing to cancer development. However, the mechanisms that mediate G4 recognition and resolution and maintain genomic stability remain incompletely understood. Here, we uncover an unexpected role for the DNA helicase MCM8 in responding to G4 structures. We show that MCM8 specifically recognizes and binds G4 DNA, whereas the MCM8/9 complex is capable of resolving these structures in defined biochemical contexts, with G4 unwinding further enhanced in the presence of HROB. Consistent with these activities, MCM8 contributes to limiting G4-associated DNA damage as MCM8 -deficient cells exhibit increased DSB accumulation and heightened sensitivity to G4-stabilizing compounds. Notably, upon G4 stabilization, loss of MCM8 leads to increased replication-associated stress and elevated fork-associated DNA damage, highlighting a role for MCM8 in maintaining replication integrity under G4-induced stress. Collectively, these findings establish MCM8 as an important regulator of G4 homeostasis that acts to prevent replication-associated DNA damage and preserve genome stability. Our study further suggests a potential therapeutic vulnerability of MCM8 -deficient cancers to G4-stabilizing agents.",
+      "url": "https://doi.org/10.1126/sciadv.aej0977",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1126/sciadv.aej7650",
+      "title": "Site-resolved ion recognition in an ordered-defect metal-organic framework",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-18",
+      "authors": "Kunyi Leng; Genki Hatakeyama; Akihiro Suguno; Tappei Tanabe; Teppei Yamada",
+      "abstract_en": "Defects in porous frameworks are generally understood as additional binding sites or structural features that regulate pore accessibility. Whether they determine which intrinsic framework sites remain accessible after ion entry remains unclear. Here, we use Zr-mel-NH 4 , a crystalline metal-organic framework with an ordered defect superlattice, to resolve ion recognition at individual binding sites. Single-crystal structures show that ordered defects create terminal (OH 2 )(OH) sites while partitioning nominally similar intrinsic μ 3 -O/μ 3 -OH pockets into accessible and inaccessible subsets. Ion exchange with Na + , Mg 2+ , and Al 3+ reveals distinct site occupancies: Na + accesses exposed intrinsic pockets, whereas Mg 2+ and Al 3+ are preferentially bound at defect-derived terminal sites as partially hydrated inner-sphere complexes. Molecular dynamics simulations provide insight into cation hydration and pore-entry energetics underlying site selectivity. The resolved binding environments help interpret differences in exchange reversibility, ion retention, framework stability, and local acidity. These findings suggest a structural gating role of ordered defects and provide site-resolved insight into ion recognition in crystalline porous materials.",
+      "url": "https://doi.org/10.1126/sciadv.aej7650",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1126/sciadv.aei4014",
+      "title": "A single residue modulates catalytic mode switching between glycosylase and AP-lyase activities in AlkA-like DNA glycosylases",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-18",
+      "authors": "Qian Jia; Pengcheng Jiang; Yucheng Yu; Hui Zeng; Wei Xie",
+      "abstract_en": "DNA glycosylases excise damaged bases in the base excision repair (BER) pathway and maintain genome integrity. However, the structural basis and catalytic properties of archaeal AlkA enzymes remain poorly understood. Here, we report crystal structures of AlkA from Thermococcus gammatolerans (TgAlkA) that capture distinct catalytic stages and reveal a canonical base-flipping mechanism. TgAlkA primarily functions as a DNA glycosylase with additional weak AP-lyase activity, whereas substitution of a conserved tryptophan residue with lysine (W204K) markedly enhances AP-lyase activity while abolishing base excision. Additionally, cross-linking and mass spectrometry analyses support the formation of a Schiff-base intermediate. Comparative analysis and systematic mutagenesis of AlkA homologs further suggest that variation at this position correlates with distinct catalytic preferences across related enzymes. Together, our results support a model in which a single residue modulates the balance between glycosylase and AP-lyase activities, identifying a switch-like determinant of catalytic mode in AlkA-like enzymes and providing mechanistic insight into their functional diversification during evolution.",
+      "url": "https://doi.org/10.1126/sciadv.aei4014",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1126/sciadv.aej8798",
+      "title": "Postpartum exercise enriches breast milk with small extracellular vesicles capable of altering metabolic function in recipient cells",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-18",
+      "authors": "Devanshi Gupta; Kyle J. Sevits; Katherine A. Klaus; Shiana S. Loona; Vidhi D. Parmar; Yohan Kim; et al.",
+      "abstract_en": "Early-life nutrition profoundly influences long-term metabolic health. In addition to providing nutrients, breast milk conveys maternal signals that shape infant metabolic development. While postpartum exercise by lactating women benefits maternal health, its impact on milk-borne signaling remains largely undefined. Small extracellular vesicles (sEVs) in breast milk are important mediators of maternal-infant communication because of their bioactive cargo and resistance to infant digestive enzymes and acids, enabling delivery of their cargo to peripheral tissues. Here, we show that a single moderate-intensity postpartum aerobic exercise session enriches human breast milk with sEVs. Compared with preexercise preparations, postexercise breast milk sEV preparations increased respiratory capacity and altered the proteome of neonatal-stage cells. However, the current data do not distinguish whether these effects reflect increased sEV abundance, altered cargo per vesicle, or both. These findings provide proof-of-principle evidence that breast milk sEVs are an exercise-responsive signaling compartment that can modify neonatal-stage cell function.",
+      "url": "https://doi.org/10.1126/sciadv.aej8798",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1126/sciadv.aef9853",
+      "title": "Uncovering the basis of human connectome complexity: The role of neuronal morphology",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-18",
+      "authors": "Natalí Barros-Zulaica; Daniela Egas Santander; Lida Kanari; Ying Shi; Rodrigo Perin; Maurizio Pezzoli; et al.",
+      "abstract_en": "Comparative studies have established differences between the electrophysiology and anatomy of human and rodent cortical circuits. A consistent finding is that human neuronal morphologies display more elaborate neurite shapes than those of rodents, a feature that cannot be accounted for merely by their larger size according to recent findings. Here, we study the impact of these neurite shapes on the structure of synaptic connectivity in their local microcircuitry. Our approach is based on the idea that axonal and dendritic geometries constrain the locations of afferent and efferent synaptic contacts (potential connectivity). Although the mechanisms by which potential connectivity translates into actual synaptic connectivity are manifold and complex, the potential connectivity is nevertheless highly informative for the final structure of a biological connectome. We found that connectomes predicted from human reconstructed morphologies have higher complexity according to several measures that have been demonstrated to be functionally relevant. Going beyond a simple comparison, we demonstrate mechanistically how the shapes of neuron morphologies give rise to nonrandom and clustered structures observed in experimentally measured connectomes, and how the specific shapes of human neurons strengthen the process. Last, we conceptually examine how synapse formation processes may interact with potential connectivity, showing that a process compatible with Hebbian plasticity leads to the highest complexity and best matches experimentally observed patterns.",
+      "url": "https://doi.org/10.1126/sciadv.aef9853",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1002/adma.76093",
+      "title": "A Task‐Chained Framework for Artificial Intelligence‐Driven Electrolyte Discovery",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-17",
+      "authors": "Di Liu; Xianhui Zhang; Xiaoqin Yi; Yanhong Li; Xiang Chen; Wenwu Li; et al.",
+      "abstract_en": "Artificial intelligence (AI) is transforming electrolyte research, yet its impact on practical electrolyte discovery remains limited by the fragmented development of individual AI tasks. Electrolyte design is not a set of independent problems but a sequence of interconnected decisions spanning chemical representation, property prediction, candidate generation, screening, optimization, and experimental validation. This review presents a task‐chained decision framework that reorganizes recent advances in AI‐enabled electrolyte research by their roles within this discovery workflow. It examines how advances in chemical representation, predictive modeling, and generative design support downstream screening, multi‐objective optimization, and automated experimentation, while highlighting key barriers: fragmented datasets, limited representation transferability, disconnected optimization workflows, and the gap between computational design and experimental execution. Finally, the discussion addresses how integrating these capabilities into adaptive, uncertainty‐aware discovery systems can transform AI from isolated models into coherent decision frameworks. This review provides a conceptual foundation for more reliable, interpretable, and scalable electrolyte discovery.",
+      "url": "https://doi.org/10.1002/adma.76093",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1002/adma.76146",
+      "title": "Emerging Lead Halide Frameworks",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-17",
+      "authors": "Yilin Jiang; Ziyi Wang; Yukong Li; Honghan Fei",
+      "abstract_en": "Lead halide semiconductors combine strong optical responses with deformable lattices, but their chemical instability and limited control over functional sites restrict their use in demanding environments. Lead halide frameworks expand this materials family through the direct coordination of molecular linkers to lead‐halide units or the host‐directed growth of ordered lead‐halide sublattices. These architectures provide opportunities to reinforce lattice connectivity while controlling inorganic dimensionality, porosity, and the positioning of photoactive and catalytic components. This review organizes recent developments into six synthetic strategies: framework‐templated growth, halide‐site substitution, bifunctional‐ligand‐directed intergrowth, dimensionality engineering, secondary‐building‐unit‐based porous assembly, and coordination‐directed heterometal incorporation. We examine how these strategies regulate frontier electronic states, light harvesting, charge‐transfer pathways, carrier transport, and resistance to hydrolysis. The resulting structure‐property relationships are discussed through representative applications in overall water splitting, photocatalytic CO 2 reduction to C 1 and C 2 products, near‐infrared photocatalysis, organic transformations, luminescence and sensing, ferroelectricity, nonlinear optics, and chiroptical responses. Finally, we identify opportunities in lead‐free framework chemistry, data‐guided synthesis, controlled exfoliation, and host‐guest integration. By connecting coordination assembly with electronic and functional regulation, this review outlines chemical principles for developing structurally defined lead halide frameworks with properties tailored to specific applications.",
+      "url": "https://doi.org/10.1002/adma.76146",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1038/s41467-026-80337-7",
+      "title": "Lessons for constructing and deconstructing giant viruses from the structure of Frog virus 3",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-17",
+      "authors": "Juan Sandoval-Valencia; Pranav N. M. Shah; Helen M. E. Duyvesteyn; Mark Boyce; Weixian Lu; Long Chen; et al.",
+      "abstract_en": "Frog virus 3 (FV3) is driving catastrophic amphibian declines worldwide, with severe ecological and economic impacts. As a giant eukaryotic virus in the phylum Nucleocytoviricota , FV3 builds large multilayered particles from conserved capsid proteins and diverse scaffolds, whose complexity has impeded the detailed structural analyses needed to design effective control strategies. Here we determine the FV3 virion structure at 3.0 Å resolution and, using AI-guided protein assignment, resolve ten different structural components and their interactions in unprecedented near-atomic detail, revealing a hierarchy of membrane-associated and soluble scaffold protein interactions. Based on this, we propose a mechanism, broadly applicable across the related large dsDNA viruses, for the choreographed self-assembly of thousands of copies of capsid proteins based on biophysical constraints. We also show how ranaviruses use repeats in a modular tape-measure protein to tune virion size, a mechanism potentially exploitable to modulate particle dimensions for biopharmaceutical applications. Finally, we propose a conserved entry mechanism, involving two membrane proteins homologous to the poxviral entry–fusion complex, localised at metastable seams in the capsid, that are attractive targets for antiviral intervention. Overall, we lay out a framework for assembly and membrane fusion during entry, applicable to widely divergent giant eukaryotic virus families.",
+      "url": "https://doi.org/10.1038/s41467-026-80337-7",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1002/adma.76149",
+      "title": "Adaptive Air Electrode for Protonic Ceramic Cells Enabled by Multi‐Cation‐Regulated Defect Chemistry",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-16",
+      "authors": "Zuoqing Liu; Mengen Shao; Ming Xiao; Chenhong Sha; Youmin Guo; Wei Wang; et al.",
+      "abstract_en": "Protonic ceramic electrochemical cells (PCECs) provide a promising route for intermediate‐temperature electricity–hydrogen conversion, yet their air electrodes must maintain rapid reaction kinetics under coupled oxygen and steam fluctuations. Here, we report an adaptive air‐electrode design that uses a multi‐cation engineered oxide (MEO) to regulate the surface defect chemistry and reaction states. Incorporating multiple transition‐metal cations into a thermally stable fluorite host generates a locally diversified and structurally softened metal–oxygen bonding environment. This local lattice modulation enhances lattice‐oxygen lability, enriches surface‐active oxygen species, and lowers the energetic barriers for water adsorption, hydration, and bidirectional intermediate conversion. As a result, the optimized composite electrode shows strong kinetic resilience and suppressed polarization fluctuations under oxygen/steam perturbations, and enables reversible voltage recovery after O 2 or H 2 O supply interruption. A fuel‐electrode‐supported cell using this adaptive electrode delivers a peak power density of 1.69 W cm −2 in fuel cell mode and an electrolysis current density of 2.87 A cm −2 at 1.3 V at 650°C. Furthermore, the cell also operates stably for 550 h in fuel cell mode and 800 h in electrolysis mode. This work establishes defect‐kinetic adaptability as a design principle for resilient electrochemical energy devices.",
+      "url": "https://doi.org/10.1002/adma.76149",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "超材料·点阵·多功能"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1002/adma.76130",
+      "title": "Self‐Cascade High‐Entropy Nanozymes Sensitized by Oxygen Vacancy‐Doped MnO 2 for Tumor‐Specific Cuproptosis and cGAS‐STING Multi‐pathway Co‐Activation Radio‐Immunotherapy",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-16",
+      "authors": "Lang Yan; Hongyue Zhang; Mengmeng Wang; Ming Zhang; Zhenlin Zhang; Ran Xu; et al.",
+      "abstract_en": "The complete eradication of tumors is significantly hindered by intrinsic or acquired radio‐resistance, which often necessitates high radiation doses that are limited by severe toxicity to normal tissues. In addition, the immunosuppressive tumor microenvironment (TME) is thought to impede the therapeutic effect of radiotherapy (RT) and reduce the effectiveness of antitumor immune response. Herein, we report a novel high‐entropy alloy (PtPdRhRuCu, PPRRC) composite sensitized by oxygen vacancy‐doped MnO 2 for tumor‐specific cuproptosis and cGAS‐STING multi‐pathway co‐activation radio‐immunotherapy. The high‐Z element‐based core not only functions as an effective radiosensitizer by enhancing x‐ray deposition and amplifying oxidative stress, but its unique mesoporous architecture also enables efficient loading of the small‐molecule STING agonist MSA‐2. In addition, the coating of MnO 2‐x nanoflowers not only enhances the radio‐dynamic activities of PtPdRhRuCu, but also significantly improves the colloidal stability of PPRRC by avoiding their nontumor‐specific degradation. The obtained PPRRC‐M@MnO 2 can regulate the immunosuppressive TME through alleviating tumor hypoxia and depleting overexpressed GSH, achieving the cascade amplification of ROS generation and RT sensitivity. Notably, even at a low radiation dose of 2Gy, PPRRC‐M@MnO 2 enables highly effective tumor suppression, thereby maximizing therapeutic selectivity and minimizing potential damage to normal tissues. More importantly, the TME‐responsive degradation of PPRRC‐M@MnO 2 can realize cuproptosis and cGAS‐STING activation, ultimately inducing immunogenic cell death that promotes robust systemic immune responses for the eradication of primary tumors and suppression of distant tumors. This work provides a novel paradigm to explore high‐entropy alloys for tumor‐specific cuproptosis and cGAS‐STING multi‐pathway Co‐Activation radio‐immunotherapy.",
+      "url": "https://doi.org/10.1002/adma.76130",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1038/s41467-026-79823-9",
+      "title": "Safety and virologic effect of VRC01 monoclonal antibody alone or in combination with antiretroviral therapy (ART) during early acute HIV-1 infection: a phase 1 randomized controlled trial",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-16",
+      "authors": "Caroline Subra; Somchai Sriplienchan; Josphat Kosgei; Hannah Kibuuka; Joel Mwakisisile; Christine Orndahl; et al.",
+      "abstract_en": "Passive immunization with HIV-1 broadly neutralizing monoclonal antibodies exerts antiretroviral activity in vivo, including decreasing viremia and preventing infection with sensitive virus. As the primary outcome of this phase 1 randomized, double-blinded, placebo-controlled trial, we evaluated the safety and early virologic effect of a single infusion of VRC01, alone or in combination with ART, in adults with acute HIV-1 infection. Secondary outcomes included assessment of the impact of VRC01 on viral dynamics and HIV-1 reservoirs over 24 weeks, and characterization of pharmacokinetics in peripheral blood. Twenty-four participants were randomized to receive either: 1) immediate ART, 2) VRC01 plus immediate ART, or 3) VRC01 plus delayed ART seven days later. VRC01 infusion was safe and well tolerated, with VRC01 detection in serum, rectal mucosa, rectal and genital secretions, and cerebrospinal fluid. VRC01 diminished initial peripheral inflammation, but had minimal impact on viremia and reservoir establishment, consistent with few participants harboring neutralization-sensitive HIV-1. Our findings underscore the importance of incorporating broadly neutralizing monoclonal antibody regimens with improved breadth to achieve maximal coverage of circulating HIV-1, to maintain viral suppression and reduce reservoirs. Trial number: NCT02591420.",
+      "url": "https://doi.org/10.1038/s41467-026-79823-9",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1038/s41467-026-79916-5",
+      "title": "Large volcanic eruption at the onset of the Younger Dryas constrained by Greenland ice cores",
+      "journal": "Nature Communications",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-16",
+      "authors": "Seokhyun Ro; Ahhyung Lee; Changhee Han; Ji-Hye Seo; Mukul Sharma; Jørgen Peder Steffensen; et al.",
+      "abstract_en": "The Younger Dryas (YD; ~12,900‒11,700 years before A.D. 2000, b2k) is widely interpreted as the most recent stadial phase of Dansgaard-Oeschger climate variability; however, external perturbations may have influenced the timing of the YD transition. Here we present isotopic and geochemical data from Greenland ice cores to test whether volcanic eruption(s), including the Laacher See eruption (LSE, Germany), and/or an extraterrestrial impact influenced the YD onset. Ice-core evidence reveals a rapid decrease in δ 18 O within ~4 years of a major tropical volcanic eruption (~12,917 b2k) that injected sulfate into the stratosphere, indicating substantial multi-year radiative forcing. Systematic post-eruption increases in deuterium excess, Na + , and Ca 2+ are consistent with sea-ice expansion and atmospheric reorganization over the North Atlantic. These results suggest that volcanically induced cooling may have initiated sea ice-ocean feedbacks and thereby influenced the timing of the YD transition. In contrast, we find no evidence for LSE or impact signals near the YD onset.",
+      "url": "https://doi.org/10.1038/s41467-026-79916-5",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    },
+    {
+      "doi": "10.1126/sciadv.aej2944",
+      "title": "Spatially patterned monolithic hydrogel for highly efficient and resilient soft robotic fish",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-16",
+      "authors": "Ping He; Chong-Chan Kim; Yichen Yan; Douglas J. Palumbo; Chi Chen; Pengju Shi; et al.",
+      "abstract_en": "Bio-composite structures in a living organism combine mechanical robustness and compliance, enabling prolonged operational functionality and efficient locomotion without structural failure. Although multi-material hybrid systems composed of rigid and soft materials have been explored to mimic biological structures, they often suffer from discrete interfaces, where long-term deformation causes stress concentration and early mechanical failure. Therefore, balancing system integrity and compliance in soft robotics remains challenging. Herein, we present a temperature-programmed strategy that directly encodes spatially distributed structural and mechanical patterns within a monolithic hydrogel, in which the modulus can be programmed over an order of magnitude without mechanical discontinuities. We developed a soft robotic fish with a stiff-core patterned hydrogel body and demonstrated enhanced resistance to internal damage and cyclic load while maintaining high bending efficiency. The strategy also produces monolithic hydrogel tails with complex fin-ray structure, seamlessly integrating stiff rays with soft inter-radial membranes. The designed architecture enhances swimming performance, increasing swimming speed by an average of 23% and 27% and thrust by an average of 26% and 54% relative to the rigid and soft tails, respectively, across the tested conditions, with a minimum Strouhal number of 0.39. This work advances functionally patterned soft materials that integrate flexibility, mechanical robustness, and hydrodynamic efficiency for high-performance soft robots.",
+      "url": "https://doi.org/10.1126/sciadv.aej2944",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1126/sciadv.aei3367",
+      "title": "Climate shifts on the Chinese Loess Plateau modulate Yellow River sediment load",
+      "journal": "Science Advances",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-16",
+      "authors": "Yuezhi Zhong; Jens M. Turowski; Taylor Schildgen; Aaron Bufe; Jianguo Xiong; Yan Zhan; et al.",
+      "abstract_en": "The Chinese Loess Plateau is one of the world’s great sediment factories and the main sediment source to the Yellow River. Its exceptionally rapid erosion rates are usually attributed to deforestation since ∼2.5 thousand years B.P. Here, we argue that natural erosion processes are more important than commonly thought. We document sediment-filled paleo valleys along the plateau’s arid margin and estimate that fluvial re-excavation of stored sediments, paced by orbitally driven precipitation changes, has yielded a modeled sediment flux of 1.22 ± 0.09 gigatons per year averaged since the Last Glacial Maximum (∼21 to 19 thousand years B.P.). This natural erosion rate accounts for ∼91% of the historical sediment fluxes before human mitigation and matches their spatial pattern, suggesting that anthropogenic impacts like deforestation may be secondary in setting the high sediment load of the Yellow River. Our findings demonstrate that drylands can act as climate-regulated “sediment batteries” that are “charged” with sediment during drier glacial episodes and “discharged” during interglacials.",
+      "url": "https://doi.org/10.1126/sciadv.aei3367",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "American Association for the Advancement of Science (AAAS)"
+    },
+    {
+      "doi": "10.1002/adma.76094",
+      "title": "Entropy‐Mediated Nanocrystal‐Glass Composite Fibers for Broadband Near‐Infrared Miniature Light Source",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-14",
+      "authors": "Yanbin He; Yongsheng Sun; Yuzhen Wang; Guoping Dong; Zhiguo Xia",
+      "abstract_en": "Broadband near‐infrared (NIR)‐emitting nanocrystal‐glass composite (NGC) fiber light sources are highly attractive for multiplexed fluorescence endoscopy, yet their applications remain constrained by substantial optical attenuation stemming from glass crystalline scattering losses. To address this issue, we propose a synergistic design principle by integrating entropy‐mediated nucleation and glass network confinement to construct a high‐crystallinity MgGa 1.52 Al 0.48 O 4 :Cr 3+ , Yb 3+ NGC. Notably, this strategy succeeds in confining the nanocrystals to ∼6 nm, endowing the resulting composites with an enhanced crystallinity of 51%, a transmittance of 86.5%, an external quantum efficiency of 58% and a broad bandwidth from 650 to 1100 nm with a full width at half maximum of 275 nm. This result, in turn, facilitates the fabrication of broadband NIR glass fibers via melt‐in‐tube method with a low propagation loss of 0.12 dB cm −1 among NGC fibers. When incorporated into miniature array light sources, these fibers enable multiplexed fluorescence imaging and deep‐tissue imaging, achieving a penetration depth of 4 mm. This work establishes a robust pathway toward high‐performance NGC fibers, positioning them as a promising candidate for advanced multiplexed fluorescence endoscopy.",
+      "url": "https://doi.org/10.1002/adma.76094",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1002/adma.76072",
+      "title": "CAF‐Secreted Engager Enhances NK Cell Antitumor Activity in Pancreatic Ductal Adenocarcinoma",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-14",
+      "authors": "Shijun Yuan; Jiarui Wang; Yumeng Feng; Xinrui Liu; Xiaoxin Yan; Yuxin Yang; et al.",
+      "abstract_en": "Natural killer (NK) cell‐mediated immunotherapy has emerged as an effective treatment strategy for hematologic malignancies and is currently a major area of immunotherapy innovation. However, the development of NK cell therapies for solid tumors remains challenging in terms of promoting NK cell infiltration and enhancing cytotoxicity in vivo. Here, we used a cancer‐associated fibroblast (CAF)‐secreted NK cell engager (NKCE) to enhance NK cell cytotoxicity in situ. We innovatively developed an engineered bacterial inner membrane vesicle (NKCE/CX@cIMV) to target and reprogram CAFs in pancreatic ductal adenocarcinoma (PDAC) for in situ NKCE secretion. The NKCE/CX@cIMV transformed CAFs into “factories” for the secretion of NKCE and CX3CL1, and activated the STING pathway. Greater infiltration and stronger tumor cytotoxicity of NK cells were observed in an orthotopic murine PDAC model and a human PDAC cell line‐derived xenograft model treated with NKCE/CX@cIMV. The significant tumor inhibition and survival extension indicated the clinical treatment potential and translational prospects of NKCE/CX@cIMV. Our findings underscore the potential of the “CAF‐secreted NKCE in situ” strategy in promoting immune cell infiltration in vivo and activating NK cells for cancer cell elimination, expanding the NK cell‐mediated therapeutic options for PDAC.",
+      "url": "https://doi.org/10.1002/adma.76072",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1177/10996362261517064",
+      "title": "Flexural failure mechanisms of aluminum-foam and plywood-core sandwich structures after saline-hydrothermal conditioning",
+      "journal": "Journal of Sandwich Structures & Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-14",
+      "authors": "Seyed Hamed Hosseini; Mohammad Reza Khedmati; Ahmad Rahbar Ranji",
+      "abstract_en": "Lightweight sandwich panels are used where high stiffness-to-weight and predictable energy absorption are required, and engineered cores such as metal foam are increasingly considered alongside traditional wood-based cores. Their response after exposure to saline, hot water is a practical concern for such applications. However, the comparison between a closed-cell aluminium foam core and a plywood core after saline-hydrothermal conditioning has not been addressed in the same test series. This study compares the quasi-static three-point bending response of sandwich specimens with closed-cell aluminium foam (SS-AFC) and multilayer plywood (SS-PC) cores, tested dry and after saline-hydrothermal conditioning (three cycles of immersion in 10 wt% NaCl at 70°C, each followed by drying at 50°C). Energy absorbed up to a common displacement of 4.9 mm (E4.9) was the comparison metric. Conditioning reduced SS-PC peak load from 11.62 ± 0.14 to 9.36 ± 1.05 kN (−19.4%) and E4.9 from 41.87 to 39.32 kN·mm (−6.1%, within the scatter of n = 3). SS-AFC peak load decreased from 7.83 ± 0.28 to 6.67 ± 0.28 kN (−14.8%), and E4.9 from 26.63 to 21.30 kN·mm (−20.0%). SS-AFC retained load over a wider post-peak displacement range, whereas SS-PC lost load abruptly after its peak. Macroscopic observations suggest different failure modes, but moisture mechanisms were not measured. The results apply to the tested configuration, single-salt medium and n = 3 per group, and should not be extrapolated to in-service performance.",
+      "url": "https://doi.org/10.1177/10996362261517064",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "SAGE Publications"
+    },
+    {
+      "doi": "10.1007/s00193-026-01297-x",
+      "title": "Extraction of shock properties from numerically smeared shocks in structured-grid finite-volume solutions",
+      "journal": "Shock Waves",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-01",
+      "authors": "G. Fukushima",
+      "abstract_en": "Shock wave detection is crucial for analyzing computational fluid dynamics data. Although many shock sensors identify shock-containing regions, shock properties such as shock strength, propagation velocity, and the weak or strong character of an oblique shock must still be evaluated by additional post-processing using the states on the two sides of the shock. In finite-volume shock-capturing solutions, however, a shock discontinuity is numerically smeared over several cells. Consequently, it is not straightforward to identify where the upstream and downstream states should be taken from the smeared shock region. To address this issue, this paper presents a post-processing method for extracting shock properties from finite-volume solutions on structured grids. Conventional shock sensors are used to construct a shock-candidate mask, and pressure-gradient-based non-maximum suppression extracts shock centers with single-cell width. The leading and trailing edges of the numerically smeared shock region are then detected along local structured-grid directions, and shock properties are evaluated from the corresponding edge states. The integration of representative shock-location determination with the evaluation of shock strength, propagation velocity, and weak/strong-shock classification in a single procedure, without modifying the flow solver or introducing additional transport equations, constitutes the principal novelty of this study. Benchmark tests from 1D to 3D structured-grid problems show that the same framework can extract shock centers and edge states on Cartesian, curvilinear, single-block, and multiblock structured grids.",
+      "url": "https://doi.org/10.1007/s00193-026-01297-x",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    }
+  ]
+}
