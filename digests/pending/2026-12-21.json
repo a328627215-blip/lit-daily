@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-21",
+  "count": 4,
+  "papers": [
+    {
+      "doi": "10.1002/adma.76094",
+      "title": "Entropy‐Mediated Nanocrystal‐Glass Composite Fibers for Broadband Near‐Infrared Miniature Light Source",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-14",
+      "authors": "Yanbin He; Yongsheng Sun; Yuzhen Wang; Guoping Dong; Zhiguo Xia",
+      "abstract_en": "Broadband near‐infrared (NIR)‐emitting nanocrystal‐glass composite (NGC) fiber light sources are highly attractive for multiplexed fluorescence endoscopy, yet their applications remain constrained by substantial optical attenuation stemming from glass crystalline scattering losses. To address this issue, we propose a synergistic design principle by integrating entropy‐mediated nucleation and glass network confinement to construct a high‐crystallinity MgGa 1.52 Al 0.48 O 4 :Cr 3+ , Yb 3+ NGC. Notably, this strategy succeeds in confining the nanocrystals to ∼6 nm, endowing the resulting composites with an enhanced crystallinity of 51%, a transmittance of 86.5%, an external quantum efficiency of 58% and a broad bandwidth from 650 to 1100 nm with a full width at half maximum of 275 nm. This result, in turn, facilitates the fabrication of broadband NIR glass fibers via melt‐in‐tube method with a low propagation loss of 0.12 dB cm −1 among NGC fibers. When incorporated into miniature array light sources, these fibers enable multiplexed fluorescence imaging and deep‐tissue imaging, achieving a penetration depth of 4 mm. This work establishes a robust pathway toward high‐performance NGC fibers, positioning them as a promising candidate for advanced multiplexed fluorescence endoscopy.",
+      "url": "https://doi.org/10.1002/adma.76094",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1002/adma.76072",
+      "title": "CAF‐Secreted Engager Enhances NK Cell Antitumor Activity in Pancreatic Ductal Adenocarcinoma",
+      "journal": "Advanced Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-14",
+      "authors": "Shijun Yuan; Jiarui Wang; Yumeng Feng; Xinrui Liu; Xiaoxin Yan; Yuxin Yang; et al.",
+      "abstract_en": "Natural killer (NK) cell‐mediated immunotherapy has emerged as an effective treatment strategy for hematologic malignancies and is currently a major area of immunotherapy innovation. However, the development of NK cell therapies for solid tumors remains challenging in terms of promoting NK cell infiltration and enhancing cytotoxicity in vivo. Here, we used a cancer‐associated fibroblast (CAF)‐secreted NK cell engager (NKCE) to enhance NK cell cytotoxicity in situ. We innovatively developed an engineered bacterial inner membrane vesicle (NKCE/CX@cIMV) to target and reprogram CAFs in pancreatic ductal adenocarcinoma (PDAC) for in situ NKCE secretion. The NKCE/CX@cIMV transformed CAFs into “factories” for the secretion of NKCE and CX3CL1, and activated the STING pathway. Greater infiltration and stronger tumor cytotoxicity of NK cells were observed in an orthotopic murine PDAC model and a human PDAC cell line‐derived xenograft model treated with NKCE/CX@cIMV. The significant tumor inhibition and survival extension indicated the clinical treatment potential and translational prospects of NKCE/CX@cIMV. Our findings underscore the potential of the “CAF‐secreted NKCE in situ” strategy in promoting immune cell infiltration in vivo and activating NK cells for cancer cell elimination, expanding the NK cell‐mediated therapeutic options for PDAC.",
+      "url": "https://doi.org/10.1002/adma.76072",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1177/10996362261517064",
+      "title": "Flexural failure mechanisms of aluminum-foam and plywood-core sandwich structures after saline-hydrothermal conditioning",
+      "journal": "Journal of Sandwich Structures & Materials",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-14",
+      "authors": "Seyed Hamed Hosseini; Mohammad Reza Khedmati; Ahmad Rahbar Ranji",
+      "abstract_en": "Lightweight sandwich panels are used where high stiffness-to-weight and predictable energy absorption are required, and engineered cores such as metal foam are increasingly considered alongside traditional wood-based cores. Their response after exposure to saline, hot water is a practical concern for such applications. However, the comparison between a closed-cell aluminium foam core and a plywood core after saline-hydrothermal conditioning has not been addressed in the same test series. This study compares the quasi-static three-point bending response of sandwich specimens with closed-cell aluminium foam (SS-AFC) and multilayer plywood (SS-PC) cores, tested dry and after saline-hydrothermal conditioning (three cycles of immersion in 10 wt% NaCl at 70°C, each followed by drying at 50°C). Energy absorbed up to a common displacement of 4.9 mm (E4.9) was the comparison metric. Conditioning reduced SS-PC peak load from 11.62 ± 0.14 to 9.36 ± 1.05 kN (−19.4%) and E4.9 from 41.87 to 39.32 kN·mm (−6.1%, within the scatter of n = 3). SS-AFC peak load decreased from 7.83 ± 0.28 to 6.67 ± 0.28 kN (−14.8%), and E4.9 from 26.63 to 21.30 kN·mm (−20.0%). SS-AFC retained load over a wider post-peak displacement range, whereas SS-PC lost load abruptly after its peak. Macroscopic observations suggest different failure modes, but moisture mechanisms were not measured. The results apply to the tested configuration, single-salt medium and n = 3 per group, and should not be extrapolated to in-service performance.",
+      "url": "https://doi.org/10.1177/10996362261517064",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "SAGE Publications"
+    },
+    {
+      "doi": "10.1007/s00193-026-01297-x",
+      "title": "Extraction of shock properties from numerically smeared shocks in structured-grid finite-volume solutions",
+      "journal": "Shock Waves",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-01",
+      "authors": "G. Fukushima",
+      "abstract_en": "Shock wave detection is crucial for analyzing computational fluid dynamics data. Although many shock sensors identify shock-containing regions, shock properties such as shock strength, propagation velocity, and the weak or strong character of an oblique shock must still be evaluated by additional post-processing using the states on the two sides of the shock. In finite-volume shock-capturing solutions, however, a shock discontinuity is numerically smeared over several cells. Consequently, it is not straightforward to identify where the upstream and downstream states should be taken from the smeared shock region. To address this issue, this paper presents a post-processing method for extracting shock properties from finite-volume solutions on structured grids. Conventional shock sensors are used to construct a shock-candidate mask, and pressure-gradient-based non-maximum suppression extracts shock centers with single-cell width. The leading and trailing edges of the numerically smeared shock region are then detected along local structured-grid directions, and shock properties are evaluated from the corresponding edge states. The integration of representative shock-location determination with the evaluation of shock strength, propagation velocity, and weak/strong-shock classification in a single procedure, without modifying the flow solver or introducing additional transport equations, constitutes the principal novelty of this study. Benchmark tests from 1D to 3D structured-grid problems show that the same framework can extract shock centers and edge states on Cartesian, curvilinear, single-block, and multiblock structured grids.",
+      "url": "https://doi.org/10.1007/s00193-026-01297-x",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Springer Science and Business Media LLC"
+    }
+  ]
+}
