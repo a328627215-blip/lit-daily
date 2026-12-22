@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T02:04:59.987306+00:00",
+ "generated_at": "2026-12-22T01:47:23.351475+00:00",
  "total": 90,
  "enabled": 90,
  "journals": [
@@ -11,7 +11,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 96,
+   "articles": 99,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -23,7 +23,7 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 91,
+   "articles": 92,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -35,7 +35,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 58,
+   "articles": 60,
    "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
@@ -47,7 +47,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 57,
+   "articles": 60,
    "last_date": "2027-04-01",
    "owner_profile": "p_system_builtin"
   },
@@ -59,7 +59,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 48,
+   "articles": 51,
    "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
@@ -71,7 +71,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 47,
+   "articles": 49,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -83,7 +83,7 @@
    "priority": "P2",
    "enabled": true,
    "builtin": true,
-   "articles": 44,
+   "articles": 45,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -95,19 +95,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 36,
-   "last_date": "2027-03-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_01410296",
-   "issn": "0141-0296",
-   "title": "Engineering Structures",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 33,
+   "articles": 37,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -119,7 +107,31 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 33,
+   "articles": 35,
+   "last_date": "2026-12-21",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_01410296",
+   "issn": "0141-0296",
+   "title": "Engineering Structures",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 34,
+   "last_date": "2027-03-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_09359648",
+   "issn": "0935-9648",
+   "title": "Advanced Materials",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 28,
    "last_date": "2026-12-20",
    "owner_profile": "p_system_builtin"
   },
@@ -136,6 +148,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_0734743X",
+   "issn": "0734-743X",
+   "title": "International Journal of Impact Engineering",
+   "publisher": null,
+   "priority": "P0",
+   "enabled": true,
+   "builtin": true,
+   "articles": 27,
+   "last_date": "2027-04-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_00088846",
    "issn": "0008-8846",
    "title": "Cement and Concrete Research",
@@ -148,30 +172,6 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_0734743X",
-   "issn": "0734-743X",
-   "title": "International Journal of Impact Engineering",
-   "publisher": null,
-   "priority": "P0",
-   "enabled": true,
-   "builtin": true,
-   "articles": 26,
-   "last_date": "2027-04-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_09359648",
-   "issn": "0935-9648",
-   "title": "Advanced Materials",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 24,
-   "last_date": "2026-12-17",
-   "owner_profile": "p_system_builtin"
-  },
-  {
    "id": "j_09589465",
    "issn": "0958-9465",
    "title": "Cement and Concrete Composites",
@@ -179,7 +179,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 23,
+   "articles": 25,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -191,8 +191,20 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 20,
+   "articles": 22,
    "last_date": "2027-03-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_00225096",
+   "issn": "0022-5096",
+   "title": "Journal of the Mechanics and Physics of Solids",
+   "publisher": null,
+   "priority": "P0",
+   "enabled": true,
+   "builtin": true,
+   "articles": 19,
+   "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -208,18 +220,6 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_00225096",
-   "issn": "0022-5096",
-   "title": "Journal of the Mechanics and Physics of Solids",
-   "publisher": null,
-   "priority": "P0",
-   "enabled": true,
-   "builtin": true,
-   "articles": 18,
-   "last_date": "2027-02-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
    "id": "j_09641726",
    "issn": "0964-1726",
    "title": "Smart Materials and Structures",
@@ -227,8 +227,8 @@
    "priority": "P2",
    "enabled": true,
    "builtin": true,
-   "articles": 17,
-   "last_date": "2026-12-17",
+   "articles": 18,
+   "last_date": "2026-12-21",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -239,8 +239,32 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 16,
+   "articles": 17,
    "last_date": "2027-02-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_13506307",
+   "issn": "1350-6307",
+   "title": "Engineering Failure Analysis",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 16,
+   "last_date": "2027-03-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_8756758X",
+   "issn": "8756-758X",
+   "title": "Fatigue & Fracture of Engineering Materials & Structures",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 16,
+   "last_date": "2026-12-21",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -268,27 +292,15 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_8756758X",
-   "issn": "8756-758X",
-   "title": "Fatigue & Fracture of Engineering Materials & Structures",
+   "id": "j_1616301X",
+   "issn": "1616-301X",
+   "title": "Advanced Functional Materials",
    "publisher": null,
    "priority": "P2",
    "enabled": true,
    "builtin": true,
-   "articles": 14,
-   "last_date": "2026-12-17",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_13506307",
-   "issn": "1350-6307",
-   "title": "Engineering Failure Analysis",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
    "articles": 13,
-   "last_date": "2027-03-01",
+   "last_date": "2026-12-21",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -313,18 +325,6 @@
    "builtin": true,
    "articles": 12,
    "last_date": "2026-12-18",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_1616301X",
-   "issn": "1616-301X",
-   "title": "Advanced Functional Materials",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 11,
-   "last_date": "2026-12-17",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -407,7 +407,7 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 7,
+   "articles": 8,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -469,6 +469,18 @@
    "builtin": true,
    "articles": 4,
    "last_date": "2026-12-30",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_10996362",
+   "issn": "1099-6362",
+   "title": "Journal of Sandwich Structures & Materials",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 4,
+   "last_date": "2026-12-14",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -541,18 +553,6 @@
    "builtin": true,
    "articles": 3,
    "last_date": "2027-01-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_10996362",
-   "issn": "1099-6362",
-   "title": "Journal of Sandwich Structures & Materials",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 3,
-   "last_date": "2026-12-08",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -664,6 +664,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_09381287",
+   "issn": "0938-1287",
+   "title": "Shock Waves",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 2,
+   "last_date": "2026-12-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_17452759",
    "issn": "1745-2759",
    "title": "Virtual and Physical Prototyping",
@@ -709,6 +721,18 @@
    "builtin": true,
    "articles": 1,
    "last_date": "2027-01-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_00988847",
+   "issn": "0098-8847",
+   "title": "Earthquake Engineering & Structural Dynamics",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 1,
+   "last_date": "2026-12-21",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -820,18 +844,6 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_09381287",
-   "issn": "0938-1287",
-   "title": "Shock Waves",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 1,
-   "last_date": "2026-12-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
    "id": "j_00392103",
    "issn": "0039-2103",
    "title": "Strain",
@@ -909,18 +921,6 @@
    "title": "Computational Particle Mechanics",
    "publisher": null,
    "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 0,
-   "last_date": null,
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_00988847",
-   "issn": "0098-8847",
-   "title": "Earthquake Engineering & Structural Dynamics",
-   "publisher": null,
-   "priority": "P1",
    "enabled": true,
    "builtin": true,
    "articles": 0,
