@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T01:58:22.712474+00:00",
+ "generated_at": "2026-12-25T01:52:06.516964+00:00",
  "total": 90,
  "enabled": 90,
  "journals": [
@@ -11,7 +11,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 105,
+   "articles": 112,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -23,7 +23,7 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 92,
+   "articles": 94,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -35,7 +35,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 65,
+   "articles": 69,
    "last_date": "2027-04-01",
    "owner_profile": "p_system_builtin"
   },
@@ -47,7 +47,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 64,
+   "articles": 65,
    "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
@@ -59,7 +59,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 57,
+   "articles": 58,
    "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
@@ -71,7 +71,7 @@
    "priority": "P2",
    "enabled": true,
    "builtin": true,
-   "articles": 54,
+   "articles": 55,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -83,7 +83,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 52,
+   "articles": 54,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -95,7 +95,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 39,
+   "articles": 43,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -119,7 +119,7 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 35,
+   "articles": 37,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -131,8 +131,8 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 33,
-   "last_date": "2026-12-23",
+   "articles": 36,
+   "last_date": "2026-12-24",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -148,6 +148,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_00225096",
+   "issn": "0022-5096",
+   "title": "Journal of the Mechanics and Physics of Solids",
+   "publisher": null,
+   "priority": "P0",
+   "enabled": true,
+   "builtin": true,
+   "articles": 30,
+   "last_date": "2027-02-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_0734743X",
    "issn": "0734-743X",
    "title": "International Journal of Impact Engineering",
@@ -155,7 +167,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 28,
+   "articles": 29,
    "last_date": "2027-04-01",
    "owner_profile": "p_system_builtin"
   },
@@ -169,18 +181,6 @@
    "builtin": true,
    "articles": 27,
    "last_date": "2027-03-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_00225096",
-   "issn": "0022-5096",
-   "title": "Journal of the Mechanics and Physics of Solids",
-   "publisher": null,
-   "priority": "P0",
-   "enabled": true,
-   "builtin": true,
-   "articles": 27,
-   "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -203,7 +203,7 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 24,
+   "articles": 25,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -215,8 +215,20 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 20,
+   "articles": 22,
    "last_date": "2027-03-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_8756758X",
+   "issn": "8756-758X",
+   "title": "Fatigue & Fracture of Engineering Materials & Structures",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 20,
+   "last_date": "2026-12-24",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -244,18 +256,6 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_8756758X",
-   "issn": "8756-758X",
-   "title": "Fatigue & Fracture of Engineering Materials & Structures",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 18,
-   "last_date": "2026-12-22",
-   "owner_profile": "p_system_builtin"
-  },
-  {
    "id": "j_13598368",
    "issn": "1359-8368",
    "title": "Composites Part B Engineering",
@@ -265,6 +265,30 @@
    "builtin": true,
    "articles": 17,
    "last_date": "2027-02-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_1616301X",
+   "issn": "1616-301X",
+   "title": "Advanced Functional Materials",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 16,
+   "last_date": "2026-12-24",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_22149147",
+   "issn": "2214-9147",
+   "title": "Defence Technology",
+   "publisher": null,
+   "priority": "P0",
+   "enabled": true,
+   "builtin": true,
+   "articles": 16,
+   "last_date": "2026-12-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -280,27 +304,15 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_22149147",
-   "issn": "2214-9147",
-   "title": "Defence Technology",
+   "id": "j_0143974X",
+   "issn": "0143-974X",
+   "title": "Journal of Constructional Steel Research",
    "publisher": null,
-   "priority": "P0",
-   "enabled": true,
-   "builtin": true,
-   "articles": 15,
-   "last_date": "2026-12-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_1616301X",
-   "issn": "1616-301X",
-   "title": "Advanced Functional Materials",
-   "publisher": null,
-   "priority": "P2",
+   "priority": "P1",
    "enabled": true,
    "builtin": true,
    "articles": 13,
-   "last_date": "2026-12-21",
+   "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -316,15 +328,27 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_0143974X",
-   "issn": "0143-974X",
-   "title": "Journal of Constructional Steel Research",
+   "id": "j_07496419",
+   "issn": "0749-6419",
+   "title": "International Journal of Plasticity",
+   "publisher": null,
+   "priority": "P0",
+   "enabled": true,
+   "builtin": true,
+   "articles": 12,
+   "last_date": "2026-12-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_09215093",
+   "issn": "0921-5093",
+   "title": "Materials Science and Engineering A",
    "publisher": null,
    "priority": "P1",
    "enabled": true,
    "builtin": true,
    "articles": 12,
-   "last_date": "2027-03-01",
+   "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -337,18 +361,6 @@
    "builtin": true,
    "articles": 12,
    "last_date": "2026-12-18",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_07496419",
-   "issn": "0749-6419",
-   "title": "International Journal of Plasticity",
-   "publisher": null,
-   "priority": "P0",
-   "enabled": true,
-   "builtin": true,
-   "articles": 11,
-   "last_date": "2026-12-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -388,6 +400,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_23524316",
+   "issn": "2352-4316",
+   "title": "Extreme Mechanics Letters",
+   "publisher": null,
+   "priority": "P0",
+   "enabled": true,
+   "builtin": true,
+   "articles": 9,
+   "last_date": "2026-12-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_09977538",
    "issn": "0997-7538",
    "title": "European Journal of Mechanics - A/Solids",
@@ -400,27 +424,15 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_23524316",
-   "issn": "2352-4316",
-   "title": "Extreme Mechanics Letters",
+   "id": "j_00218979",
+   "issn": "0021-8979",
+   "title": "Journal of Applied Physics",
    "publisher": null,
-   "priority": "P0",
+   "priority": "P2",
    "enabled": true,
    "builtin": true,
    "articles": 8,
-   "last_date": "2026-12-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_09215093",
-   "issn": "0921-5093",
-   "title": "Materials Science and Engineering A",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 8,
-   "last_date": "2027-01-01",
+   "last_date": "2026-12-28",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -448,15 +460,15 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_00218979",
-   "issn": "0021-8979",
-   "title": "Journal of Applied Physics",
+   "id": "j_00319007",
+   "issn": "0031-9007",
+   "title": "Physical Review Letters",
    "publisher": null,
    "priority": "P2",
    "enabled": true,
    "builtin": true,
    "articles": 6,
-   "last_date": "2026-12-21",
+   "last_date": "2026-12-24",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -508,6 +520,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_02663538",
+   "issn": "0266-3538",
+   "title": "Composites Science and Technology",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 4,
+   "last_date": "2026-12-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_00295981",
    "issn": "0029-5981",
    "title": "International Journal for Numerical Methods in Engineering",
@@ -520,15 +544,27 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_00319007",
-   "issn": "0031-9007",
-   "title": "Physical Review Letters",
+   "id": "j_0022460X",
+   "issn": "0022-460X",
+   "title": "Journal of Sound and Vibration",
    "publisher": null,
    "priority": "P2",
    "enabled": true,
    "builtin": true,
    "articles": 4,
-   "last_date": "2026-12-18",
+   "last_date": "2026-12-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_07339445",
+   "issn": "0733-9445",
+   "title": "Journal of Structural Engineering",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 4,
+   "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -604,30 +640,6 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_0022460X",
-   "issn": "0022-460X",
-   "title": "Journal of Sound and Vibration",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 3,
-   "last_date": "2026-12-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_07339445",
-   "issn": "0733-9445",
-   "title": "Journal of Structural Engineering",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 3,
-   "last_date": "2027-03-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
    "id": "j_01676636",
    "issn": "0167-6636",
    "title": "Mechanics of Materials",
@@ -652,6 +664,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_00988847",
+   "issn": "0098-8847",
+   "title": "Earthquake Engineering & Structural Dynamics",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 2,
+   "last_date": "2026-12-23",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_13588265",
    "issn": "1358-8265",
    "title": "International Journal of Crashworthiness",
@@ -664,6 +688,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_00207225",
+   "issn": "0020-7225",
+   "title": "International Journal of Engineering Science",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 2,
+   "last_date": "2027-04-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_00027820",
    "issn": "0002-7820",
    "title": "Journal of the American Ceramic Society",
@@ -673,6 +709,18 @@
    "builtin": true,
    "articles": 2,
    "last_date": "2026-12-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_13697021",
+   "issn": "1369-7021",
+   "title": "Materials Today",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 2,
+   "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -712,18 +760,6 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_02663538",
-   "issn": "0266-3538",
-   "title": "Composites Science and Technology",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 1,
-   "last_date": "2026-12-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
    "id": "j_09270256",
    "issn": "0927-0256",
    "title": "Computational Materials Science",
@@ -736,30 +772,6 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_00988847",
-   "issn": "0098-8847",
-   "title": "Earthquake Engineering & Structural Dynamics",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 1,
-   "last_date": "2026-12-21",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_00207225",
-   "issn": "0020-7225",
-   "title": "International Journal of Engineering Science",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 1,
-   "last_date": "2027-03-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
    "id": "j_13468014",
    "issn": "1346-8014",
    "title": "Journal of Advanced Concrete Technology",
@@ -769,6 +781,18 @@
    "builtin": true,
    "articles": 1,
    "last_date": "2026-12-19",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_00219991",
+   "issn": "0021-9991",
+   "title": "Journal of Computational Physics",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 1,
+   "last_date": "2026-12-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -805,18 +829,6 @@
    "builtin": true,
    "articles": 1,
    "last_date": "2026-12-15",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_13697021",
-   "issn": "1369-7021",
-   "title": "Materials Today",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 1,
-   "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -981,18 +993,6 @@
    "title": "Journal of Applied Mechanics",
    "publisher": null,
    "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 0,
-   "last_date": null,
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_00219991",
-   "issn": "0021-9991",
-   "title": "Journal of Computational Physics",
-   "publisher": null,
-   "priority": "P1",
    "enabled": true,
    "builtin": true,
    "articles": 0,

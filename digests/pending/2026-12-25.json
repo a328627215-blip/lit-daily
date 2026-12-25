@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-25",
+  "count": 4,
+  "papers": [
+    {
+      "doi": "10.1016/j.tws.2026.116182",
+      "title": "Multi-mode coupling effects in the wind-induced vibration of large-span tensioned membrane structures",
+      "journal": "Thin-Walled Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Tian Li; Zhicheng Duan; Feixin Chen; Qingshan Yang",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.tws.2026.116182",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1016/j.tws.2026.116185",
+      "title": "Dynamic Study on Axially Split-Flange Cylindrical Shell Coupled Structure Considering Non-uniform Connection Effect of Bolts: Modeling, Experiment and Modal Characteristic Analysis",
+      "journal": "Thin-Walled Structures",
+      "journal_priority": "P0",
+      "stage_rule": "keep_all",
+      "published_date": "2026-12-01",
+      "authors": "Kunpeng Xu; Bo Wang; Shengliang Wang; Dongxu Du; Wei Sun; Hui Ma",
+      "abstract_en": "",
+      "url": "https://doi.org/10.1016/j.tws.2026.116185",
+      "pdf_url": "",
+      "relevance_score": 0,
+      "keyword_hits": [],
+      "publisher": "Elsevier BV"
+    },
+    {
+      "doi": "10.1002/eqe.70337",
+      "title": "Dynamic Analysis of Two‐Pier Rocking Frames With Beam Rotation",
+      "journal": "Earthquake Engineering & Structural Dynamics",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-24",
+      "authors": "Amitabh Dar; Dimitrios Konstantinidis; Wael W. El‐Dakhakhni",
+      "abstract_en": "Previous studies have investigated the seismic response of two‐pier rocking frames composed of a rigid horizontal beam freely supported by freestanding, rigid, equal‐height piers under the assumption of symmetrical pier geometry. When the top support eccentricity (defined as the horizontal distance from the beam's contact edge to the supporting pier's center of gravity) is equal for both piers, the beam does not rotate during rocking motion. This study examines rocking frames in which the individual piers possess unequal top support eccentricities, resulting in beam rotation. Such configurations arise in practical applications, including support systems for heavy equipment in nuclear facilities. The study formulates the dynamics of rocking frames with unequal top support eccentricities and investigates the influence of eccentricity variations on the frame's seismic response. It is concluded that the response of the rocking frame can be represented through a sequence of equivalent rigid blocks with time‐dependent dynamic characteristics. Closed‐form expressions are derived for the Housner‐based coefficients of restitution corresponding to the two distinct impact configurations of a vertically unsymmetrical solitary pier. For a frame with overall vertical symmetry, these lead to a unique system‐level coefficient of restitution that is the same for leftward and rightward rocking. The study introduces the concepts of effective system slenderness , which defines the ground acceleration required to initiate rocking, and effective system rotation , which provides a measure of proximity to quasistatic instability. Response history analyses under recorded earthquake motions are conducted and compared to the response of a solitary pier to assess the influence of top eccentricity variation on rotational response and stability. The results show that the observation reported in the literature that unsymmetrical rocking frames respond approximately the same as symmetrical ones does not necessarily hold for the range of configurations considered in this study. For a special case of unequal eccentricities, the beam remains horizontal during rocking motion, and the corresponding time‐independent parameters of an equivalent block are derived for that case.",
+      "url": "https://doi.org/10.1002/eqe.70337",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "冲击·侵彻·吸能·应变率"
+      ],
+      "publisher": "Wiley"
+    },
+    {
+      "doi": "10.1002/eqe.70353",
+      "title": "Assessment of Seismic Functional Loss in Doors Embedded Within Partition Walls Using a Multi‐Spring Model",
+      "journal": "Earthquake Engineering & Structural Dynamics",
+      "journal_priority": "P1",
+      "stage_rule": "keyword",
+      "published_date": "2026-12-23",
+      "authors": "Jiantao Huang; Masahiro Kurata",
+      "abstract_en": "It is common for swing‐type steel doors (hereinafter referred to as doors) to be embedded within partition walls. However, seismic functional loss of doors leads to obstruction of evacuation and rescue routes, and its assessment remains challenging. Fragility assessment and consequence functions are based on component damage rather than functionality. Existing numerical models either neglect seismic functional loss of doors or struggle to balance assessment accuracy and computational efficiency. Current analytical approaches, such as fragility analysis, fail to identify uncertainties and their distributions, especially when treating uncertainties across different fragility groups. Previous assessment criteria are defined over a uniform range of pulling force, without accounting for population characteristics (i.e., age and gender). Therefore, this study enhances the assessment in terms of modeling, uncertainties, and criteria. A multi‐spring model incorporating rigid body motions was developed, achieving a balance between accuracy and computational efficiency. The model was comprehensively validated through a quasi‐static test. The key parameters were identified based on the spring stiffnesses, and their corresponding distributions were specified. Pulling forces incorporating population characteristics were adopted as the criterion to assess the probability of seismic functional loss in doors. The assessment is functionality‐based, accounting for uncertainties across various components and considering user characteristics. The results are expected to support rapid post‐earthquake rescue and enhance building resilience.",
+      "url": "https://doi.org/10.1002/eqe.70353",
+      "pdf_url": "",
+      "relevance_score": 2,
+      "keyword_hits": [
+        "断裂·损伤·本构"
+      ],
+      "publisher": "Wiley"
+    }
+  ]
+}
