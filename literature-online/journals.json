@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T01:52:06.516964+00:00",
+ "generated_at": "2026-12-26T01:43:24.219938+00:00",
  "total": 90,
  "enabled": 90,
  "journals": [
@@ -11,7 +11,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 112,
+   "articles": 119,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -28,6 +28,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_02638223",
+   "issn": "0263-8223",
+   "title": "Composite Structures",
+   "publisher": null,
+   "priority": "P0",
+   "enabled": true,
+   "builtin": true,
+   "articles": 69,
+   "last_date": "2027-02-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_00457825",
    "issn": "0045-7825",
    "title": "Computer Methods in Applied Mechanics and Engineering",
@@ -40,18 +52,6 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_02638223",
-   "issn": "0263-8223",
-   "title": "Composite Structures",
-   "publisher": null,
-   "priority": "P0",
-   "enabled": true,
-   "builtin": true,
-   "articles": 65,
-   "last_date": "2027-02-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
    "id": "j_00137944",
    "issn": "0013-7944",
    "title": "Engineering Fracture Mechanics",
@@ -59,7 +59,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 58,
+   "articles": 60,
    "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
@@ -71,7 +71,7 @@
    "priority": "P2",
    "enabled": true,
    "builtin": true,
-   "articles": 55,
+   "articles": 56,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -83,7 +83,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 54,
+   "articles": 55,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -95,7 +95,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 43,
+   "articles": 45,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -112,6 +112,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_09359648",
+   "issn": "0935-9648",
+   "title": "Advanced Materials",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 38,
+   "last_date": "2026-12-24",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_01410296",
    "issn": "0141-0296",
    "title": "Engineering Structures",
@@ -124,15 +136,27 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_09359648",
-   "issn": "0935-9648",
-   "title": "Advanced Materials",
+   "id": "j_00225096",
+   "issn": "0022-5096",
+   "title": "Journal of the Mechanics and Physics of Solids",
    "publisher": null,
-   "priority": "P1",
+   "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 36,
-   "last_date": "2026-12-24",
+   "articles": 33,
+   "last_date": "2027-02-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_0734743X",
+   "issn": "0734-743X",
+   "title": "International Journal of Impact Engineering",
+   "publisher": null,
+   "priority": "P0",
+   "enabled": true,
+   "builtin": true,
+   "articles": 32,
+   "last_date": "2027-04-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -145,30 +169,6 @@
    "builtin": true,
    "articles": 30,
    "last_date": "2026-12-22",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_00225096",
-   "issn": "0022-5096",
-   "title": "Journal of the Mechanics and Physics of Solids",
-   "publisher": null,
-   "priority": "P0",
-   "enabled": true,
-   "builtin": true,
-   "articles": 30,
-   "last_date": "2027-02-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_0734743X",
-   "issn": "0734-743X",
-   "title": "International Journal of Impact Engineering",
-   "publisher": null,
-   "priority": "P0",
-   "enabled": true,
-   "builtin": true,
-   "articles": 29,
-   "last_date": "2027-04-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -191,7 +191,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 25,
+   "articles": 26,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -215,7 +215,7 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 22,
+   "articles": 24,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -256,6 +256,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_1616301X",
+   "issn": "1616-301X",
+   "title": "Advanced Functional Materials",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 17,
+   "last_date": "2026-12-25",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_13598368",
    "issn": "1359-8368",
    "title": "Composites Part B Engineering",
@@ -268,18 +280,6 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_1616301X",
-   "issn": "1616-301X",
-   "title": "Advanced Functional Materials",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 16,
-   "last_date": "2026-12-24",
-   "owner_profile": "p_system_builtin"
-  },
-  {
    "id": "j_22149147",
    "issn": "2214-9147",
    "title": "Defence Technology",
@@ -287,7 +287,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 16,
+   "articles": 17,
    "last_date": "2026-12-01",
    "owner_profile": "p_system_builtin"
   },
@@ -304,6 +304,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_07496419",
+   "issn": "0749-6419",
+   "title": "International Journal of Plasticity",
+   "publisher": null,
+   "priority": "P0",
+   "enabled": true,
+   "builtin": true,
+   "articles": 14,
+   "last_date": "2026-12-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_0143974X",
    "issn": "0143-974X",
    "title": "Journal of Constructional Steel Research",
@@ -311,7 +323,7 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 13,
+   "articles": 14,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -325,18 +337,6 @@
    "builtin": true,
    "articles": 12,
    "last_date": "2026-12-18",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_07496419",
-   "issn": "0749-6419",
-   "title": "International Journal of Plasticity",
-   "publisher": null,
-   "priority": "P0",
-   "enabled": true,
-   "builtin": true,
-   "articles": 12,
-   "last_date": "2026-12-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -532,6 +532,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_00988847",
+   "issn": "0098-8847",
+   "title": "Earthquake Engineering & Structural Dynamics",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 4,
+   "last_date": "2026-12-24",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_00295981",
    "issn": "0029-5981",
    "title": "International Journal for Numerical Methods in Engineering",
@@ -652,6 +664,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_22112855",
+   "issn": "2211-2855",
+   "title": "Nano Energy",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 3,
+   "last_date": "2026-12-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_13596454",
    "issn": "1359-6454",
    "title": "Acta Materialia",
@@ -661,18 +685,6 @@
    "builtin": true,
    "articles": 2,
    "last_date": "2027-01-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_00988847",
-   "issn": "0098-8847",
-   "title": "Earthquake Engineering & Structural Dynamics",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 2,
-   "last_date": "2026-12-23",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -829,18 +841,6 @@
    "builtin": true,
    "articles": 1,
    "last_date": "2026-12-15",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_22112855",
-   "issn": "2211-2855",
-   "title": "Nano Energy",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 1,
-   "last_date": "2026-12-01",
    "owner_profile": "p_system_builtin"
   },
   {
