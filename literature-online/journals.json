@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T01:47:33.981379+00:00",
+ "generated_at": "2026-12-28T02:09:04.731614+00:00",
  "total": 90,
  "enabled": 90,
  "journals": [
@@ -11,7 +11,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 124,
+   "articles": 126,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -35,7 +35,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 70,
+   "articles": 77,
    "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
@@ -47,7 +47,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 70,
+   "articles": 71,
    "last_date": "2027-04-01",
    "owner_profile": "p_system_builtin"
   },
@@ -59,7 +59,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 62,
+   "articles": 63,
    "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
@@ -71,7 +71,7 @@
    "priority": "P2",
    "enabled": true,
    "builtin": true,
-   "articles": 59,
+   "articles": 60,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -95,7 +95,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 47,
+   "articles": 48,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -256,6 +256,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_13598368",
+   "issn": "1359-8368",
+   "title": "Composites Part B Engineering",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 19,
+   "last_date": "2027-02-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_09641726",
    "issn": "0964-1726",
    "title": "Smart Materials and Structures",
@@ -265,18 +277,6 @@
    "builtin": true,
    "articles": 19,
    "last_date": "2026-12-22",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_13598368",
-   "issn": "1359-8368",
-   "title": "Composites Part B Engineering",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 18,
-   "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -299,7 +299,7 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 15,
+   "articles": 16,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -311,8 +311,8 @@
    "priority": "P2",
    "enabled": true,
    "builtin": true,
-   "articles": 14,
-   "last_date": "2026-12-25",
+   "articles": 15,
+   "last_date": "2026-12-27",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -364,6 +364,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_14644177",
+   "issn": "1464-4177",
+   "title": "Structural Concrete",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 12,
+   "last_date": "2026-12-27",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_13595997",
    "issn": "1359-5997",
    "title": "Materials and Structures",
@@ -373,18 +385,6 @@
    "builtin": true,
    "articles": 11,
    "last_date": "2027-02-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_14644177",
-   "issn": "1464-4177",
-   "title": "Structural Concrete",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 11,
-   "last_date": "2026-12-23",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -455,7 +455,7 @@
    "priority": "P2",
    "enabled": true,
    "builtin": true,
-   "articles": 7,
+   "articles": 8,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
