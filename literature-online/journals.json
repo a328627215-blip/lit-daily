@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T02:09:04.731614+00:00",
+ "generated_at": "2026-12-29T02:44:39.128019+00:00",
  "total": 90,
  "enabled": 90,
  "journals": [
@@ -11,7 +11,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 126,
+   "articles": 131,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -23,7 +23,7 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 97,
+   "articles": 99,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -35,7 +35,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 77,
+   "articles": 79,
    "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
@@ -47,7 +47,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 71,
+   "articles": 73,
    "last_date": "2027-04-01",
    "owner_profile": "p_system_builtin"
   },
@@ -59,7 +59,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 63,
+   "articles": 68,
    "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
@@ -71,7 +71,7 @@
    "priority": "P2",
    "enabled": true,
    "builtin": true,
-   "articles": 60,
+   "articles": 63,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -83,7 +83,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 56,
+   "articles": 58,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -95,7 +95,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 48,
+   "articles": 50,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -107,8 +107,20 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 41,
-   "last_date": "2026-12-25",
+   "articles": 44,
+   "last_date": "2026-12-27",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_01410296",
+   "issn": "0141-0296",
+   "title": "Engineering Structures",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 40,
+   "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -124,15 +136,15 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_01410296",
-   "issn": "0141-0296",
-   "title": "Engineering Structures",
+   "id": "j_10567895",
+   "issn": "1056-7895",
+   "title": "International Journal of Damage Mechanics",
    "publisher": null,
-   "priority": "P1",
+   "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 38,
-   "last_date": "2027-03-01",
+   "articles": 34,
+   "last_date": "2026-12-28",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -155,32 +167,8 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 32,
+   "articles": 33,
    "last_date": "2027-04-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_10567895",
-   "issn": "1056-7895",
-   "title": "International Journal of Damage Mechanics",
-   "publisher": null,
-   "priority": "P0",
-   "enabled": true,
-   "builtin": true,
-   "articles": 30,
-   "last_date": "2026-12-22",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_09589465",
-   "issn": "0958-9465",
-   "title": "Cement and Concrete Composites",
-   "publisher": null,
-   "priority": "P0",
-   "enabled": true,
-   "builtin": true,
-   "articles": 28,
-   "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -191,7 +179,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 27,
+   "articles": 31,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -203,7 +191,19 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 26,
+   "articles": 31,
+   "last_date": "2027-04-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_09589465",
+   "issn": "0958-9465",
+   "title": "Cement and Concrete Composites",
+   "publisher": null,
+   "priority": "P0",
+   "enabled": true,
+   "builtin": true,
+   "articles": 30,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -215,8 +215,20 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 24,
+   "articles": 26,
    "last_date": "2027-03-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
+   "id": "j_8756758X",
+   "issn": "8756-758X",
+   "title": "Fatigue & Fracture of Engineering Materials & Structures",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 23,
+   "last_date": "2026-12-28",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -227,7 +239,7 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 21,
+   "articles": 22,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -241,18 +253,6 @@
    "builtin": true,
    "articles": 20,
    "last_date": "2026-12-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_8756758X",
-   "issn": "8756-758X",
-   "title": "Fatigue & Fracture of Engineering Materials & Structures",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 20,
-   "last_date": "2026-12-24",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -299,7 +299,7 @@
    "priority": "P1",
    "enabled": true,
    "builtin": true,
-   "articles": 16,
+   "articles": 17,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -376,6 +376,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_23524316",
+   "issn": "2352-4316",
+   "title": "Extreme Mechanics Letters",
+   "publisher": null,
+   "priority": "P0",
+   "enabled": true,
+   "builtin": true,
+   "articles": 11,
+   "last_date": "2026-12-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_13595997",
    "issn": "1359-5997",
    "title": "Materials and Structures",
@@ -397,18 +409,6 @@
    "builtin": true,
    "articles": 10,
    "last_date": "2027-05-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_23524316",
-   "issn": "2352-4316",
-   "title": "Extreme Mechanics Letters",
-   "publisher": null,
-   "priority": "P0",
-   "enabled": true,
-   "builtin": true,
-   "articles": 10,
-   "last_date": "2026-12-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -443,7 +443,7 @@
    "priority": "P2",
    "enabled": true,
    "builtin": true,
-   "articles": 8,
+   "articles": 9,
    "last_date": "2026-12-28",
    "owner_profile": "p_system_builtin"
   },
@@ -467,7 +467,7 @@
    "priority": "P2",
    "enabled": true,
    "builtin": true,
-   "articles": 6,
+   "articles": 7,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -616,6 +616,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_13596454",
+   "issn": "1359-6454",
+   "title": "Acta Materialia",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 3,
+   "last_date": "2027-01-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_22148604",
    "issn": "2214-8604",
    "title": "Additive Manufacturing",
@@ -652,6 +664,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_00027820",
+   "issn": "0002-7820",
+   "title": "Journal of the American Ceramic Society",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 3,
+   "last_date": "2027-01-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_01676636",
    "issn": "0167-6636",
    "title": "Mechanics of Materials",
@@ -676,18 +700,6 @@
    "owner_profile": "p_system_builtin"
   },
   {
-   "id": "j_13596454",
-   "issn": "1359-6454",
-   "title": "Acta Materialia",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 2,
-   "last_date": "2027-01-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
    "id": "j_13588265",
    "issn": "1358-8265",
    "title": "International Journal of Crashworthiness",
@@ -709,18 +721,6 @@
    "builtin": true,
    "articles": 2,
    "last_date": "2027-04-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_00027820",
-   "issn": "0002-7820",
-   "title": "Journal of the American Ceramic Society",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 2,
-   "last_date": "2026-12-01",
    "owner_profile": "p_system_builtin"
   },
   {
