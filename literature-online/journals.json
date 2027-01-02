@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T01:44:53.395553+00:00",
+ "generated_at": "2027-01-02T01:35:35.600600+00:00",
  "total": 90,
  "enabled": 90,
  "journals": [
@@ -47,7 +47,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 80,
+   "articles": 82,
    "last_date": "2027-04-01",
    "owner_profile": "p_system_builtin"
   },
@@ -83,7 +83,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 60,
+   "articles": 65,
    "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
@@ -95,7 +95,7 @@
    "priority": "P0",
    "enabled": true,
    "builtin": true,
-   "articles": 52,
+   "articles": 55,
    "last_date": "2027-03-01",
    "owner_profile": "p_system_builtin"
   },
@@ -280,6 +280,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_23752548",
+   "issn": "2375-2548",
+   "title": "Science Advances",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 22,
+   "last_date": "2027-01-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_09641726",
    "issn": "0964-1726",
    "title": "Smart Materials and Structures",
@@ -373,18 +385,6 @@
    "builtin": true,
    "articles": 13,
    "last_date": "2026-12-29",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_23752548",
-   "issn": "2375-2548",
-   "title": "Science Advances",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 12,
-   "last_date": "2026-12-18",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -508,6 +508,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_01676636",
+   "issn": "0167-6636",
+   "title": "Mechanics of Materials",
+   "publisher": null,
+   "priority": "P1",
+   "enabled": true,
+   "builtin": true,
+   "articles": 6,
+   "last_date": "2027-02-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_00319007",
    "issn": "0031-9007",
    "title": "Physical Review Letters",
@@ -565,18 +577,6 @@
    "builtin": true,
    "articles": 5,
    "last_date": "2027-03-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_01676636",
-   "issn": "0167-6636",
-   "title": "Mechanics of Materials",
-   "publisher": null,
-   "priority": "P1",
-   "enabled": true,
-   "builtin": true,
-   "articles": 5,
-   "last_date": "2027-02-01",
    "owner_profile": "p_system_builtin"
   },
   {
@@ -724,6 +724,18 @@
    "owner_profile": "p_system_builtin"
   },
   {
+   "id": "j_09270256",
+   "issn": "0927-0256",
+   "title": "Computational Materials Science",
+   "publisher": null,
+   "priority": "P2",
+   "enabled": true,
+   "builtin": true,
+   "articles": 2,
+   "last_date": "2027-01-01",
+   "owner_profile": "p_system_builtin"
+  },
+  {
    "id": "j_13588265",
    "issn": "1358-8265",
    "title": "International Journal of Crashworthiness",
@@ -769,18 +781,6 @@
    "builtin": true,
    "articles": 1,
    "last_date": "2026-11-01",
-   "owner_profile": "p_system_builtin"
-  },
-  {
-   "id": "j_09270256",
-   "issn": "0927-0256",
-   "title": "Computational Materials Science",
-   "publisher": null,
-   "priority": "P2",
-   "enabled": true,
-   "builtin": true,
-   "articles": 1,
-   "last_date": "2027-01-01",
    "owner_profile": "p_system_builtin"
   },
   {
